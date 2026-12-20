@@ -23,6 +23,7 @@ html,body{margin:0;height:100%;overflow:hidden;background:#0d0c1f;color:var(--in
 #tint{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(150,70,255,0) 25%,rgba(60,15,130,.6));opacity:0}
 #hud{position:absolute;inset:0}
 #top{position:absolute;top:12px;left:12px;right:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#homeB{pointer-events:auto;cursor:pointer;border-radius:10px;padding:2px 6px}#homeB:hover,#homeB:focus-visible{background:rgba(255,214,120,.14);outline:none}
 #top b{font:800 21px Cinzel,serif;color:var(--gold);text-shadow:0 2px 10px rgba(0,0,0,.6);margin-right:4px}
 .pill{background:var(--panel);border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:7px 13px;font-size:14px;font-weight:700;color:var(--ink);backdrop-filter:blur(6px)}
 #top button{pointer-events:auto;cursor:pointer;font-family:inherit;min-height:36px}
@@ -138,7 +139,7 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
   <canvas id="fx"></canvas>
   <div id="hud" hidden>
     <div id="top">
-      <b>Arcana</b>
+      <b id="homeB" role="button" tabindex="0" title="Torna alla pagina principale" aria-label="Torna alla pagina principale"><span aria-hidden="true">⌂ </span>Arcana</b>
       <span class="pill" id="count"></span>
       <span class="pill" id="loot"></span>
       <span id="sp"></span>
@@ -5222,7 +5223,7 @@ function resetSet(){endWait();if(setTab==='tasti'){bindDef();saveKeys();padTxt()
 async function fullS(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen();}catch(e){setMsg('Qui il browser non lo permette: prova con F11');}}
 const setRe=t=>{if(!$('setM').hidden&&setTab===t&&!WAIT)drawSet();};
 document.addEventListener('fullscreenchange',()=>setRe('video'));addEventListener('gamepadconnected',()=>setRe('pad'));addEventListener('gamepaddisconnected',()=>setRe('pad'));
-for(const i of['setB','setG','bossO','padZ'])$(i).addEventListener('click',()=>openSet(true,i==='padZ'?'pad':null));
+$('homeB').addEventListener('click',goHome);$('homeB').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopPropagation();goHome();}});for(const i of['setB','setG','bossO','padZ'])$(i).addEventListener('click',()=>openSet(true,i==='padZ'?'pad':null));
 // the letters printed on the keyboard in use, where the browser knows them
 try{if(navigator.keyboard&&navigator.keyboard.getLayoutMap)navigator.keyboard.getLayoutMap().then(m=>{for(const [c,v] of m)if(!/^(Digit|Numpad)/.test(c)&&!KNAM[c]&&v&&v.trim().length===1)KLAB[c]=v.toUpperCase();padTxt();setRe('tasti');},()=>{});}catch(e){}
 
@@ -5398,7 +5399,7 @@ const RGG=[['Anello d\'ottone',[['atk',1]]],['Clessidra incrinata',[['cd',1]]],[
  ['Lama spezzata',[['atk',1],['crit',1]],1],['Mantello di cenere',[['spd',1],['def',1]],1],['Sabbia del tempo',[['cd',1],['dur',1]],1],['Cuore di pietra',[['hp',2],['spd',-1.25]],1],['Dado truccato',[['?',2]],1]];
 const RGSET=[['Pugno lucente','−20% ricarica Ki','i critici Ki tolgono 1 s alla ricarica di un altro incantesimo Ki'],['Il vuoto','+30% durata Jujutsu','i colpi Jujutsu rimbalzano su un secondo nemico al 70%'],['La tempesta','+15% critico Cataclismi','i Cataclismi hanno il 25% di ripetersi'],['I quattro','−15% ricarica Elementi','dopo 4 elementi diversi, il prossimo fa danno doppio'],['La foresta','+40% durata Legno','i danni Legno curano del 5%'],['Il gigante','−25% danno subito col Susanoo','i colpi Susanoo si concatenano su 3 nemici'],['La volpe','+15% velocità e +10% critico in forma di volpe','ogni uccisione da volpe allunga la forma di 1 s'],['Il bastione','−20% danno subito con l\'armatura','con l\'armatura i colpi Egida respingono chi è vicino']];
 const RGP=['Copricapo','Veste','Talismano'];
-const RGR=[['eco','Eco',r=>Math.round((.15+.075*r)*100)+'% che l\'incantesimo si ripeta da solo'],['cat','Catena',r=>'i colpi saltano su '+(1+(r>>1))+' nemici vicini al 50%'],['rim','Rimbalzo',()=>'quando un colpo uccide, una scheggia colpisce il nemico più vicino'],['san','Sanguisuga',r=>'i danni curano del '+(2+r)+'%'],['cao','Caos',r=>Math.round((.1+.05*r)*100)+'% che parta anche un incantesimo a caso della stessa scuola'],['fra','Frammenti',r=>'i nemici uccisi esplodono con il '+Math.round((.2+.075*r)*100)+'% della loro vita'],['gel','Gelo',r=>'i colpi rallentano i nemici del '+(25+5*r)+'% per 2 s'],['bra','Brace',r=>'i colpi bruciano: '+(3+r)+'% dei danni al secondo per 3 s'],['des','Destino',r=>'i critici fanno ×'+(2.2+.15*r).toFixed(2).replace('.',',')+' invece di ×1,75'],['sec','Seconda vita',()=>'una volta per mappa, invece di cadere torni con il 40% di vita',4],['avi','Avidità',r=>'+'+(40+10*r)+'% monete, ma +10% danno subito'],['cal','Calamita',r=>'le monete si attirano da '+(8+2*r)+' m']];
+const RGR=[['eco','Eco',r=>Math.round((.15+.075*r)*100)+'% che l\'incantesimo si ripeta da solo'],['cat','Catena',r=>'ogni colpo salta su '+(1+(r>>1))+(r>1?' nemici':' nemico')+' entro 8 m con il '+(40+5*r)+'% dei danni'],['rim','Rimbalzo',r=>'i colpi rimbalzano: un fulmine salta su '+(1+(r>>1))+(r>1?' nemici':' nemico')+' entro '+(16+2*r)+' m con il '+(35+10*r)+'% dei danni (al massimo una volta ogni '+(.4-.05*r).toFixed(2).replace('.',',')+' s)'],['san','Sanguisuga',r=>'ti curi del '+(3+1.5*r).toString().replace('.',',')+'% dei danni che fai'],['cao','Caos',r=>Math.round((.1+.05*r)*100)+'% che parta anche un incantesimo a caso della stessa scuola'],['fra','Frammenti',r=>'i nemici uccisi esplodono con il '+Math.round((.2+.075*r)*100)+'% della loro vita'],['gel','Gelo',r=>'i colpi rallentano i nemici del '+(25+5*r)+'% per 2 s'],['bra','Brace',r=>'i colpi bruciano: altro '+(15+5*r)+'% dei danni nei 3 s dopo'],['des','Destino',r=>'i critici fanno ×'+(2.2+.15*r).toFixed(2).replace('.',',')+' invece di ×1,75'],['sec','Seconda vita',()=>'una volta per mappa, invece di cadere torni con il 40% di vita',4],['avi','Avidità',r=>'+'+(40+10*r)+'% monete, ma +10% danno subito'],['cal','Calamita',r=>'le monete si attirano da '+(8+2*r)+' m']];
 const schOf=s=>SCHOOLS.findIndex(p=>p[4].includes(s));
 const RG={on:false,waves:5,ord:[],k:0,loop:0,wave:0,W:0,ph:'',t:0,tot:0,sp:0,alive:0,coins:0,items:[],st:{},rl:{},set:[],casts:{},cz:[],drops:[],rr:5,falls:0,uid:1,np:1,lx:0,lz:0,saved:false,ready:{},hud:'',elm:[],dbl:0,
  // ---- totals ----
@@ -5411,33 +5412,39 @@ const RG={on:false,waves:5,ord:[],k:0,loop:0,wave:0,W:0,ph:'',t:0,tot:0,sp:0,ali
  cdK(i){if(!RG.on)return 1;const s=schOf(i);let c=RG.st.cd+(s===0&&RG.sc(0)>=2?.2:0)+(s===3&&RG.sc(3)>=2?.15:0);return 1/(1-Math.min(.6,c));},
  spK(){if(!RG.on)return 1;return 1+RG.st.spd+(act&&act.kind==='fx'&&RG.sc(6)>=2?.15:0);},
  durK(s){if(!RG.on)return 1;const c=schOf(s);return 1+RG.st.dur+(c===1&&RG.sc(1)>=2?.3:0)+(c===4&&RG.sc(4)>=2?.4:0);},
- defK(){let d=RG.st.def+(act&&act.kind==='su'&&RG.sc(5)>=2?.25:0)+(EG.on&&RG.sc(7)>=2?.2:0);return 1-Math.min(.7,Math.max(-.3,d));},
+ defK(){let d=RG.st.def-(RG.r('avi')>=0?.1:0)+(act&&act.kind==='su'&&RG.sc(5)>=2?.25:0)+(EG.on&&RG.sc(7)>=2?.2:0);return 1-Math.min(.7,Math.max(-.3,d));},
  crit(s){let c=RG.st.crit+(schOf(s)===2&&RG.sc(2)>=2?.15:0)+(act&&act.kind==='fx'&&RG.sc(6)>=2?.1:0);if(RN()>=Math.min(.75,c))return 1;const d=RG.r('des');return d>=0?2.2+.15*d:1.75;},
  mult(s){const c=schOf(s);let m=1+RG.st.atk+(c>=0?RG.set[c][1]:0);if(RG.dbl>0&&c===3){m*=2;RG.dbl=0;}return m;},
  dmg(m,f){if(!RG.on||RG.inFx)return m;const s=SRC||0,k=RG.crit(s);m*=RG.mult(s)*k;f.critF=k>1;f.lastHit=m;const c=schOf(s);
   RG.inFx=1;try{
-   const ch=RG.r('cat'),n=(ch>=0?1+(ch>>1):0)+(c===1&&RG.sc(1)>=3?1:0)+(c===5&&RG.sc(5)>=3?3:0);if(n>0){const near=FO.filter(q=>q!==f&&q.hp>0&&!q.under&&Math.hypot(q.x-f.x,q.z-f.z)<8).sort((a,b)=>Math.hypot(a.x-f.x,a.z-f.z)-Math.hypot(b.x-f.x,b.z-f.z)).slice(0,n);const p0=V3(f.x,f.y+f.h*.6,f.z);for(const q of near){const p1=V3(q.x,q.y+q.h*.6,q.z);zap([{p:jag(p0,p1,6,.3),w0:.12,w1:.06}],0xbfe4ff,.25,.1);foHurt(q,m*(c===1?.7:.5));}}
-   const g=RG.r('gel');if(g>=0){f.slw=2;f.slK=.75-.05*g;}const b=RG.r('bra');if(b>=0)f.burn={d:m*(.03+.01*b),t:3};
-   const l=RG.r('san'),lw=c===4&&RG.sc(4)>=3?.05:0;if(l>=0||lw)RG.heal(m*((l>=0?.02+.01*l:0)+lw));
+   const ch=RG.r('cat'),n=(ch>=0?1+(ch>>1):0)+(c===1&&RG.sc(1)>=3?1:0)+(c===5&&RG.sc(5)>=3?3:0);if(n>0){const near=FO.filter(q=>q!==f&&q.hp>0&&!q.under&&Math.hypot(q.x-f.x,q.z-f.z)<8).sort((a,b)=>Math.hypot(a.x-f.x,a.z-f.z)-Math.hypot(b.x-f.x,b.z-f.z)).slice(0,n),fx=T>(f.czT||0);if(fx)f.czT=T+.12;const p0=V3(f.x,f.y+f.h*.6,f.z);for(const q of near){if(fx){const p1=V3(q.x,q.y+q.h*.6,q.z);zap([{p:jag(p0,p1,6,.3),w0:.12,w1:.06}],0xbfe4ff,.25,.1);}RG.hit(q,m*(c===1?.7:.4+.05*Math.max(0,ch)));}}
+   const g=RG.r('gel');if(g>=0){f.slw=2;f.slK=.75-.05*g;}const b=RG.r('bra');if(b>=0){f.burn=f.burn||{p:0,t:0};f.burn.p+=m*(.15+.05*b);f.burn.t=3;}
+   const l=RG.r('san'),lw=c===4&&RG.sc(4)>=3?.05:0;if(l>=0||lw)RG.heal(m*((l>=0?.03+.015*l:0)+lw));
    if(c===7&&EG.on&&RG.sc(7)>=3)for(const q of FO)if(q.hp>0&&Math.hypot(q.x-P.x,q.z-P.z)<5){const d=Math.hypot(q.x-P.x,q.z-P.z)||1;q.kb.x+=(q.x-P.x)/d*6;q.kb.z+=(q.z-P.z)/d*6;}
+   const rb=RG.r('rim');if(rb>=0){if(T-(f.rAt||0)>.6)f.rA=0;f.rA=(f.rA||0)+m;f.rAt=T;if(T>=(RG.rT||0)){RG.rT=T+.4-.05*rb;const o=f;later(.18,()=>{const d=(o.rA||0)*(.35+.1*rb);o.rA=0;if(d>.5)RG.bounce(o,rb,d);});}}
    if(k>1&&c===0&&RG.sc(0)>=3){const o=SCHOOLS[0][4].filter(i=>i!==s&&cd[i]>0);if(o.length){const i=pick(o);cd[i]=Math.max(0,cd[i]-1);}}
   }finally{RG.inFx=0;}foSweep();return m;},
  dmgB(n){if(!RG.on)return n;return n*RG.mult(SRC||0)*RG.crit(SRC||0);},
- heal(n){if(BF.on)BF.hp=Math.min(100,BF.hp+n*.25);else EXP.hp=Math.min(EXP.max,EXP.hp+n*.25);},
+ heal(n){if(BF.on)BF.hp=Math.min(100,BF.hp+n*.25);else EXP.hp=Math.min(EXP.max,EXP.hp+n);},
+ // damage from an effect: no crit or relics again; a guest tells the host like any of its hits
+ hit(q,d){if(q.hp<=0||d<=0)return;q.hitF=.1;if(foPup()){q.out+=d/q.max;q.lh=T;q.hp=Math.max(.5,q.hp-d);return;}foHurt(q,d);},
  hurt(n){return RG.on?n*RG.defK():n;},
  hurtB(d){return RG.on?d*RG.defK()*(100/(100+RG.st.hp)):d;},
  save(boss){const s=RG.r('sec');if(s<0||RG.saved)return false;RG.saved=true;if(boss)BF.hp=40;else EXP.hp=EXP.max*.4;EXP.inv=2;BF.inv=2;flashScr('255,230,160',.6,.6);say('Seconda vita!',3);sfx('bell');return true;},
  kill(f,p){if(!RG.on)return;if(f.wv){RG.alive=Math.max(0,RG.alive-1);RG.lx=f.x;RG.lz=f.z;}
   if(act&&act.kind==='fx'&&RG.sc(6)>=3&&act.left!==undefined)act.left+=1;
-  const fr=RG.r('fra');if(fr>=0){const d=f.max*(.2+.075*fr),x=f.x,z=f.z;later(.1,()=>{shock(V3(x,worldH(x,z)+1,z),3.5,0xfff0c0,0xffa040,.3);RG.inFx=1;try{for(const q of FO)if(q.hp>0&&Math.hypot(q.x-x,q.z-z)<5)foHurt(q,d);}finally{RG.inFx=0;}foSweep();});}
-  if(RG.r('rim')>=0&&f.lastHit){const q=FO.filter(o=>o!==f&&o.hp>0).sort((a,b)=>Math.hypot(a.x-f.x,a.z-f.z)-Math.hypot(b.x-f.x,b.z-f.z))[0];if(q&&Math.hypot(q.x-f.x,q.z-f.z)<14){zap([{p:jag(V3(f.x,f.y+1,f.z),V3(q.x,q.y+1,q.z),8,.3),w0:.15,w1:.08}],0xffe0a0,.3,.1);later(.05,()=>{foHurt(q,f.lastHit);foSweep();});}}
+  const fr=RG.r('fra');if(fr>=0){const d=f.max*(.2+.075*fr),x=f.x,z=f.z;later(.1,()=>{shock(V3(x,worldH(x,z)+1,z),3.5,0xfff0c0,0xffa040,.3);RG.inFx=1;try{for(const q of FO)if(q.hp>0&&Math.hypot(q.x-x,q.z-z)<5)RG.hit(q,d);}finally{RG.inFx=0;}foSweep();});}
   const g=f.mini?[1,4,8]:f.post?[.25,1,2]:[.08,1,2];if(RN()<g[0])RG.coin(p,Math.round(R(g[1],g[2])));},
+bounce(f,r,d){const n=1+(r>>1),R_=16+2*r,hit=new Set([f]);let a={x:f.x,y:f.y+f.h*.6,z:f.z};
+  for(let k=0;k<n;k++){let q=null,b=R_;for(const o of FO){if(o.hp<=0||hit.has(o))continue;const l=Math.hypot(o.x-a.x,o.z-a.z);if(l<b){b=l;q=o;}}if(!q)break;hit.add(q);const A=V3(a.x,a.y,a.z),o=q;a={x:o.x,y:o.y+o.h*.6,z:o.z};
+   later(.14*k,()=>{if(!RG.on)return;const B=V3(o.x,o.y+o.h*.6,o.z);zap([{p:jag(A,B,12,.55),w0:.4,w1:.22},{p:jag(A,B,9,.9),w0:.16,w1:.08}],0x9fe8ff,.5,.18);shock(B,1.8,0xe8fbff,0x6fd0ff,.35);sfx('zap');
+    if(o.hp<=0)return;dmgNum(V3(o.x,o.y+o.h,o.z),d,'#9fe8ff',d>40);RG.hit(o,d);foSweep();});}},
  cast(s){if(!RG.on||RG.echoing)return;const c=schOf(s);RG.casts[c]=(RG.casts[c]||0)+1;
   if(c===3&&RG.sc(3)>=3){RG.elm=[...RG.elm.filter(i=>i!==s),s].slice(-4);if(RG.elm.length>=4){RG.dbl=1;RG.elm=[];note('Quattro elementi: il prossimo fa danno doppio','#ffa27a');}}},
  // after a spell is let go: echo of the same, a random one of its school
  rel(s,ht){if(!RG.on||RG.echoing||s===59&&EL.dm||s===60&&EL.wc)return;const c=schOf(s),e=RG.r('eco'),ch=RG.r('cao');let n=0;
   if(e>=0&&RN()<.15+.075*e)n=s;else if(c===2&&RG.sc(2)>=3&&RN()<.25)n=s;
-  if(!n&&ch>=0&&RN()<.1+.05*ch&&c>=0){const o=SCHOOLS[c][4].filter(i=>i!==s&&i<47);if(o.length)n=pick(o);}
+  if(!n&&ch>=0&&RN()<.1+.05*ch&&c>=0){const o=SCHOOLS[c][4].filter(i=>i!==s&&(i<47||i>=56&&i<=58));if(o.length)n=pick(o);}
   if(!n)return;later(.45,()=>{if(!RG.on||cast||act||n===59&&EL.dm||n===60&&EL.wc||BF.on&&BF.ph!=='fight')return;const k=cd[n];cd[n]=0;RG.echoing=1;try{beginCast_(n);}finally{RG.echoing=0;}if(!cast){cd[n]=k;return;}const hold=Math.min(1.5,ht||.4);later(hold,()=>{if(cast&&cast.s===n){RG.echoing=1;try{releaseCast_(n);}finally{RG.echoing=0;}}cd[n]=Math.max(cd[n],k);});note(n===s?'Eco':'Caos: '+SPELLS[n-1][2],'#e0d0ff');});},
  // ---- coins ----
  coin(p,n){if(!n)return;n=Math.round(n*(RG.r('avi')>=0?1.4+.1*RG.r('avi'):1));for(let i=0;i<n;i++){const s=sprite(texGlow,0xffcf4a,true);s.scale.setScalar(.9);const m=new THREE.Mesh(RG.cG||(RG.cG=new THREE.CylinderGeometry(.22,.22,.06,12)),RG.cM||(RG.cM=new THREE.MeshBasicMaterial({color:0xffcf4a})));m.rotation.x=Math.PI/2;const g=new THREE.Group();g.add(m,s);g.position.set(p.x,p.y,p.z);scene.add(g);RG.cz.push({g,m,v:V3(R(-3,3),R(4,7),R(-3,3)),t:0});}},
@@ -5475,7 +5482,7 @@ const RG={on:false,waves:5,ord:[],k:0,loop:0,wave:0,W:0,ph:'',t:0,tot:0,sp:0,ali
  where(){const c=meP();for(let i=0;i<16;i++){const a=R(0,6.283),r=R(40,58),x=clamp(c.x+Math.cos(a)*r,-235,235),z=clamp(c.z+Math.sin(a)*r,-235,235);if(worldH(x,z)<.4)continue;if(M.castle&&Math.hypot(x-M.castle.x,(z-M.castle.z)*.9)<44)continue;return[x,z];}return foWhere();},
  spawn(dt){if(RG.ph!=='wave'&&!(RG.ph==='done'&&!RG.waves))return;if(RG.sp>=RG.tot)return;RG.gap-=dt;if(RG.gap>0||RG.alive>=28)return;RG.gap=Math.max(.8,2.6-.1*RG.wave);const T_=M.foes.types,t=pick(T_.slice(0,Math.min(8,3+RG.wave))),w=RG.where();if(!w)return;const n=Math.min(RG.tot-RG.sp,Math.round(R(t.pack[0],t.pack[1])));for(const f of foSpawn(t,w[0],w[1],n)){f.wv=1;RG.boost(f);RG.alive++;RG.sp++;}},
  tick(dt){RG.follow();RG.mapTick(dt);if(!RG.on)return;RG.coinTick(dt);for(const q of RG.drops)q.d.anim(dt);
-  for(const f of FO){if(f.slw>0){f.slw-=dt;if(f.sp0===undefined)f.sp0=f.sp;f.sp=f.sp0*f.slK;}else if(f.sp0!==undefined){f.sp=f.sp0;f.sp0=undefined;}if(f.burn&&f.hp>0){f.burn.t-=dt;foHurt(f,f.burn.d*dt);if(f.burn.t<=0)f.burn=null;}}foSweep();
+  for(const f of FO){if(f.slw>0){f.slw-=dt;if(f.sp0===undefined)f.sp0=f.sp;f.sp=f.sp0*f.slK;}else if(f.sp0!==undefined){f.sp=f.sp0;f.sp0=undefined;}if(f.burn&&f.hp>0){const x=f.burn.p*Math.min(1,dt/Math.max(f.burn.t,dt));f.burn.p-=x;f.burn.t-=dt;RG.hit(f,x);if(f.burn.t<=0||f.burn.p<.05)f.burn=null;}}foSweep();
   if(RG.lobbyOn)RG.sgTick();if(RG.lobbyOn||BF.on||going||!M.foes)return RG.hudTick();const pup=foPup();if(RG.gq!=null&&mapI===RG.gq){RG.gq=null;if(!pup)RG.guards();}
   if(RG.ph==='pre'||RG.ph==='wait'){if(RG.ph==='wait'&&CO.on&&CO.host&&!RG.allReady()){RG.hudTick();return;}RG.t-=dt;if(RG.t<=0&&!pup){if(RG.waves&&RG.wave>=RG.waves){RG.ph='done';say('Ondate finite: risveglia i sigilli e evoca il boss',5);}else RG.startWave();}}
   else if(RG.ph==='wave'&&!pup){RG.alive=FO.reduce((n,f)=>n+(f.wv&&f.hp>0?1:0),0);if(RG.sp>=RG.tot&&RG.alive<=0&&!FO.some(f=>f.wv&&f.hp>0)){RG.W++;RG.dx=RG.lx;RG.dz=RG.lz;RG.drop(RG.lx,RG.lz);}}
@@ -5537,7 +5544,7 @@ pack(){if(!RG.on)return 0;return[CO.w.ep,RG.chosen||0,RG.wave,RG.waves,RGPH.inde
  hudTick(f){const m=RG.lobbyOn?'Lobby':(MAPS[RG.ord[RG.k]]||{}).n,w=RG.ph==='wave'?`Ondata ${RG.wave}${RG.waves?'/'+RG.waves:''} · Nemici ${RG.guest?RG.left:Math.max(0,RG.tot-RG.sp+RG.alive)}`:RG.ph==='pre'||RG.ph==='wait'?`Prossima ondata tra ${Math.max(0,Math.ceil(RG.t))} s`:RG.ph==='loot'?'Scegli una ricompensa':RG.ph==='done'?'Sigilli e boss':RG.lobbyOn?'Viandante grigio e portale':'',s=`${m} · ${w} · Monete ${RG.coins} · ${kn('KeyI')} oggetti`;if(s!==RG.hud||f){RG.hud=s;$('rgH').textContent=s;}}};
 // waves and choices across the room: the host leads, everyone says when they have chosen
 
-const VER=29963173,EVN=14;
+const VER=29963222,EVN=14;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x),r2(q.y),r2(q.z)];if(a)e.push(r2(a.x),r2(a.y),r2(a.z),a.b?1:0);CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CO.on||CX)return;if(!ride||![14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60].includes(s))CO.emit('b',s);};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}else if(s===8)a={x:cut.y||ME.y+1.6,y:0,z:0};else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}CO.emit('r',s,c.t,a);};
@@ -5726,6 +5733,8 @@ async function enterRoom(code,create){if(CO.wait||CO.on)return;code=String(code|
 const NOLINK='Qui il collegamento tra giocatori non è disponibile. Ricarica la pagina e riprova.';
 function leaveRoom(){if(!CO.on)return;abortActs();lobbySay(true);const T_=CO.T;CO.on=false;CO.host=false;CO.hostR=null;CO.hs=0;BT=null;try{T_.leave();}catch(e){}for(const r of CO.rs.slice())dropMate(r);CO.T=null;if(BF.down>0){BF.down=0;BF.lock=false;heroFalls();}resUi();matesUi();coopUi();}
 const newCode=()=>{let s='';for(let i=0;i<6;i++)s+='ABCDEFGHJKLMNPRSTUVWXYZ23456789'[crypto.getRandomValues(new Uint32Array(1))[0]%31];return s;};
+// back to the first page: a run in progress ends, a boss fight is left (by who leads), the world waits behind the card
+function goHome(){if(!started)return;abortActs();if(RG.on){RG.over('');$('rgE').hidden=true;}$('rgI').hidden=true;if(BF.on&&!(CO.on&&!CO.host)){goMap(mapI);CO.bump(mapI,-1,0);}for(const k in keys)keys[k]=false;if(document.exitPointerLock&&locked)document.exitPointerLock();started=false;$('hud').hidden=true;$('start').hidden=false;}
 function enterGame(){if(started)return;started=true;$('start').hidden=true;$('hud').hidden=false;const a=ac();if(a&&a.resume)a.resume();}
 function showCoop(on,play){const m=$('coopM');if(on&&!started&&$('go').disabled)return;m.hidden=!on;if(on){for(const k in keys)keys[k]=false;if(document.exitPointerLock&&locked)document.exitPointerLock();CO.st='';CO.seek=!CO.link;coopUi();getLink().then(l=>{CO.seek=false;if(!l&&!CO.on)CO.st=NOLINK;coopUi();});($('cpN').value?$('cpG'):$('cpN')).focus();clearInterval(CO.iv);CO.iv=setInterval(coopUi,700);}
  else{clearInterval(CO.iv);if(CO.on||play)enterGame();if(started&&!isTouch)tryLock();}}
