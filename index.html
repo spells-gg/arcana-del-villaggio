@@ -217,7 +217,7 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29965608?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29965773?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -5152,8 +5152,8 @@ NS[66]={col:'#ff3a30',begin(){cast=null;cd[66]=CDMAX[66];const bo=BF.on,q=eAim(b
    A weapon lies somewhere on a map. Who finds it owns it for good (it is saved), and with it a school of its own:
    the page is locked until then, and whoever stands on that page holds the weapon in place of the staff.
    A new weapon is one entry in WPL (with its model `mk` and its three colours `C`), one page in WSC, its carry pose in wpPose and its spells; the rest is shared ---- */
-// FOR THE TEST asked by the user: with WPT on, the rock of Excalibur stands near the middle of every map (WPX, by map id) and the sword comes out at once, whatever the count of beaten foes. WPT=0 puts it back in the village behind the 20 foes
-const WPT=1,WPX={villaggio:[3,0],citta:[0,9],foresta:[0,0],isola:[28,0],eclisse:[12,-6],sole:[0,20],luna:[-10,30],ruota:[-10,6],newyork:[0,0]};
+// the rock of Excalibur stands near the middle of every map (WPX, by map id: the nearest free flat ground to the centre), as the user chose after the test. It is one sword: once pulled, every rock is empty. It comes out only behind the `need` foes
+const WPX={villaggio:[3,0],citta:[0,9],foresta:[0,0],isola:[28,0],eclisse:[12,-6],sole:[0,20],luna:[-10,30],ruota:[-10,6],newyork:[0,0]};
 const WPL=[{id:'spada',n:'Spada del viandante',k:'Corpo a corpo',c:'#9fe8ff',C:[0xffffff,0x9fe8ff,0x4aa8ff],at:[0,7.5,11],mk:wpSword,len:1.12,
  d:'Una catena di tre fendenti e quattro mosse. Si impugna scegliendo la scuola Spada.',hint:'Si dice che una lama aspetti nella piazza del villaggio, conficcata in una pietra.',
  ic:'<path d="M9 39 34 14l5-5-1 6-25 25z" fill="#e9f0fa" stroke="#14203a" stroke-width="2" stroke-linejoin="round"/><path d="M8 30l10 10" stroke="#e0aa48" stroke-width="4" stroke-linecap="round"/><path d="M6 42l5-5" stroke="#3b2f5a" stroke-width="4" stroke-linecap="round"/>'},
@@ -5169,7 +5169,7 @@ const WPL=[{id:'spada',n:'Spada del viandante',k:'Corpo a corpo',c:'#9fe8ff',C:[
 // the legendary one. It does not lie in a stone to be picked up: it stands in a rock and comes out only for who has beaten `need` foes
 {id:'excalibur',n:'Excalibur',k:'★ Leggendaria',c:'#ffe48a',C:[0xffffff,0xfff2b0,0xffc840],at:[0,-15,6],mk:wpExc,len:1.36,leg:1,need:20,
  d:'La spada dei re. Fendenti che lanciano luce, uno scudo che ferma ogni colpo, spade dal cielo e un raggio che attraversa il campo. Si impugna scegliendo la scuola Excalibur.',
- hint:()=>WPT?'Per la prova: una spada dorata è conficcata in una grande roccia al centro di ogni mappa, sotto un\'alta colonna di luce dorata. Cede subito alla tua mano.':'Nel villaggio una spada dorata è conficcata in una grande roccia. Cede solo a chi ha sconfitto 20 nemici: tu sei a '+Math.min(WP.kc,20)+' su 20.',
+ hint:()=>'Una spada dorata è conficcata in una grande roccia al centro di ogni mappa, sotto un\'alta colonna di luce dorata. Cede solo a chi ha sconfitto 20 nemici: tu sei a '+Math.min(WP.kc,20)+' su 20. I nemici sono nei regni, o dove risvegli un santuario.',
  ic:'<path d="M24 3l4 5v22h-8V8z" fill="#fffbe6" stroke="#7a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M24 8v20" stroke="#ffc840" stroke-width="2.5" stroke-linecap="round"/><path d="M10 27c5 4 9 5 14 5s9-1 14-5c-2 7-7 9-14 9s-12-2-14-9z" fill="#e9b93c" stroke="#7a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M24 36v7" stroke="#24408a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="45" r="2.6" fill="#e9b93c" stroke="#7a5a10" stroke-width="1.5"/><circle cx="24" cy="32" r="2.6" fill="#3a8cff" stroke="#fff" stroke-width="1"/><path d="M6 8l1.500 4 4 1.500-4 1.500L6 19l-1.500-4-4-1.500 4-1.500zM41 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fff2b0"/>'}];
 const WP={own:new Set((Array.isArray(stor('arcana-armi').o)?stor('arcana-armi').o:[]).filter(i=>WPL.some(w=>w.id===i))),on:false,k:0,lie:[],map:-1,fp:null,fps:[],ban:null,ctr:0,arm:0,gh:0,vx:0,vz:0,lx:0,lz:0,kc:Math.max(0,stor('arcana-armi').k|0),aeg:0},WPM={x:0,z:0,t:0,vx:0,vz:0},wpMx=new THREE.Matrix4();
 let RGW=null; // the weapons of a roguelike run (null outside the mode): while a run is on, only those count
@@ -5178,7 +5178,7 @@ const wpHas=id=>(RGW||WP.own).has(id),wpLock=i=>!!PAGES[i][4]&&!wpHas(PAGES[i][4
 function wpPage(i){const n=PAGES.length,d=i===page-1?-1:1;let j=(i%n+n)%n,g=0;while(wpLock(j)&&g++<n)j=((j+d)%n+n)%n;return j;}
 const wpSave=()=>stor('arcana-armi',{o:[...WP.own],k:WP.kc});
 // a foe has fallen: the count that the rock of Excalibur asks for (kept only while the sword is still in it)
-function wpKill(){const w=WPL.find(q=>q.need&&!WP.own.has(q.id));if(!w||WPT)return;WP.kc++;wpSave();if(WP.kc===w.need){sfx('bell',.7);sfx('swell',1.4);wpBan('La roccia trema','Hai sconfitto '+w.need+' nemici: Excalibur ora cederà alla tua mano. Ti aspetta nella roccia del villaggio.',w.c);}}
+function wpKill(){const w=WPL.find(q=>q.need&&!WP.own.has(q.id));if(!w)return;WP.kc++;wpSave();if(WP.kc===w.need){sfx('bell',.7);sfx('swell',1.4);wpBan('La roccia trema','Hai sconfitto '+w.need+' nemici: Excalibur ora cederà alla tua mano. Ti aspetta nella roccia al centro di ogni mappa.',w.c);}}
 function wpUI(){document.querySelectorAll('#sch button').forEach((b,j)=>{b.style.display=wpLock(j)?'none':'';});}
 // the hero is carried forward by a blow, v fast for s seconds (the last frame takes only what is left, so the way is the same at any frame rate): the walls still stop him
 function wpGo(x,z,v,s){WPM.vx=x*v;WPM.vz=z*v;WPM.t=s;}
@@ -5254,19 +5254,19 @@ function wpFp(){if(CX||!WP.on||!(EL.pt>0))return null;const t=EL.t,k=sm(.03,.2,t
   case'swS':return[.4,-.24,-.7,-1,0,-1.4+Math.sin(t*22)*.8];case'swL':return[.28,.02,-.72,.4,0,.1];}return null;}
 /* what lies on this map, waiting */
 function wpSpot(){for(const o of WP.lie)scene.remove(o.g);WP.lie.length=0;WP.map=mapI;
- for(const w of WPL){const has=wpHas(w.id);const mid=WPT&&w.need&&M&&WPX[M.id];if((has&&!w.need)||RGW||(!mid&&w.at[0]!==mapI))continue;const g=new THREE.Group(),x=mid?mid[0]:w.at[1],z=mid?mid[1]:w.at[2],b=MK.B(),col=w.C[1],big=!!w.need;
+ for(const w of WPL){const has=wpHas(w.id);const mid=w.need&&M&&WPX[M.id];if((has&&!w.need)||RGW||(!mid&&w.at[0]!==mapI))continue;const g=new THREE.Group(),x=mid?mid[0]:w.at[1],z=mid?mid[1]:w.at[2],b=MK.B(),col=w.C[1],big=!!w.need;
   if(big){b.at(0,0,0).ball(.9,0,.2,0,0x8a8792,0,1.15,.64,1).ball(.55,.72,.08,.3,0x767380,0,1,.5,1).ball(.5,-.7,.06,-.34,0x9a97a4,0,1,.5,1.1).ball(.42,.15,.05,.78,0x807d8a,0,1.1,.45,1).ball(.4,-.25,.05,-.78,0x8f8c98,0,1,.45,1).ball(.42,.12,.7,-.12,0x5f8a4e,0,1.3,.14,1.2);
    for(let i=0;i<7;i++){const a=i/7*6.283+.3,cx=Math.cos(a)*3.3,cz=Math.sin(a)*3.3,hh=.75+.25*Math.sin(i*2.1);b.at(cx,worldH(x+cx,z+cz)-worldH(x,z),cz,0,-a,0).ball(.3,0,hh*.5,0,i%2?0x9b98a6:0x85828f,0,.75,hh/.6,.5);}}
   else b.at(0,0,0).ball(.62,0,.1,0,0x8e8a96,0,1.15,.55,1).ball(.4,.42,.06,.2,0x7a7684,0,1,.5,1).ball(.34,-.4,.05,-.22,0x9a96a2,0,1,.5,1.1);
   const rock=MK.mesh(b.done()),s=w.mk(),gl=sprite(texGlow,col,true,g),pil=new THREE.Mesh(cylG,addMat(col,.16)),rn=rune(1.5,col,.7);
   s.rotation.z=Math.PI+.1;s.position.set(.02,.3+w.len,0);gl.position.y=1.05;gl.scale.setScalar(2.6);pil.scale.set(.32,16,.32);pil.position.y=8;pil.material.fog=false;
-  if(big){s.rotation.z=Math.PI+.04;s.position.set(0,1.3,0);gl.position.y=1.5;gl.scale.setScalar(3.6);pil.scale.set(.5,26,.5);pil.position.y=13;if(WPT){pil.scale.set(.75,90,.75);pil.position.y=45;}pil.material.color.setHex(w.C[2]);if(has)s.visible=gl.visible=pil.visible=rn.visible=false;}
-  scene.remove(rn);g.add(rock,s,pil,rn);rn.position.y=.08;if(big)rn.scale.set(3.3,3.3,1);g.position.set(x,worldH(x,z),z);scene.add(g);WP.lie.push({w,g,s,gl,pil,rn,t:0,sy:s.position.y,pl:0,wob:0,in:0,done:big&&has});if(WPT&&big&&!has)WP.tip=7;}}
+  if(big){s.rotation.z=Math.PI+.04;s.position.set(0,1.3,0);gl.position.y=1.5;gl.scale.setScalar(3.6);pil.scale.set(.75,90,.75);pil.position.y=45;pil.material.color.setHex(w.C[2]);if(has)s.visible=gl.visible=pil.visible=rn.visible=false;}
+  scene.remove(rn);g.add(rock,s,pil,rn);rn.position.y=.08;if(big)rn.scale.set(3.3,3.3,1);g.position.set(x,worldH(x,z),z);scene.add(g);WP.lie.push({w,g,s,gl,pil,rn,t:0,sy:s.position.y,pl:0,wob:0,in:0,done:big&&has});if(big&&!has&&!WP.tipd)WP.tip=7;}}
 // a column of light that stands for a moment
 function wpSky(p,r,C,life){const g=new THREE.Group(),m=new THREE.Mesh(cylG,addMat(C[1],.45)),n=new THREE.Mesh(cylG,addMat(0xffffff,.6));m.material.fog=n.material.fog=false;g.add(m,n);m.position.y=n.position.y=35;g.position.set(p.x,gy(p.x,p.z),p.z);scene.add(g);
  let t=0;fxl.push(dt=>{t+=dt;const k=t/life,s=r*(k<.12?k/.12:1-.6*sm(.12,1,k));m.scale.set(s,70,s);n.scale.set(s*.45,70,s*.45);m.material.opacity=.45*(1-k);n.material.opacity=.6*(1-k);g.visible=!inDomain;if(k<1)return true;scene.remove(g);m.material.dispose();n.material.dispose();return false;});}
 // the hand on the hilt of a weapon that has to be pulled out: it does not move until enough foes have fallen
-function wpTry(o){const w=o.w;if(o.pl>0)return;if(!WPT&&WP.kc<w.need){o.wob=.7;sfx('rock',1.3);sfx('crack',.8);shake(.15);say('La spada non cede. Nemici sconfitti: '+WP.kc+' su '+w.need+'.',4.5);return;}
+function wpTry(o){const w=o.w;if(o.pl>0)return;if(WP.kc<w.need){o.wob=.7;sfx('rock',1.3);sfx('crack',.8);shake(.15);say('La spada non cede. Nemici sconfitti: '+WP.kc+' su '+w.need+'.',4.5);return;}
  o.pl=1e-4;ep('exPull',2.5);sfx('swell',.6);sfx('rock',.8);say('La roccia cede…',2.4);}
 // the use key, next to such a rock
 function wpUse(){if(!started||going||inDomain||BF.on||ride||EXP.dead)return false;for(const o of WP.lie)if(o.w.need&&!o.done&&Math.hypot(P.x-o.g.position.x,P.z-o.g.position.z)<4){wpTry(o);return true;}return false;}
@@ -5277,7 +5277,7 @@ function wpTake(o){const w=o.w,p=V3(o.g.position.x,o.g.position.y+1.1,o.g.positi
  glitter(p,w.C[1],26,.4);wpRing(p,5,.7,w.C[1]);flashScr('235,240,255',.45,.5);sfx('chest');sfx('bell');shake(.3);
  wpUI();const i=PAGES.findIndex(q=>q[4]===w.id);if(i>=0)setPage(i);wpBan(w.n,(w.leg?'Arma leggendaria. ':'')+'Nuova scuola: '+PAGES[i][0]+'. Si impugna scegliendola ('+kn('KeyQ')+').',w.c);
  if(w.leg){flashScr('255,240,200',.8,1.1);sfx('boom',.7);sfx('swell',1.8);shake(.8);glitter(p,w.C[2],60,.8);wpSky(p,2.4,w.C,1.6);for(let j=0;j<3;j++)later(j*.18,()=>wpRing(p,9+6*j,.9,w.C[1+j%2]));later(.05,()=>ep('exUp',1.7));}}
-function wpTick(dt){if(WPM.t>0&&dt>0){const k=Math.min(1,WPM.t/dt);WPM.x=WPM.vx*k;WPM.z=WPM.vz*k;WPM.t-=dt;}else WPM.x=WPM.z=0;if(WP.map!==mapI)wpSpot();if(WP.tip>0&&started&&!going&&!BF.on&&!inDomain&&(WP.tip-=dt)<=0)say('Excalibur è nella roccia al centro della mappa: segui la colonna di luce dorata.',6);WP.ctr=Math.max(0,WP.ctr-dt);WP.arm=Math.max(0,WP.arm-dt);WP.aeg=Math.max(0,WP.aeg-dt);
+function wpTick(dt){if(WPM.t>0&&dt>0){const k=Math.min(1,WPM.t/dt);WPM.x=WPM.vx*k;WPM.z=WPM.vz*k;WPM.t-=dt;}else WPM.x=WPM.z=0;if(WP.map!==mapI)wpSpot();if(WP.tip>0&&started&&!going&&!BF.on&&!inDomain&&(WP.tip-=dt)<=0){WP.tipd=1;const w=WPL.find(q=>q.need);say(WP.kc<w.need?'Excalibur è nella roccia al centro della mappa, sotto la colonna di luce dorata. Cede solo a chi ha sconfitto '+w.need+' nemici: sei a '+WP.kc+'.':'Excalibur ti aspetta nella roccia al centro della mappa: segui la colonna di luce dorata.',7);}WP.ctr=Math.max(0,WP.ctr-dt);WP.arm=Math.max(0,WP.arm-dt);WP.aeg=Math.max(0,WP.aeg-dt);
  if(dt>0){const x=(P.x-WP.lx)/dt-WPM.x,z=(P.z-WP.lz)/dt-WPM.z,k=Math.min(1,dt*18);if(Math.hypot(x,z)<30){WP.vx+=(x-WP.vx)*k;WP.vz+=(z-WP.vz)*k;}WP.lx=P.x;WP.lz=P.z;}
  for(const o of WP.lie.slice()){o.t+=dt;o.rn.rotation.z+=dt*.6;o.gl.material.opacity=.55+.25*Math.sin(o.t*2.4);o.pil.material.opacity=.13+.05*Math.sin(o.t*1.7);o.g.visible=!inDomain&&!BF.on;
   if(o.w.need){const gx=o.g.position.x,gz=o.g.position.z,d=Math.hypot(P.x-gx,P.z-gz),ok=started&&!going&&!inDomain&&!BF.on&&!ride&&!EXP.dead&&!(act&&act.av)&&Math.abs(P.y-o.g.position.y)<3.5;
@@ -6885,7 +6885,7 @@ pack(){if(!RG.on)return 0;return[CO.w.ep,RG.chosen||0,RG.wave,RG.waves,RGPH.inde
  hudTick(f){const m=RG.lobbyOn?'Lobby':(MAPS[RG.ord[RG.k]]||{}).n,w=RG.ph==='wave'?`Ondata ${RG.wave}${RG.waves?'/'+RG.waves:''} · Nemici ${RG.guest?RG.left:Math.max(0,RG.tot-RG.sp+RG.alive)}`:RG.ph==='pre'||RG.ph==='wait'?`Prossima ondata tra ${Math.max(0,Math.ceil(RG.t))} s`:RG.ph==='loot'?'Scegli una ricompensa':RG.ph==='done'?'Sigilli e boss':RG.lobbyOn?'Viandante grigio e portale':'',s=`${m} · ${w} · Monete ${RG.coins}${RG.fu?' · Furia '+RG.fu:''} · ${kn('KeyI')} oggetti`;if(s!==RG.hud||f){RG.hud=s;$('rgH').textContent=s;}}};
 // waves and choices across the room: the host leads, everyone says when they have chosen
 
-const VER=29965608,EVN=14;
+const VER=29965773,EVN=14;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x),r2(q.y),r2(q.z)];if(a)e.push(r2(a.x),r2(a.y),r2(a.z),a.b?1:0);CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CO.on||CX)return;if(!ride||![14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60].includes(s))CO.emit('b',s);};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}else if(s===8)a={x:cut.y||ME.y+1.6,y:0,z:0};else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}CO.emit('r',s,c.t,a);};
