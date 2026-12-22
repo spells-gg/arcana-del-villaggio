@@ -188,10 +188,10 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
       <ul class="spells">
       </ul>
       <p class="keys">WASD per muoverti, Shift per correre, Spazio per saltare (anche a mezz'aria), mouse per mirare, E per usare oggetti e animali, B per i boss, P per giocare in coop, T per le mappe, N per l'ora del giorno. Con Q cambi scuola, con H indossi l'armatura volante. Quasi tutti gli incantesimi crescono finché tieni premuto il tasto.</p>
-      <div class="row l"><button id="go" type="button" disabled>Caricamento…</button><button class="cta alt" id="bossS" type="button" disabled>Sfida i boss</button><button class="cta alt" id="rgS" type="button" disabled>Roguelike</button><button class="cta alt" id="coopS" type="button" disabled>Gioca in coop</button><button class="pill" id="vsO" type="button">Personaggio</button><button class="pill" id="setG" type="button">Impostazioni</button></div>
+      <div class="row l"><button id="go" type="button" disabled>Caricamento…</button><button class="cta alt" id="bossS" type="button" disabled>Sfida i boss</button><button class="cta alt" id="rgS" type="button" disabled>Roguelike</button><button class="cta alt" id="coopS" type="button" disabled>Gioca in coop</button><button class="pill" id="vsO" type="button">Personaggio</button><button class="pill" id="setG" type="button">Impostazioni</button></div><p id="verT" style="margin:10px 0 0;font-size:13px;opacity:.75"></p>
     </div>
   </div>
-  <div id="rgM" hidden><div class="sheet"><h2>Roguelike</h2><p>I cinque reami di fila, a ondate. Alla fine di ogni ondata l'ultimo nemico lascia tre ricompense. Tra un reame e l'altro il Viandante grigio migliora e compra quello che hai. Si va avanti finché non cadi.</p><p class="sm">Ondate per reame</p><div class="row" id="rgW"></div><div class="row"><button class="cta" id="rgGo" type="button">Inizia</button><button class="pill" id="rgX" type="button">Indietro</button></div></div></div>
+  <div id="rgM" hidden><div class="sheet"><h2>Roguelike</h2><p>I cinque reami di fila, a ondate. Alla fine di ogni ondata l'ultimo nemico lascia tre ricompense. Tra un reame e l'altro il Viandante grigio migliora e compra quello che hai. Si va avanti finché non cadi.</p><p class="sm">Ondate per reame</p><div class="row" id="rgW"></div><p class="sm">Arma di partenza</p><div class="row" id="rgA0"></div><p class="sm">Le altre armi sono tra le ricompense. Excalibur è nella roccia al centro di ogni mappa e cede dopo 20 nemici sconfitti nella partita.</p><div class="row"><button class="cta" id="rgGo" type="button">Inizia</button><button class="pill" id="rgX" type="button">Indietro</button></div></div></div>
   <div id="rgE" hidden><div class="sheet"><h2 id="rgET">Partita finita</h2><p id="rgES"></p><div class="row"><button class="cta" id="rgEA" type="button">Nuova partita</button><button class="pill" id="rgEX" type="button">Gioco libero</button></div></div></div>
   <div id="rgI" hidden><div class="sheet"><h2 id="rgIT">Oggetti e reliquie</h2><p id="rgIS" class="sm"></p><p id="rgIX" class="sm"></p><div id="rgIL"></div><div class="row"><button class="cta" id="rgIC" type="button">Chiudi</button><button class="pill" id="rgIQ" type="button">Abbandona la partita</button></div></div></div>
   <div id="coopM" hidden><div class="sheet"><h2>Gioca in coop</h2>
@@ -201,7 +201,7 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
       <div id="cpR" hidden></div><p class="sm">I giocatori si collegano direttamente tra loro: chi è nella stanza può risalire al tuo indirizzo IP.</p></div>
     <div id="cpIn" hidden><p>Codice della stanza</p><div id="cpC"></div><button class="cta" id="cpY" type="button">Copia il link di invito</button><p>Manda il link ai tuoi amici, oppure fai scrivere il codice in «Gioca in coop». Chi guida la stanza sceglie mappe e boss.</p><ul id="cpL"></ul><button class="pill" id="cpQ" type="button">Esci dalla stanza</button></div>
     <p id="cpS" role="status"></p><button class="pill" id="cpX" type="button">Chiudi (Esc)</button></div></div>
-  <div id="bossM" hidden><div class="sheet"><h2 id="bossH">Chi vuoi sfidare?</h2><div id="bossL"></div><div class="row" id="bossA"></div>
+  <div id="bossM" hidden><div class="sheet"><h2 id="bossH">Chi vuoi sfidare?</h2><p class="sm">Spada, katana, spada lunga e scimitarra sono in prestito per la sfida.</p><div id="bossL"></div><div class="row" id="bossA"></div>
     <ul><li><b>Cerchio giallo</b> Alza lo scudo un attimo prima che si chiuda: è una parata e spezza la guardia del boss.</li><li><b>Cerchio rosso</b> Non si para. Schiva con <span id="tipC">C</span> o esci dal segno a terra. Le onde si saltano.</li><li><b>Guardia spezzata</b> Il boss resta incatenato e tutti gli incantesimi tornano pronti.</li></ul>
     <div class="row"><button class="cta" id="bossX" type="button">Chiudi (Esc)</button><button class="pill" id="bossO" type="button">Impostazioni</button><button class="pill" id="bossP" type="button" hidden>Comandi del controller</button><button class="pill" id="bossQ" type="button" hidden>Abbandona lo scontro</button></div></div></div>
   <div id="whl" hidden><div class="rg"></div><div class="wc"><b id="whS"></b><strong id="whN"></strong><span id="whH"></span></div></div>
@@ -217,7 +217,7 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29965773?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29966113?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -1039,6 +1039,20 @@ function sfx_(n,k){k=k||1;if(muted||!ac()||!MG)return;const t=AC.currentTime;
  else if(n==='flame'){noise(t,.6*k,'lowpass',1300,320,.34);noise(t,.5*k,'bandpass',500,190,.28,.8);}
  else if(n==='gust'){noise(t,.9*k,'bandpass',260,1500,.45,1.1);noise(t+.1,.8*k,'highpass',1800,4200,.1);}
  else if(n==='splash'){noise(t,.55*k,'lowpass',2600,380,.42);noise(t+.04,.4*k,'bandpass',1500,600,.2,1);for(let i=0;i<4;i++)tone(t+R(.05,.35),.09,'sine',R(500,900),R(900,1500),.04);}
+ // the wave of light: a heavy sweep of air that falls
+ else if(n==='exWave'){noise(t,.45,'bandpass',2600,320,.42,.9);noise(t,.22,'highpass',5200,1800,.12);tone(t,.3,'sine',130,45,.4);}
+ // the charge: air that rises, and the push of the start
+ else if(n==='exDash'){noise(t,.34,'bandpass',420,3400,.42,1.1);noise(t+.12,.2,'highpass',4200,1700,.14);tone(t,.2,'sine',150,55,.34);}
+ // the dome closes: a low, soft breath
+ else if(n==='exWard'){noise(t,.8,'lowpass',240,1000,.34);tone(t,.8,'sine',82,124,.26);noise(t,.16,'bandpass',900,380,.2,1.2);}
+ // a blow on the dome: short, dull steel
+ else if(n==='exHit'){noise(t,.13,'bandpass',R(1500,1900),650,.42,2.2);noise(t,.05,'highpass',4200,2400,.14);tone(t,.14,'triangle',R(200,240),90,.34);}
+ // the dome opens: a push of air outwards
+ else if(n==='exOpen'){noise(t,.6,'lowpass',1700,130,.6);tone(t,.45,'sine',110,36,.55);noise(t,.3,'bandpass',1200,3000,.16,.9);}
+ // light that gathers: air drawn upwards
+ else if(n==='exCall'){noise(t,.75,'bandpass',300,2300,.3,1.2);tone(t,.7,'sine',70,150,.24);}
+ // the blade is full: a gust and a thump
+ else if(n==='exFull'){noise(t,.24,'bandpass',1200,4200,.3,1);tone(t,.24,'sine',180,60,.42);}
  else if(n==='tick'){noise(t,.04,'highpass',R(2000,5000),1500,.1);}
 }
 function hum(type,f0,f1,dur,pk){if(muted||!ac()||!MG)return null;const t=AC.currentTime,o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1,t+dur);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.25);o.connect(g);g.connect(MG);o.start();
@@ -5169,16 +5183,17 @@ const WPL=[{id:'spada',n:'Spada del viandante',k:'Corpo a corpo',c:'#9fe8ff',C:[
 // the legendary one. It does not lie in a stone to be picked up: it stands in a rock and comes out only for who has beaten `need` foes
 {id:'excalibur',n:'Excalibur',k:'★ Leggendaria',c:'#ffe48a',C:[0xffffff,0xfff2b0,0xffc840],at:[0,-15,6],mk:wpExc,len:1.36,leg:1,need:20,
  d:'La spada dei re. Fendenti che lanciano luce, uno scudo che ferma ogni colpo, spade dal cielo e un raggio che attraversa il campo. Si impugna scegliendo la scuola Excalibur.',
- hint:()=>'Una spada dorata è conficcata in una grande roccia al centro di ogni mappa, sotto un\'alta colonna di luce dorata. Cede solo a chi ha sconfitto 20 nemici: tu sei a '+Math.min(WP.kc,20)+' su 20. I nemici sono nei regni, o dove risvegli un santuario.',
+ hint:()=>'Una spada dorata è conficcata in una grande roccia al centro di ogni mappa, sotto un\'alta colonna di luce dorata. Cede solo a chi ha sconfitto 20 nemici: tu sei a '+Math.min(wpN(),20)+' su 20. I nemici sono nei regni, o dove risvegli un santuario.',
  ic:'<path d="M24 3l4 5v22h-8V8z" fill="#fffbe6" stroke="#7a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M24 8v20" stroke="#ffc840" stroke-width="2.5" stroke-linecap="round"/><path d="M10 27c5 4 9 5 14 5s9-1 14-5c-2 7-7 9-14 9s-12-2-14-9z" fill="#e9b93c" stroke="#7a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M24 36v7" stroke="#24408a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="45" r="2.6" fill="#e9b93c" stroke="#7a5a10" stroke-width="1.5"/><circle cx="24" cy="32" r="2.6" fill="#3a8cff" stroke="#fff" stroke-width="1"/><path d="M6 8l1.500 4 4 1.500-4 1.500L6 19l-1.500-4-4-1.500 4-1.500zM41 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fff2b0"/>'}];
 const WP={own:new Set((Array.isArray(stor('arcana-armi').o)?stor('arcana-armi').o:[]).filter(i=>WPL.some(w=>w.id===i))),on:false,k:0,lie:[],map:-1,fp:null,fps:[],ban:null,ctr:0,arm:0,gh:0,vx:0,vz:0,lx:0,lz:0,kc:Math.max(0,stor('arcana-armi').k|0),aeg:0},WPM={x:0,z:0,t:0,vx:0,vz:0},wpMx=new THREE.Matrix4();
 let RGW=null; // the weapons of a roguelike run (null outside the mode): while a run is on, only those count
-const wpHas=id=>(RGW||WP.own).has(id),wpLock=i=>!!PAGES[i][4]&&!wpHas(PAGES[i][4]);
+// a boss fight lends the weapons that lie around the maps (not the one that asks for `need` foes); the foes counted for the rock are those of the run while a run is on
+const wpLent=id=>!RGW&&BF.on&&WPL.some(w=>w.id===id&&!w.need),wpHas=id=>(RGW||WP.own).has(id)||wpLent(id),wpN=()=>RGW?RG.kx:WP.kc,wpLock=i=>!!PAGES[i][4]&&!wpHas(PAGES[i][4]);
 // a page that is still locked is stepped over, in the way the player was going
 function wpPage(i){const n=PAGES.length,d=i===page-1?-1:1;let j=(i%n+n)%n,g=0;while(wpLock(j)&&g++<n)j=((j+d)%n+n)%n;return j;}
 const wpSave=()=>stor('arcana-armi',{o:[...WP.own],k:WP.kc});
 // a foe has fallen: the count that the rock of Excalibur asks for (kept only while the sword is still in it)
-function wpKill(){const w=WPL.find(q=>q.need&&!WP.own.has(q.id));if(!w)return;WP.kc++;wpSave();if(WP.kc===w.need){sfx('bell',.7);sfx('swell',1.4);wpBan('La roccia trema','Hai sconfitto '+w.need+' nemici: Excalibur ora cederà alla tua mano. Ti aspetta nella roccia al centro di ogni mappa.',w.c);}}
+function wpKill(){const w=WPL.find(q=>q.need),own=WP.own.has(w.id);if(RGW)RG.kx++;if(!own){WP.kc++;wpSave();}if(wpN()===w.need&&!(RGW?RG.xt:own)){sfx('rock',1.3);sfx('swell',1.4);wpBan('La roccia trema','Hai sconfitto '+w.need+' nemici: Excalibur ora cederà alla tua mano. Ti aspetta nella roccia al centro di ogni mappa.',w.c);}}
 function wpUI(){document.querySelectorAll('#sch button').forEach((b,j)=>{b.style.display=wpLock(j)?'none':'';});}
 // the hero is carried forward by a blow, v fast for s seconds (the last frame takes only what is left, so the way is the same at any frame rate): the walls still stop him
 function wpGo(x,z,v,s){WPM.vx=x*v;WPM.vz=z*v;WPM.t=s;}
@@ -5254,30 +5269,33 @@ function wpFp(){if(CX||!WP.on||!(EL.pt>0))return null;const t=EL.t,k=sm(.03,.2,t
   case'swS':return[.4,-.24,-.7,-1,0,-1.4+Math.sin(t*22)*.8];case'swL':return[.28,.02,-.72,.4,0,.1];}return null;}
 /* what lies on this map, waiting */
 function wpSpot(){for(const o of WP.lie)scene.remove(o.g);WP.lie.length=0;WP.map=mapI;
- for(const w of WPL){const has=wpHas(w.id);const mid=w.need&&M&&WPX[M.id];if((has&&!w.need)||RGW||(!mid&&w.at[0]!==mapI))continue;const g=new THREE.Group(),x=mid?mid[0]:w.at[1],z=mid?mid[1]:w.at[2],b=MK.B(),col=w.C[1],big=!!w.need;
+ for(const w of WPL){const has=RGW&&w.need?!!RG.xt:wpHas(w.id);const mid=w.need&&M&&WPX[M.id];if((has&&!w.need)||RGW&&!w.need||(!mid&&w.at[0]!==mapI))continue;const g=new THREE.Group(),x=mid?mid[0]:w.at[1],z=mid?mid[1]:w.at[2],b=MK.B(),col=w.C[1],big=!!w.need;
   if(big){b.at(0,0,0).ball(.9,0,.2,0,0x8a8792,0,1.15,.64,1).ball(.55,.72,.08,.3,0x767380,0,1,.5,1).ball(.5,-.7,.06,-.34,0x9a97a4,0,1,.5,1.1).ball(.42,.15,.05,.78,0x807d8a,0,1.1,.45,1).ball(.4,-.25,.05,-.78,0x8f8c98,0,1,.45,1).ball(.42,.12,.7,-.12,0x5f8a4e,0,1.3,.14,1.2);
    for(let i=0;i<7;i++){const a=i/7*6.283+.3,cx=Math.cos(a)*3.3,cz=Math.sin(a)*3.3,hh=.75+.25*Math.sin(i*2.1);b.at(cx,worldH(x+cx,z+cz)-worldH(x,z),cz,0,-a,0).ball(.3,0,hh*.5,0,i%2?0x9b98a6:0x85828f,0,.75,hh/.6,.5);}}
   else b.at(0,0,0).ball(.62,0,.1,0,0x8e8a96,0,1.15,.55,1).ball(.4,.42,.06,.2,0x7a7684,0,1,.5,1).ball(.34,-.4,.05,-.22,0x9a96a2,0,1,.5,1.1);
   const rock=MK.mesh(b.done()),s=w.mk(),gl=sprite(texGlow,col,true,g),pil=new THREE.Mesh(cylG,addMat(col,.16)),rn=rune(1.5,col,.7);
   s.rotation.z=Math.PI+.1;s.position.set(.02,.3+w.len,0);gl.position.y=1.05;gl.scale.setScalar(2.6);pil.scale.set(.32,16,.32);pil.position.y=8;pil.material.fog=false;
   if(big){s.rotation.z=Math.PI+.04;s.position.set(0,1.3,0);gl.position.y=1.5;gl.scale.setScalar(3.6);pil.scale.set(.75,90,.75);pil.position.y=45;pil.material.color.setHex(w.C[2]);if(has)s.visible=gl.visible=pil.visible=rn.visible=false;}
-  scene.remove(rn);g.add(rock,s,pil,rn);rn.position.y=.08;if(big)rn.scale.set(3.3,3.3,1);g.position.set(x,worldH(x,z),z);scene.add(g);WP.lie.push({w,g,s,gl,pil,rn,t:0,sy:s.position.y,pl:0,wob:0,in:0,done:big&&has});if(big&&!has&&!WP.tipd)WP.tip=7;}}
+  scene.remove(rn);g.add(rock,s,pil,rn);rn.position.y=.08;if(big)rn.scale.set(3.3,3.3,1);g.position.set(x,worldH(x,z),z);scene.add(g);WP.lie.push({w,g,s,gl,pil,rn,t:0,sy:s.position.y,pl:0,wob:0,in:0,done:big&&has});if(big&&!has&&!WP.tipd&&!RGW)WP.tip=7;}}
 // a column of light that stands for a moment
 function wpSky(p,r,C,life){const g=new THREE.Group(),m=new THREE.Mesh(cylG,addMat(C[1],.45)),n=new THREE.Mesh(cylG,addMat(0xffffff,.6));m.material.fog=n.material.fog=false;g.add(m,n);m.position.y=n.position.y=35;g.position.set(p.x,gy(p.x,p.z),p.z);scene.add(g);
  let t=0;fxl.push(dt=>{t+=dt;const k=t/life,s=r*(k<.12?k/.12:1-.6*sm(.12,1,k));m.scale.set(s,70,s);n.scale.set(s*.45,70,s*.45);m.material.opacity=.45*(1-k);n.material.opacity=.6*(1-k);g.visible=!inDomain;if(k<1)return true;scene.remove(g);m.material.dispose();n.material.dispose();return false;});}
 // the hand on the hilt of a weapon that has to be pulled out: it does not move until enough foes have fallen
-function wpTry(o){const w=o.w;if(o.pl>0)return;if(WP.kc<w.need){o.wob=.7;sfx('rock',1.3);sfx('crack',.8);shake(.15);say('La spada non cede. Nemici sconfitti: '+WP.kc+' su '+w.need+'.',4.5);return;}
+function wpTry(o){const w=o.w;if(o.pl>0)return;if(wpN()<w.need){o.wob=.7;sfx('rock',1.3);sfx('crack',.8);shake(.15);say('La spada non cede. Nemici sconfitti: '+wpN()+' su '+w.need+'.',4.5);return;}
  o.pl=1e-4;ep('exPull',2.5);sfx('swell',.6);sfx('rock',.8);say('La roccia cede…',2.4);}
 // the use key, next to such a rock
-function wpUse(){if(!started||going||inDomain||BF.on||ride||EXP.dead)return false;for(const o of WP.lie)if(o.w.need&&!o.done&&Math.hypot(P.x-o.g.position.x,P.z-o.g.position.z)<4){wpTry(o);return true;}return false;}
+function wpUse(){if(!started||going||inDomain||BF.on||ride||EXP.dead||RGW&&useD)return false;for(const o of WP.lie)if(o.w.need&&!o.done&&Math.hypot(P.x-o.g.position.x,P.z-o.g.position.z)<4){wpTry(o);return true;}return false;}
 function wpBan(a,b,c){let e=WP.ban;if(!e){e=WP.ban=document.createElement('div');e.setAttribute('role','status');
   e.style.cssText='position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:30;pointer-events:none;text-align:center;padding:14px 26px;border-radius:18px;background:rgba(8,10,22,.78);border:2px solid #9fe8ff;color:#fff;font:800 16px Nunito,sans-serif;transition:opacity .5s;box-shadow:0 0 30px -6px #9fe8ff';document.body.appendChild(e);}
  e.innerHTML='';e.style.borderColor=c;e.style.boxShadow='0 0 30px -6px '+c;const h=document.createElement('div'),p=document.createElement('div');h.textContent=a;h.style.cssText='font:800 26px Cinzel,serif;margin-bottom:4px;color:'+c;p.textContent=b;e.append(h,p);e.style.opacity='1';clearTimeout(WP.bt);WP.bt=setTimeout(()=>{e.style.opacity='0';},4200);}
-function wpTake(o){const w=o.w,p=V3(o.g.position.x,o.g.position.y+1.1,o.g.position.z);WP.own.add(w.id);wpSave();if(w.need){o.done=true;o.s.visible=o.gl.visible=o.pil.visible=o.rn.visible=false;}else{scene.remove(o.g);WP.lie.splice(WP.lie.indexOf(o),1);}
- glitter(p,w.C[1],26,.4);wpRing(p,5,.7,w.C[1]);flashScr('235,240,255',.45,.5);sfx('chest');sfx('bell');shake(.3);
+function wpTake(o){const w=o.w,p=V3(o.g.position.x,o.g.position.y+1.1,o.g.position.z);if(RGW){RG.xt=1;RG.take(RG.exc());}else{WP.own.add(w.id);wpSave();}if(w.need){o.done=true;o.s.visible=o.gl.visible=o.pil.visible=o.rn.visible=false;}else{scene.remove(o.g);WP.lie.splice(WP.lie.indexOf(o),1);}
+ glitter(p,w.C[1],26,.4);wpRing(p,5,.7,w.C[1]);flashScr('235,240,255',.45,.5);sfx('chest');if(!w.leg)sfx('bell');shake(.3);
  wpUI();const i=PAGES.findIndex(q=>q[4]===w.id);if(i>=0)setPage(i);wpBan(w.n,(w.leg?'Arma leggendaria. ':'')+'Nuova scuola: '+PAGES[i][0]+'. Si impugna scegliendola ('+kn('KeyQ')+').',w.c);
  if(w.leg){flashScr('255,240,200',.8,1.1);sfx('boom',.7);sfx('swell',1.8);shake(.8);glitter(p,w.C[2],60,.8);wpSky(p,2.4,w.C,1.6);for(let j=0;j<3;j++)later(j*.18,()=>wpRing(p,9+6*j,.9,w.C[1+j%2]));later(.05,()=>ep('exUp',1.7));}}
-function wpTick(dt){if(WPM.t>0&&dt>0){const k=Math.min(1,WPM.t/dt);WPM.x=WPM.vx*k;WPM.z=WPM.vz*k;WPM.t-=dt;}else WPM.x=WPM.z=0;if(WP.map!==mapI)wpSpot();if(WP.tip>0&&started&&!going&&!BF.on&&!inDomain&&(WP.tip-=dt)<=0){WP.tipd=1;const w=WPL.find(q=>q.need);say(WP.kc<w.need?'Excalibur è nella roccia al centro della mappa, sotto la colonna di luce dorata. Cede solo a chi ha sconfitto '+w.need+' nemici: sei a '+WP.kc+'.':'Excalibur ti aspetta nella roccia al centro della mappa: segui la colonna di luce dorata.',7);}WP.ctr=Math.max(0,WP.ctr-dt);WP.arm=Math.max(0,WP.arm-dt);WP.aeg=Math.max(0,WP.aeg-dt);
+function wpTick(dt){if(WPM.t>0&&dt>0){const k=Math.min(1,WPM.t/dt);WPM.x=WPM.vx*k;WPM.z=WPM.vz*k;WPM.t-=dt;}else WPM.x=WPM.z=0;if(WP.map!==mapI)wpSpot();
+ if(WP.bf!==BF.on){WP.bf=BF.on;wpUI();if(wpLock(page))setPage(page);WP.lt=BF.on&&!RGW&&WPL.some(w=>!w.need&&!WP.own.has(w.id))&&!WP.ltd?1:0;}
+ if(WP.lt&&BF.on&&BF.ph==='fight'){WP.lt=0;WP.ltd=1;say('Armi in prestito per la sfida: scegli con '+kn('KeyQ')+'.',3.5);}
+ if(WP.tip>0&&started&&!going&&!BF.on&&!inDomain&&(WP.tip-=dt)<=0){WP.tipd=1;const w=WPL.find(q=>q.need);say(WP.kc<w.need?'Excalibur è al centro della mappa. Nemici: '+WP.kc+' su '+w.need+'.':'Excalibur ti aspetta al centro della mappa.',4.5);}WP.ctr=Math.max(0,WP.ctr-dt);WP.arm=Math.max(0,WP.arm-dt);WP.aeg=Math.max(0,WP.aeg-dt);
  if(dt>0){const x=(P.x-WP.lx)/dt-WPM.x,z=(P.z-WP.lz)/dt-WPM.z,k=Math.min(1,dt*18);if(Math.hypot(x,z)<30){WP.vx+=(x-WP.vx)*k;WP.vz+=(z-WP.vz)*k;}WP.lx=P.x;WP.lz=P.z;}
  for(const o of WP.lie.slice()){o.t+=dt;o.rn.rotation.z+=dt*.6;o.gl.material.opacity=.55+.25*Math.sin(o.t*2.4);o.pil.material.opacity=.13+.05*Math.sin(o.t*1.7);o.g.visible=!inDomain&&!BF.on;
   if(o.w.need){const gx=o.g.position.x,gz=o.g.position.z,d=Math.hypot(P.x-gx,P.z-gz),ok=started&&!going&&!inDomain&&!BF.on&&!ride&&!EXP.dead&&!(act&&act.av)&&Math.abs(P.y-o.g.position.y)<3.5;
@@ -5295,9 +5313,9 @@ function wpTick(dt){if(WPM.t>0&&dt>0){const k=Math.min(1,WPM.t/dt);WPM.x=WPM.vx*
 // the weapons, in the backpack
 function wpZa(){let e=$('zaW');if(!e){const l=$('zaL'),h=document.createElement('h3');h.textContent='Armi';h.style.cssText='margin:16px 0 8px;font:800 18px Cinzel,serif;text-align:center';e=document.createElement('div');e.className='row';e.id='zaW';l.after(h,e);
   e.addEventListener('click',v=>{const b=v.target.closest('button');if(!b||!wpHas(b.dataset.w))return;const i=PAGES.findIndex(p=>p[4]===b.dataset.w);if(i>=0){setPage(i);openZa(false);}});}
- e.innerHTML=WPL.map(w=>{const has=wpHas(w.id),on=has&&PAGES[page][4]===w.id;return`<button class="zc" type="button" data-w="${w.id}" aria-pressed="${on}" style="--zc:${w.c}${has?'':';opacity:.7;cursor:default'}${w.leg?';border-color:#e9b93c;box-shadow:0 0 22px -6px #ffd24a;background:linear-gradient(180deg,rgba(255,210,74,.14),rgba(255,210,74,.03))':''}"><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">${w.ic}</svg><b>${has?w.n:'???'}</b><span>${has?w.k:w.leg?'★ Arma leggendaria':'Arma non ancora trovata'}</span><small>${has?w.d:typeof w.hint==='function'?w.hint():w.hint}</small><em>${has?on?'In pugno':'Impugna':w.need?'Da estrarre':'Da trovare'}</em></button>`;}).join('');}
+ e.innerHTML=WPL.map(w=>{const has=wpHas(w.id),on=has&&PAGES[page][4]===w.id;return`<button class="zc" type="button" data-w="${w.id}" aria-pressed="${on}" style="--zc:${w.c}${has?'':';opacity:.7;cursor:default'}${w.leg?';border-color:#e9b93c;box-shadow:0 0 22px -6px #ffd24a;background:linear-gradient(180deg,rgba(255,210,74,.14),rgba(255,210,74,.03))':''}"><svg viewBox="0 0 48 48" width="56" height="56" aria-hidden="true">${w.ic}</svg><b>${has?w.n:'???'}</b><span>${has?w.k:w.leg?'★ Arma leggendaria':'Arma non ancora trovata'}</span><small>${has?w.d:typeof w.hint==='function'?w.hint():w.hint}</small><em>${has?on?'In pugno':wpLent(w.id)&&!WP.own.has(w.id)?'In prestito':'Impugna':w.need?'Da estrarre':'Da trovare'}</em></button>`;}).join('');}
 /* a blow that comes while a weapon wards it. 1: nothing gets through (the katana's counter, the shield of Excalibur); under 1: that share gets through (the guard of the long sword, the weight of a heavy blow); 0: no ward */
-function wpWard(c){if(WP.aeg>0){sfx('bell',1.6);sfx('crack',1.4);wpSpark(fwd().multiplyScalar(1.4).add(c),1.5,WPL[4].C);return 1;}
+function wpWard(c){if(WP.aeg>0){sfx('exHit');wpSpark(fwd().multiplyScalar(1.4).add(c),1.5,WPL[4].C);return 1;}
  if(WP.ctr>0){WP.ctr=0;WP.ctrF();return 1;}
  if(cast&&cast.s===79){WP.gh=Math.min(3,WP.gh+1);sfx('crack',1.2);sfx('bell',.7);shake(.25);wpSpark(fwd().multiplyScalar(.9).add(c),1.6,WPL[2].C);return .22;}
  return WP.arm>0?.45:0;}
@@ -5538,21 +5556,21 @@ NS[87]={col:'#ffe48a',begin(){cast=null;const u=MU,n=u.wcT>T-.85?(u.wcN+1)%3:0,N
  ep('e'+(n+1),n===2?.5:.34);sfx('whoosh',n===2?1:1.4+.2*n);if(!CX){const gp=wpGap(f);wpGo(f.x,f.z,gp<7?clamp((gp-1.5)/.12,0,34):n===2?10:8,.12);}
  let t=0,hit=false;fxl.push(dt=>{t+=dt;if(!hit&&t>=T1){hit=true;
    if(n===0)wpArc(-1.6,1.4,3,1.5,1,{c:C[1],w:.75});else if(n===1)wpArc(1.6,-1.4,3,.85,1.6,{c:C[2],w:.75});
-   else{wpDown(f,2.5,3,C,.9);wpRing(V3(P.x+f.x*2.4,0,P.z+f.z*2.4),3.2,.4,C[1]);shake(.3);sfx('crash',.5);sfx('bell',1.7);wpWave(f,N[3],{C,L:18,V:46,W:2.4,H:1.8,S:2.6,roll:1.5708});}
+   else{wpDown(f,2.5,3,C,.9);wpRing(V3(P.x+f.x*2.4,0,P.z+f.z*2.4),3.2,.4,C[1]);shake(.3);sfx('exWave');wpWave(f,N[3],{C,L:18,V:46,W:2.4,H:1.8,S:2.6,roll:1.5708});}
    wpCut(N[n],n===2?4.4:4,{k:n===2?1.6:1.1,sh:n===2?.3:.13,pw:n===2?9:0,snd:n===2?.9:1.2,kb:n===2?1:.12,C});}
   return t<.3;});}};
 /* 88: the king's charge. A thrust that goes through a line of foes and ends in a burst of light */
-NS[88]={col:'#fff2b0',begin(){cast=null;cd[88]=CDMAX[88];const C=EXC,N=EXN(),f=fwd();ep('eTh',.5);sfx('whoosh',1.8);sfx('zap',.7);sfx('bell',1.3);
+NS[88]={col:'#fff2b0',begin(){cast=null;cd[88]=CDMAX[88];const C=EXC,N=EXN(),f=fwd();ep('eTh',.5);sfx('exDash');
  wpDash(f,10,.2,N[4],{C,inv:.3,w:2,tw:.9,sh:.3,end(){const c=V3(P.x+f.x*2.2,P.y+1.1,P.z+f.z*2.2);if(!(fp&&!CX))wpSky(c,.7,C,.45);wpRing(c,5,.4,C[1]);if(wpHurt(c,4.2,N[5])){shake(.4);sfx('crash',.8);}wpSpark(c,2,C);if(!BF.on)blast(c,3,10);}});}};
 /* 89: the aegis. For a moment and a half a dome of light stands round the hero: no blow gets through, some life comes back, and when it opens it throws back whoever is near */
-NS[89]={col:'#ffe9a0',begin(){cast=null;cd[89]=CDMAX[89];const C=EXC,N=EXN()[6],TT=1.5;ep('eAeg',TT);sfx('swell',1.2);sfx('bell',.9);if(!CX)WP.aeg=TT+.05;
+NS[89]={col:'#ffe9a0',begin(){cast=null;cd[89]=CDMAX[89];const C=EXC,N=EXN()[6],TT=1.5;ep('eAeg',TT);sfx('exWard');if(!CX)WP.aeg=TT+.05;
  const m=new THREE.Mesh(sphG,addMat(C[1],.13)),m2=new THREE.Mesh(sphG,addMat(0xffffff,.05)),rn=rune(2.9,C[1],.9);m.material.fog=m2.material.fog=false;scene.add(m,m2);
  let t=0,h=.1;fxl.push(dt=>{t+=dt;const k=t/TT,s=(2.8+.07*Math.sin(t*14))*Math.min(1,k/.08);m.position.set(P.x,P.y+1.1,P.z);m2.position.copy(m.position);m.scale.setScalar(s);m2.scale.setScalar(s*.93);m.visible=m2.visible=rn.visible=!inDomain;rn.position.set(P.x,gy(P.x,P.z)+.14,P.z);rn.rotation.z+=dt*2.4;
   h-=dt;if(h<=0&&t<TT){h=.25;if(!CX){if(BF.on){if(!(BF.down>0))BF.hp=Math.min(100,BF.hp+100*N[1]/6);}else EXP.hp=Math.min(EXP.max,EXP.hp+EXP.max*N[1]/6);}glitter(V3(P.x,P.y+.5,P.z),0x9dffb0,5);}
   if(Math.random()<dt*20){const a=Math.random()*6.283;puff(V3(P.x+Math.cos(a)*2.6,P.y+.2,P.z+Math.sin(a)*2.6),{tex:texGlow,c:C[1+(Math.random()<.5)],add:true,s:.2,g:0,life:.6,v:V3(0,4,0),op:.9});}
   if(k<1)return true;const c=V3(P.x,P.y+1.1,P.z),fl=[];scene.remove(m,m2);m.material.dispose();m2.material.dispose();removeObj(rn);
   if(!CX)dmgNum(V3(P.x,P.y+1.9,P.z),'+'+Math.round((BF.on?100:EXP.max)*N[1]),'#9dffb0',1);
-  wpRing(c,7.5,.5,C[1]);wpRing(c,5,.4,0xffffff);sfx('boom',1.4);sfx('bell',1.2);shake(.4);
+  wpRing(c,7.5,.5,C[1]);wpRing(c,5,.4,0xffffff);sfx('exOpen');shake(.4);
   if(!BF.on)for(const e of FO){if(e.hp<=0||e.under)continue;const x=e.x-c.x,z=e.z-c.z,l=Math.hypot(x,z)||1;if(l<5.8+e.r)fl.push([e,x/l,z/l]);}
   if(wpHurt(c,5.8,N[0]))sfx('crash',.7);for(const [e,x,z] of fl){const hv=e.t.heavy||1;e.kb.x+=x*13/hv;e.kb.z+=z*13/hv;}if(!BF.on)blast(c,4,12);return false;});}};
 // a sword of light that falls from the sky on a foe (or on a place)
@@ -5561,13 +5579,13 @@ function wpFall(e,p,n,C){const m=new THREE.Mesh(wpExG(),addMat(C[1],.95)),gl=spr
    if(k<1)return true;dn=true;const c=V3(x,y+1,z);wpSky(c,.5,C,.34);wpRing(c,3.6,.35,C[1]);wpSpark(c,1.6,C);shake(.25);sfx('crash',1.1+Math.random()*.3);if(wpHurt(c,3.2,n))sfx('slash',.9);if(!BF.on){blast(c,2.4,8);scorch(x,z,1.4,[.22,.2,.14]);}return true;}
   m.material.opacity=.95*Math.max(0,1-(t-TT)/.3);gl.material.opacity=.6*Math.max(0,1-(t-TT)/.3);if(t<TT+.3)return true;scene.remove(m);m.material.dispose();gl.material.dispose();return false;});}
 /* 90: the judgement. Six swords of light fall on the foes nearest to where the hero aims: few foes, more swords each */
-NS[90]={col:'#fff2b0',begin(){cast=null;cd[90]=CDMAX[90];const C=EXC,n=EXN()[7],q=eAim(40);ep('eJud',.95);sfx('swell',1.5);sfx('bell',1.4);puff(V3(P.x,P.y+3.2,P.z),{tex:texStar,c:C[1],add:true,s:2.2,g:0,life:.3,v:V3(),op:1});
+NS[90]={col:'#fff2b0',begin(){cast=null;cd[90]=CDMAX[90];const C=EXC,n=EXN()[7],q=eAim(40);ep('eJud',.95);sfx('exCall');puff(V3(P.x,P.y+3.2,P.z),{tex:texStar,c:C[1],add:true,s:2.2,g:0,life:.3,v:V3(),op:1});
  later(.18,()=>{const a=liveP(q).clone(),ts=[];if(!BF.on)for(const e of FO){if(e.hp<=0||e.under)continue;const d=Math.hypot(e.x-a.x,e.z-a.z);if(d<16)ts.push([d,e]);}ts.sort((x,y)=>x[0]-y[0]);
   for(let i=0;i<6;i++){const e=ts.length?ts[i%ts.length][1]:null,an=i/6*6.283+Math.random(),rr=e?(i<ts.length?0:.5+Math.random()*.8):i?1.2+Math.random()*2.2:0,p=V3(a.x+Math.cos(an)*rr,0,a.z+Math.sin(an)*rr);p.ox=e?Math.cos(an)*rr:0;p.oz=e?Math.sin(an)*rr:0;
    later(i*.1,()=>wpFall(e,p,n,C));}});}};
 // the light of the blade: a beam along f, L long and W wide, that strikes once whatever it crosses
 function wpBeam(f,n,k,C){const L=BF.on?52:lerp(30,48,k),W=lerp(2.2,3.4,k),p0=V3(P.x+f.x*1.2,P.y+1.3,P.z+f.z*1.2),hs=new Set(),g=new THREE.Group(),me=fp&&!CX,O=me?1.6:0,ms=[[0xffffff,.9,me?.1:.3],[C[1],.42,me?.2:.52],[C[2],.16,me?.32:.8]].map(([c,o,r])=>{const m=new THREE.Mesh(cylG,addMat(c,o));m.material.fog=false;m.material.side=THREE.DoubleSide;m.userData={o,r};g.add(m);return m;});
- g.quaternion.setFromUnitVectors(V3(0,1,0),f);g.position.copy(p0).addScaledVector(f,O);if(me)g.position.y-=.25;scene.add(g);wpDown(f,3,3.6,C,1.3);flashScr('255,244,200',.2+.2*k,.3);shake(.7+.6*k);sfx('boom',.9);sfx('zap',.5);sfx('crash',.6);
+ g.quaternion.setFromUnitVectors(V3(0,1,0),f);g.position.copy(p0).addScaledVector(f,O);if(me)g.position.y-=.25;scene.add(g);wpDown(f,3,3.6,C,1.3);flashScr('255,244,200',.2+.2*k,.3);shake(.7+.6*k);sfx('boom',.9);sfx('exWave');sfx('crash',.6);
  let t=0,a=0,a0=0,bh=false,nb=3;fxl.push(dt=>{t+=dt;a0=a;a=Math.min(L,a+110*dt);const fade=t<.34?1:Math.max(0,1-(t-.34)/.36),w=W*(.5+.5*Math.min(1,t/.08))*(.35+.65*fade)*(1+.06*Math.sin(t*70));
   for(const m of ms){const l=Math.max(.01,a-O);m.scale.set(w*m.userData.r,l,w*m.userData.r);m.position.y=l/2;m.material.opacity=m.userData.o*fade;}g.visible=!inDomain;
   if(a>a0){let ok=false;if(BF.on){for(let s=a0;s<a&&!bh;s+=2)if(wpHurt(V3(p0.x+f.x*s,p0.y,p0.z+f.z*s),W+1.2,n))bh=ok=true;}else ok=foLine(p0.x,p0.z,f.x,f.z,a0-1,a,W,n,hs);
@@ -5576,10 +5594,10 @@ function wpBeam(f,n,k,C){const L=BF.on?52:lerp(30,48,k),W=lerp(2.2,3.4,k),p0=V3(
    if(a>=L&&!BF.on){const b=V3(p0.x+f.x*L,0,p0.z+f.z*L);carve(p0.x,p0.z,b.x,b.z,.9,.45);}}
   if(t<.72)return true;scene.remove(g);for(const m of ms)m.material.dispose();return false;});}
 /* 91: the light of Excalibur. The sword is raised and gathers light for as long as the key is held; let go, it comes down and the light crosses the field */
-NS[91]={col:'#fff7c8',ep:'eUp',begin(){sfx('swell',.6);sfx('bell',.8);MU.wiG=0;},k:()=>cast?Math.min(1,cast.t/1.4):0,
+NS[91]={col:'#fff7c8',ep:'eUp',begin(){sfx('exCall');MU.wiG=0;},k:()=>cast?Math.min(1,cast.t/1.4):0,
  hold(c,dt){const u=MU,k=Math.min(1,c.t/1.4);if(!CX)WP.arm=Math.max(WP.arm,.2);
   if(Math.random()<dt*(20+40*k)){const a=Math.random()*6.283,r=2+Math.random()*2.5,p=V3(P.x+Math.cos(a)*r,P.y+.2+Math.random()*3.2,P.z+Math.sin(a)*r);puff(p,{tex:texGlow,c:EXC[1+(Math.random()<.5)],add:true,s:.12+.18*Math.random(),g:0,life:.3,v:V3((P.x-p.x)*3,(P.y+3-p.y)*3,(P.z-p.z)*3),op:.9});}
-  if(k>=1&&!u.wiG){u.wiG=1;sfx('bell',1.9);sfx('zap',1);puff(V3(P.x,P.y+3.1,P.z),{tex:texStar,c:0xffffff,add:true,s:3,g:0,life:.3,v:V3(),op:1});}
+  if(k>=1&&!u.wiG){u.wiG=1;sfx('exFull');puff(V3(P.x,P.y+3.1,P.z),{tex:texStar,c:0xffffff,add:true,s:3,g:0,life:.3,v:V3(),op:1});}
   if(!CX&&c.t>3)releaseCast(91);},
  end(c){const k=Math.min(1,c.t/1.4),N=EXN()[8],n=Math.round(lerp(N[0],N[1],k)),C=EXC;cd[91]=CDMAX[91];ep('eDn',.7);sfx('whoosh',.7);if(!CX)WP.arm=.5;later(.12,()=>wpBeam(fwd(),n,k,C));}};
 /* ---------- the shrines ----------
@@ -6689,7 +6707,7 @@ const RGP=['Copricapo','Veste','Talismano'],RGPW=['Elmo','Corazza','Guanti'];
 RGSET.push(['Il duellante','−15% ricarica e +10% critico delle armi','ogni uccisione con un\'arma toglie 1 s alle ricariche delle armi e cura del 3% della vita']);
 // weapons as rewards: what grows with the rarity, and the passive each one gets at Legendary (order of WPL)
 const RGWS=[['d',.12,'danni'],['c',.05,'ricarica'],['x',.03,'critico']];
-const RGWP=[['Lama del sole','il terzo fendente della catena lancia anche una Lama di luce'],['Taglio fantasma','ogni critico della katana colpisce di nuovo dopo 0,25 s con il 60% dei danni'],['Passo del gigante','ogni colpo della spada lunga scuote la terra: 35% dei danni ai nemici entro 4 m dal colpito'],['Vento tagliente','ogni uccisione con la scimitarra azzera la ricarica di Passo del vento e dà +25% velocità per 2 s']];
+const RGWP=[['Lama del sole','il terzo fendente della catena lancia anche una Lama di luce'],['Taglio fantasma','ogni critico della katana colpisce di nuovo dopo 0,25 s con il 60% dei danni'],['Passo del gigante','ogni colpo della spada lunga scuote la terra: 35% dei danni ai nemici entro 4 m dal colpito'],['Vento tagliente','ogni uccisione con la scimitarra azzera la ricarica di Passo del vento e dà +25% velocità per 2 s'],['Luce dei re','ogni uccisione con Excalibur cura il 3% della vita e toglie 1 s alle sue ricariche']];
 // relics for blades: 1 = any weapon of the run, an id = that weapon
 const RGR=[['eco','Eco',r=>Math.round((.15+.075*r)*100)+'% che l\'incantesimo si ripeta da solo'],['cat','Catena',r=>'ogni colpo salta su '+(1+(r>>1))+(r>1?' nemici':' nemico')+' entro 8 m con il '+(40+5*r)+'% dei danni'],['rim','Rimbalzo',r=>'i colpi rimbalzano: un fulmine salta su '+(1+(r>>1))+(r>1?' nemici':' nemico')+' entro '+(16+2*r)+' m con il '+(35+10*r)+'% dei danni (al massimo una volta ogni '+(.4-.05*r).toFixed(2).replace('.',',')+' s)'],['san','Sanguisuga',r=>'ti curi del '+(3+1.5*r).toString().replace('.',',')+'% dei danni che fai'],['cao','Caos',r=>Math.round((.1+.05*r)*100)+'% che parta anche un incantesimo a caso della stessa scuola'],['fra','Frammenti',r=>'i nemici uccisi esplodono con il '+Math.round((.2+.075*r)*100)+'% della loro vita'],['gel','Gelo',r=>'i colpi rallentano i nemici del '+(25+5*r)+'% per 2 s'],['bra','Brace',r=>'i colpi bruciano: altro '+(15+5*r)+'% dei danni nei 3 s dopo'],['des','Destino',r=>'i critici fanno ×'+(2.2+.15*r).toFixed(2).replace('.',',')+' invece di ×1,75'],['sec','Seconda vita',()=>'una volta per mappa, invece di cadere torni con il 40% di vita',4],['avi','Avidità',r=>'+'+(40+10*r)+'% monete, ma +10% danno subito'],['cal','Calamita',r=>'le monete si attirano da '+(8+2*r)+' m'],
  ['emo','Emorragia',r=>'i colpi delle armi fanno sanguinare: altro '+(20+5*r)+'% dei danni nei 4 s dopo'],['fur','Furia',r=>'ogni colpo d\'arma dà una carica (fino a 10): +'+(2+.5*r).toString().replace('.',',')+'% danni delle armi per carica; si perdono dopo 2 s senza colpire'],['con','Contraccolpo',r=>'con un\'arma in pugno, chi ti colpisce entro 6 m riceve '+(250+50*r)+'% del danno'],
@@ -6703,6 +6721,10 @@ const RG={pr:[],ws:[],on:false,waves:5,ord:[],k:0,loop:0,wave:0,W:0,ph:'',t:0,to
   for(const k of RGK)st[k]=clamp(st[k],-RGS[k][1],RGS[k][1]);if(rl.avi>=0)st.def-=.1;RG.st=st;RG.set=set;RG.rl=rl;RG.ws=ws;EXP.max=100+Math.round(st.hp);EXP.hp=Math.min(EXP.hp,EXP.max);RG.arms();RG.ui();},
  // the weapon pages follow the weapons of the run (free play ones come back when the run ends)
  arms(){const l=RG.on?WPL.filter((w,i)=>RG.ws[i]).map(w=>w.id):null,k=l?l.join():'-';if(k===RG.wk)return;RG.wk=k;RGW=l&&new Set(l);WP.map=-1;wpUI();if(wpLock(page))setPage(page);},
+ // the weapon a run starts with, the foes fallen in this run (kx) and whether its Excalibur is out of the rock (xt)
+ arm1(){RG.kx=0;RG.xt=0;RG.wk=null;const w=RG.w0;if(w>=0)RG.items.push({id:RG.uid++,r:0,b:{},st:{},kind:'wp',w,name:WPL[w].n});},
+ hand(){const w=WPL[RG.w0],i=w?PAGES.findIndex(p=>p[4]===w.id):-1;if(i>=0&&!BF.on)setPage(i);},
+ exc(){const w=WPL.findIndex(q=>q.need);return{id:RG.uid++,r:4,b:{},st:{},kind:'wp',w,name:WPL[w].n};},
  wi(s){return s>=67?WSC.findIndex(p=>p[4].includes(s)):-1;},
  sch(s){const c=schOf(s);return c>=0?c:RG.wi(s)>=0?8:-1;},
  wl(s){const w=RG.wi(s);return w>=0&&RG.ws[w]&&RG.ws[w].r>=4?w:-1;},
@@ -6753,7 +6775,7 @@ const RG={pr:[],ws:[],on:false,waves:5,ord:[],k:0,loop:0,wave:0,W:0,ph:'',t:0,to
  save(boss){const s=RG.r('sec');if(s<0||RG.saved)return false;RG.saved=true;if(boss)BF.hp=40;else EXP.hp=EXP.max*.4;EXP.inv=2;BF.inv=2;flashScr('255,230,160',.6,.6);say('Seconda vita!',3);sfx('bell');return true;},
  kill(f,p){if(!RG.on)return;if(f.wv){RG.alive=Math.max(0,RG.alive-1);RG.lx=f.x;RG.lz=f.z;}
   if(act&&act.kind==='fx'&&RG.sc(6)>=3&&act.left!==undefined)act.left+=1;
-  const bw=T-(f.lsT||-9)<.6?f.lsW:-1;if(bw>=0){if(RG.sc(8)>=3){for(const p_ of WSC)for(const i of p_[4])if(cd[i]>0)cd[i]=Math.max(0,cd[i]-1);RG.heal((BF.on?100:EXP.max)*.03);}if(bw===3&&RG.ws[3]&&RG.ws[3].r>=4){cd[83]=0;RG.vT=T+2;}}
+  const bw=T-(f.lsT||-9)<.6?f.lsW:-1;if(bw>=0){if(RG.sc(8)>=3){for(const p_ of WSC)for(const i of p_[4])if(cd[i]>0)cd[i]=Math.max(0,cd[i]-1);RG.heal((BF.on?100:EXP.max)*.03);}if(bw===3&&RG.ws[3]&&RG.ws[3].r>=4){cd[83]=0;RG.vT=T+2;}if(bw===4&&RG.ws[4]){for(const i of WSC[4][4])if(cd[i]>0)cd[i]=Math.max(0,cd[i]-1);RG.heal((BF.on?100:EXP.max)*.03);}}
   const fr=RG.r('fra');if(fr>=0){const d=f.max*(.2+.075*fr),x=f.x,z=f.z;later(.1,()=>{shock(V3(x,worldH(x,z)+1,z),3.5,0xfff0c0,0xffa040,.3);RG.inFx=1;try{for(const q of FO)if(q.hp>0&&Math.hypot(q.x-x,q.z-z)<5)RG.hit(q,d);}finally{RG.inFx=0;}foSweep();});}
   const g=f.mini?[1,4,8]:f.post?[.25,1,2]:[.08,1,2];if(RN()<g[0])RG.coin(p,Math.round(R(g[1],g[2])));},
 bounce(f,r,d){const n=1+(r>>1),R_=16+2*r,hit=new Set([f]);let a={x:f.x,y:f.y+f.h*.6,z:f.z};
@@ -6775,7 +6797,7 @@ bounce(f,r,d){const n=1+(r>>1),R_=16+2*r,hit=new Set([f]);let a={x:f.x,y:f.y+f.h
  // ---- items ----
  rar(){const t=Math.min(1,RG.W/20),w=[60,26,10,3.5,.5].map((a,i)=>lerp(a,[30,30,22,13,5][i],t));let r=RN()*w.reduce((a,b)=>a+b,0);for(let i=0;i<5;i++){r-=w[i];if(r<=0)return i;}return 0;},
  // a weapon for the run: the ones not had yet come first
- rollW(){const r=RG.rar(),no=RGWP.map((w,i)=>i).filter(i=>!RG.ws[i]),w=no.length&&RN()<.75?pick(no):RN()*RGWP.length|0;return{id:RG.uid++,r,b:{},st:{},kind:'wp',w,name:WPL[w].n};},
+ rollW(){const r=RG.rar(),l=RGWP.map((w,i)=>i).filter(i=>!WPL[i].need),no=l.filter(i=>!RG.ws[i]),w=no.length&&RN()<.75?pick(no):pick(l);return{id:RG.uid++,r,b:{},st:{},kind:'wp',w,name:WPL[w].n};},
  roll(){if(RN()<.12)return RG.rollW();const r=RG.rar(),q=RN(),it={id:RG.uid++,r,b:{}};
   if(q<.34){const g=pick(RGG);it.kind='gen';it.name=g[0];for(const[k,v]of g[1])it.b[k==='?'?pick(RGK):k]=(it.b[k]||0)+v;if(!g[2])RG.lines(it);}
   else if(q<.67){const hw=RG.hasW(1),fav=Object.entries(RG.casts).filter(e=>+e[0]>=0&&(+e[0]<8||hw)).sort((a,b)=>b[1]-a[1]),sc=fav.length&&RN()<.5?+fav[0][0]:RN()*(SCHOOLS.length+(hw?1:0))|0;it.kind='set';it.sc=Math.max(0,sc);it.pc=RN()*3|0;it.name=(it.sc===8?RGPW:RGP)[it.pc]+' · '+RGSET[it.sc][0];RG.lines(it);}
@@ -6794,7 +6816,7 @@ bounce(f,r,d){const n=1+(r>>1),R_=16+2*r,hit=new Set([f]);let a={x:f.x,y:f.y+f.h
  pick(i){const q=RG.drops[i];if(!q||RG.ph!=='loot')return;const w=RG.take(q.it);glitter(V3(q.d.x,worldH(q.d.x,q.d.z)+1.6,q.d.z),RAR[q.it.r].h,30,.5);sfx('bell');say(q.it.name+(w?' '+w:'')+': '+RG.desc(q.it),4.5);RG.dropClear();RG.chosen=RG.wave;RG.ph='wait';RG.t=8;RG.ui();},
  reroll(){if(RG.ph!=='loot'||!RG.drops.length)return;if(RG.coins<RG.rr){say('Servono '+RG.rr+' monete per cambiare',2.5);return;}RG.coins-=RG.rr;const p=RG.drops[0].d,x=RG.dx,z=RG.dz,c=RG.rr;RG.drop(x,z);RG.rr=c+5;sfx('whoosh');RG.ui();},
  // ---- a run ----
- begin(w){RG.on=true;RG.waves=w;RG.ord=MAPS.map((m,i)=>m.foes&&!m.fo2?i:-1).filter(i=>i>=0);RG.k=0;RG.loop=0;RG.W=0;RG.coins=0;RG.items=[];RG.casts={};RG.falls=0;RG.uid=1;RG.hold=0;RG.wpG=0;RG.fu=0;RG.keep();RG.calc();RG.enter();},
+ begin(w){RG.on=true;RG.waves=w;RG.ord=MAPS.map((m,i)=>m.foes&&!m.fo2?i:-1).filter(i=>i>=0);RG.k=0;RG.loop=0;RG.W=0;RG.coins=0;RG.items=[];RG.casts={};RG.falls=0;RG.uid=1;RG.hold=0;RG.wpG=0;RG.fu=0;RG.arm1();RG.keep();RG.calc();RG.hand();RG.enter();},
  enter(){const i=RG.ord[RG.k];delete SEALS[MAPS[i].id];RG.wave=0;RG.ph='pre';RG.t=6;RG.saved=false;RG.coinClear();RG.drops.length=0;RG.lobbyOn=false;goMap(i);CO.bump(i,-1,0);RG.gq=i;RG.ui();},
  guards(){if(!M.foes||!M.seals)return;const T_=M.foes.types,pool=T_.slice(5,8);M.seals.forEach(([x,z],i)=>{const t=pick(pool);const l=foSpawn(t,x+R(-4,4),z+R(-4,4),4);for(const f of l){f.post=[f.x,f.z];f.seal=i;RG.boost(f);}});},
  boost(f){const k=(1+.08*Math.max(0,RG.wave-1)+.4*RG.loop)*(1+.15*(RG.np-1));f.hp*=k;f.max*=k;f.dmg*=1+.08*Math.max(0,RG.wave-1)+.4*RG.loop;},
@@ -6815,7 +6837,7 @@ bounce(f,r,d){const n=1+(r>>1),R_=16+2*r,hit=new Set([f]);let a={x:f.x,y:f.y+f.h
 pack(){if(!RG.on)return 0;return[CO.w.ep,RG.chosen||0,RG.wave,RG.waves,RGPH.indexOf(RG.ph),RG.k,RG.loop,RG.lobbyOn?1:0,r2(RG.dx||0),r2(RG.dz||0),RG.ph==='wave'?(RG.guest?RG.left:Math.max(0,RG.tot-RG.sp+RG.alive)):0,RG.W,Math.max(0,Math.ceil(RG.t||0))];},
  // the guest plays the run the host leads: same realm, waves and phases, its own rewards, coins and items
  follow(){if(!CO.on)return;if(CO.host){if(RG.on&&RG.guest)RG.lead();return;}if(RG.on&&!RG.guest)RG.guest=1;const h=CO.hostR&&CO.hostR.rg;if(!h||!Array.isArray(h)){RG.hold=0;if(RG.on&&RG.guest)RG.over('Chi guida la stanza ha chiuso la partita');return;}if(RG.hold)return;
-  if(!RG.on){if(!started)return;Object.assign(RG,{on:true,guest:1,waves:h[3],ord:MAPS.map((m,i)=>m.foes&&!m.fo2?i:-1).filter(i=>i>=0),k:-1,loop:0,W:0,coins:0,items:[],casts:{},falls:0,uid:1,chosen:0,ph:'pre',lobbyOn:false,saved:false,wpG:0,fu:0});RG.drops.length=0;RG.keep();for(const i of RG.ord)delete SEALS[MAPS[i].id];RG.calc();openMaps(false);say('Roguelike: segui chi guida la stanza',4);}
+  if(!RG.on){if(!started)return;Object.assign(RG,{on:true,guest:1,waves:h[3],ord:MAPS.map((m,i)=>m.foes&&!m.fo2?i:-1).filter(i=>i>=0),k:-1,loop:0,W:0,coins:0,items:[],casts:{},falls:0,uid:1,chosen:0,ph:'pre',lobbyOn:false,saved:false,wpG:0,fu:0});RG.drops.length=0;RG.keep();for(const i of RG.ord)delete SEALS[MAPS[i].id];RG.arm1();RG.calc();RG.hand();openMaps(false);say('Roguelike: segui chi guida la stanza',4);}
   if(h[5]!==RG.k||h[6]!==RG.loop){RG.k=h[5];RG.loop=h[6];const m=MAPS[RG.ord[RG.k]];if(m)delete SEALS[m.id];RG.coinClear();RG.dropClear();RG.chosen=0;RG.saved=false;}
   RG.waves=h[3];RG.W=h[11];RG.t=h[12];RG.left=h[10];const ph=RGPH[h[4]]||'pre',lob=!!h[7];
   if(lob!==RG.lobbyOn){RG.lobbyOn=lob;RG.dropClear();RG.coinClear();if(lob){RG.ph='lobby';RG.sgT=1;RG.chosen=0;}else{RG.shop(false);RG.sgT=0;}RG.ui();}
@@ -6885,7 +6907,11 @@ pack(){if(!RG.on)return 0;return[CO.w.ep,RG.chosen||0,RG.wave,RG.waves,RGPH.inde
  hudTick(f){const m=RG.lobbyOn?'Lobby':(MAPS[RG.ord[RG.k]]||{}).n,w=RG.ph==='wave'?`Ondata ${RG.wave}${RG.waves?'/'+RG.waves:''} · Nemici ${RG.guest?RG.left:Math.max(0,RG.tot-RG.sp+RG.alive)}`:RG.ph==='pre'||RG.ph==='wait'?`Prossima ondata tra ${Math.max(0,Math.ceil(RG.t))} s`:RG.ph==='loot'?'Scegli una ricompensa':RG.ph==='done'?'Sigilli e boss':RG.lobbyOn?'Viandante grigio e portale':'',s=`${m} · ${w} · Monete ${RG.coins}${RG.fu?' · Furia '+RG.fu:''} · ${kn('KeyI')} oggetti`;if(s!==RG.hud||f){RG.hud=s;$('rgH').textContent=s;}}};
 // waves and choices across the room: the host leads, everyone says when they have chosen
 
-const VER=29965773,EVN=14;
+// ---- the weapons in the roguelike: the one a run starts with, chosen in its window and kept on this computer ----
+{const v=stor('arcana-rg').w;RG.w0=Number.isInteger(v)&&v>=-1&&v<4?v:0;const e=$('rgA0');
+ e.innerHTML=[...WPL.filter(w=>!w.need).map((w,i)=>[i,w.n]),[-1,'Nessuna']].map(([i,n])=>`<button class="pill" type="button" data-w="${i}" aria-pressed="${i===RG.w0}">${n}</button>`).join('');
+ e.addEventListener('click',q=>{const b=q.target.closest('button');if(!b)return;RG.w0=+b.dataset.w;stor('arcana-rg',{w:RG.w0});e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});}
+const VER=29966113,EVN=14;$('verT').textContent='Versione '+VER;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x),r2(q.y),r2(q.z)];if(a)e.push(r2(a.x),r2(a.y),r2(a.z),a.b?1:0);CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CO.on||CX)return;if(!ride||![14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60].includes(s))CO.emit('b',s);};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}else if(s===8)a={x:cut.y||ME.y+1.6,y:0,z:0};else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}CO.emit('r',s,c.t,a);};
