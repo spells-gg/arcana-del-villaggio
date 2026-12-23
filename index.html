@@ -269,7 +269,7 @@ body:not(.touch) #trB,body:not(.touch) #padTu{display:none}#trB{margin-top:12px}
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29967770?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29967789?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -952,7 +952,7 @@ vec3 wnd(vec3 p){float w=aX.y,k=aX.z,t=uW.x,s=uW.y;if(w<=0.)return p;
  return p;}`;
  function mats(map,sv){const U={uW:{value:new THREE.Vector4(0,0,-9,0)},uK:{value:new THREE.Vector4(0,0,-.1,.1)}},m=gxDef(new THREE.MeshToonMaterial({color:0xd6d6da,map,vertexColors:true,gradientMap:gt,side:THREE.DoubleSide}),{GXS:1,GXMET:2});
   m.onBeforeCompile=s=>{s.uniforms.uW=U.uW;s.uniforms.uK=U.uK;s.vertexShader=s.vertexShader.replace('void main() {',WIND+''+(sv?'varying float vK;':'')+'varying float vE;void main(){vE=aX.x;'+(sv?'vK=aX.z;':'')).replace('#include <begin_vertex>','vec3 transformed=wnd(position);');
-   s.fragmentShader=s.fragmentShader.replace('void main() {',(sv?'varying float vK;':'')+'varying float vE;void main(){').replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',(sv?SVFR:'')+'float rm=1.-abs(dot(normalize(normal),normalize(vViewPosition)));outgoingLight+=(diffuseColor.rgb*.75+.16)*smoothstep(.6,.8,rm)*clamp(normal.y*.6+.45,0.,1.)*(uGX[0]>.5?.07:.3);gl_FragColor=vec4(mix(outgoingLight,diffuseColor.rgb,vE),diffuseColor.a);');};
+   s.fragmentShader=s.fragmentShader.replace('void main() {',(sv?'varying float vK;':'')+'varying float vE;void main(){').replace('gl_FragColor = vec4( outgoingLight, diffuseColor.a );',(sv?SVFR:'')+'float rm=1.-abs(dot(normalize(normal),normalize(vViewPosition)));outgoingLight+=(diffuseColor.rgb*.75+.16)*smoothstep(.6,.8,rm)*clamp(normal.y*.6+.45,0.,1.)*(uGX[0]>.5?.07:.3);gl_FragColor=vec4(mix(outgoingLight,diffuseColor.rgb,min(vE,1.)),diffuseColor.a);'+(sv?'if(vE>1.01){float nf=1.-rm;gl_FragColor.rgb=mix(diffuseColor.rgb*1.2,vec3(.72,1.,.76),clamp((vE-1.)*pow(nf,2.2),0.,1.));}':''));};
   m.customProgramCacheKey=()=>sv?'heroS':'hero';
   const ol=new THREE.ShaderMaterial({side:THREE.BackSide,uniforms:Object.assign({uGo:gxO},U),vertexShader:WIND+'uniform float uGo;void main(){vec4 mv=modelViewMatrix*vec4(wnd(position),1.);mv.xyz+=normalize(normalMatrix*normal)*uGo*.0021*aX.w*clamp(-mv.z,.8,4.);gl_Position=projectionMatrix*mv;}',fragmentShader:'void main(){gl_FragColor=vec4(.07,.05,.13,1.);}'});return{m,ol,U};}
 
@@ -1147,20 +1147,31 @@ vec3 wnd(vec3 p){float w=aX.y,k=aX.z,t=uW.x,s=uW.y;if(w<=0.)return p;
   const q=nu+1;for(let i=0;i<nv;i++)for(let j=0;j<nu;j++){const a=i*q+j,b=a+1,e=a+q,f=e+1;I.push(a,e,b,b,e,f);}
   const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P,3));g.setAttribute('uv',new THREE.Float32BufferAttribute(U,2));g.setAttribute('color',new THREE.Float32BufferAttribute(C,3));g.setIndex(I);g.computeVertexNormals();
   return g;}
- function handSv(s,L,M,K){const g=new THREE.Group(),F=[],o=K.o,m=K.s3;put(g,loft([[-.092,.036,.014,0,0,3],[-.07,.041,.018,0,0,3],[-.035,.037,.02,0,0,2.6],[0,.027,.021],[.015,.022,.018]],{seg:12,sub:2}),m,0,o);
-  // the back of the hand: three plates, one over the other
-  for(let i=0;i<3;i++)put(g,shell((u,v)=>{const x=(u*2-1),y=lerp(.004,-.036,v)-i*.03;return V(x*(.036+.004*i+.002*v),y,-.0205-.004*(1-x*x)-.0035*(1-v));},6,2,.005),[K.s1,K.s3,K.b1],0,o);
-  put(g,loft([[-.012,.03,.026],[.012,.034,.03],[.05,.045,.04],[.056,.047,.042],[.06,.04,.036]],{seg:16,sub:2}),K.s1,0,o);put(g,ring(.047,.0045),K.b1,[0,.054,0],o);
-  [-.028,-.0095,.0095,.028].forEach((x,i)=>{const l=[.035,.041,.039,.031][s>0?i:3-i],a=new THREE.Group(),b=new THREE.Group();a.position.set(x,-.088,0);put(a,loft([[-l,.0086],[-l*.5,.0104],[0,.0112],[.008,.006]],{seg:7,sub:1}),m,0,o);put(a,egg(.0098,.0105,.007,8,6),K.s1,[0,-.001,-.0075],o);put(a,loft([[-l*.86,.0088,.005],[-l*.5,.0104,.0062],[-l*.22,.0098,.005]],{seg:8,sub:2}),K.s1,[0,0,-.0072],o);b.position.y=-l;put(b,loft([[-l*1.02,.0008],[-l*.8,.0066],[-l*.3,.0096],[.004,.0092]],{seg:7,sub:1}),K.s1,0,o);a.add(b);g.add(a);bake(a,M,true);bake(b,M,true);F.push([a,b]);});
-  const t=new THREE.Group(),t2=new THREE.Group();t.position.set(s*-.032,-.03,.004);t.rotation.set(-.5,0,s*-.6);put(t,loft([[-.03,.012],[0,.0132],[.01,.007]],{seg:7,sub:1}),K.s1,0,o);t2.position.y=-.03;put(t2,loft([[-.034,.001],[-.024,.0092],[0,.012]],{seg:7,sub:1}),K.s1,0,o);t.add(t2);g.add(t);bake(g,M);bake(t,M,true);bake(t2,M,true);return{g,F,t2};}
- // his sceptre: iron, four claws and the green fire they hold
- function staffSv(L,M,K){const g=new THREE.Group(),o=K.o,cr=new THREE.Group(),rg=new THREE.Group();put(g,loft([[-1.02,.0145],[0,.0155],[.6,.0145]],{seg:6,sub:1}),K.s3,0,o);put(g,loft([[-1.12,.001],[-1.02,.02],[-.98,.022],[-.95,.015]],{seg:6,sub:1}),K.s1,0,o);
-  for(const y of [-.62,-.3,.12,.46]){put(g,loft([[y-.026,.016],[y-.016,.0245],[y+.016,.0245],[y+.026,.016]],{seg:8,sub:1}),K.b1,0,o);}put(g,rope([...Array(18)].map((_,i)=>pol(i*1.25,.0165,.0165,-.27+i*.0205)),.0042,70),K.s2,0,o);
-  put(g,loft([[.57,.016],[.6,.036],[.635,.042],[.655,.03],[.67,.012]],{seg:8,sub:2}),K.s1,0,o);
-  for(let i=0;i<4;i++){const a=i*PI/2+PI/4,q=(r,y)=>V(Math.cos(a)*r,y,Math.sin(a)*r),C=new THREE.CatmullRomCurve3([q(.02,.63),q(.088,.69),q(.1,.79),q(.066,.9),q(.03,.955)]),n=14,P=C.getPoints(n);for(let j=0;j<n;j++){const w=lerp(.0135,.002,Math.pow(j/n,1.5)),w2=lerp(.0135,.002,Math.pow((j+1)/n,1.5)),d=P[j+1].clone().sub(P[j]),e=put(g,loft([[0,w],[d.length()*1.05,w2]],{seg:5,sub:1}),j<2?K.b1:K.s1,[P[j].x,P[j].y,P[j].z],o);e.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());}
-   const e=put(g,loft([[0,.008],[.045,.001]],{seg:4,sub:1}),K.b1,[Math.cos(a)*.1,.765,Math.sin(a)*.1],o);e.quaternion.setFromUnitVectors(V(0,1,0),V(Math.cos(a),.35,Math.sin(a)).normalize());}
-  cr.position.y=rg.position.y=.79;g.add(cr);g.add(rg);const oc=new THREE.IcosahedronGeometry(.046,0);oc.scale(1,1.3,1);put(cr,oc,pa(L.eye,.7));put(rg,tor(.07,.0032,26),K.b1,0,o);put(rg,egg(.008,.008,.008,6,5),pa(L.eye,.9),[.07,0,0],{ol:false});
-  const tip=new THREE.Object3D();tip.position.y=.79;g.add(tip);bake(g,M);bake(cr,M);bake(rg,M);const gl=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlow,color:L.eye,transparent:true,opacity:.42,blending:THREE.AdditiveBlending,depthWrite:false}));gl.scale.set(.4,.4,1);cr.add(gl);return{g,cr,rg,tip};}
+ // his gloves: neon light worn like leather, dark iron only where it helps the light to be read. Rings, sparks and halo move in svGlow
+ const NEO=0x0cff3c,NEH=0xd2ffd9;
+ function handSv(s,L,M,K){const g=new THREE.Group(),F=[],o=K.o,N=pa(NEO,1.3),H=pa(0x62ff80,1.8),D=K.s3,nl={ol:false};put(g,loft([[-.092,.036,.014,0,0,3],[-.07,.041,.018,0,0,3],[-.035,.037,.02,0,0,2.6],[0,.029,.023],[.015,.026,.022]],{seg:14,sub:2}),N);
+  // a plate on the back of the hand with his seal lit on it
+  put(g,shell((u,v)=>{const x=u*2-1,y=lerp(-.012,-.078,v);return V(x*lerp(.021,.03,v)*(1-.25*Math.pow(v,6)),y,-.0225-.0045*(1-x*x));},8,5,.005),[D,D,H],0,o);
+  {const S=new THREE.Shape();for(let i=0;i<16;i++){const a=i*PI/8+PI/2,q=.0185*(i%2?.2:i%4?.5:1);i?S.lineTo(Math.cos(a)*q,Math.sin(a)*q):S.moveTo(Math.cos(a)*q,Math.sin(a)*q);}const e=new THREE.ExtrudeGeometry(S,{depth:.003,bevelEnabled:false});put(g,e,H,[0,-.046,-.0335],nl);const r=tor(.0225,.0016,20);put(g,r,H,[0,-.046,-.0305],nl);}
+  // the cuff: iron, two tubes of light, five points that open towards the elbow
+  put(g,loft([[-.004,.029,.025],[.012,.036,.032],[.05,.047,.042],[.057,.049,.044],[.061,.041,.037]],{seg:18,sub:2}),D,0,o);put(g,ring(.0385,.0042),H,[0,.014,0],nl);put(g,ring(.0495,.0052),N,[0,.056,0],nl);
+  for(let i=0;i<6;i++){const a=i*PI/3,e=put(g,loft([[0,.0085,.0035],[.02,.0075,.003],[.05,.0006,.0006]],{seg:6,sub:1}),i%2?N:H,[Math.sin(a)*.049,.055,Math.cos(a)*.044],nl);e.rotation.set(Math.cos(a)*.3,0,-Math.sin(a)*.3);}
+  [-.028,-.0095,.0095,.028].forEach((x,i)=>{const l=[.035,.041,.039,.031][s>0?i:3-i],a=new THREE.Group(),b=new THREE.Group();a.position.set(x,-.088,0);put(a,loft([[-l,.009],[-l*.5,.0108],[0,.0115],[.008,.006]],{seg:8,sub:1}),N);put(a,egg(.0088,.0095,.006,8,6),D,[0,-.001,-.0085],o);b.position.y=-l;
+   put(b,loft([[-l*1.12,.0008],[-l*.8,.0068],[-l*.3,.0098],[.004,.0094]],{seg:8,sub:1}),N);put(b,ring(.0104,.0018),H,[0,-.003,0],nl);put(b,loft([[-l*1.14,.0008],[-l*.86,.0072],[-l*.62,.0088],[-l*.56,.007]],{seg:8,sub:1}),H,0,nl);a.add(b);g.add(a);bake(a,M,true);bake(b,M,true);F.push([a,b]);});
+  const t=new THREE.Group(),t2=new THREE.Group();t.position.set(s*-.032,-.03,.004);t.rotation.set(-.5,0,s*-.6);put(t,loft([[-.03,.0124],[0,.0136],[.01,.007]],{seg:8,sub:1}),N);t2.position.y=-.03;put(t2,loft([[-.036,.001],[-.024,.0094],[0,.0122]],{seg:8,sub:1}),N);put(t2,ring(.0124,.0018),H,[0,-.002,0],nl);t.add(t2);g.add(t);bake(g,M);bake(t,M,true);bake(t2,M,true);
+  // two hoops that turn round the wrist, each with its stones of light
+  for(let j=0;j<2;j++){const r=new THREE.Group(),R=j?.066:.078;r.name='svR';r.position.y=j?-.012:.03;r.rotation.set(j?.34:-.22,0,j?-.2:.26);put(r,tor(R,.0021,36).rotateX(PI/2),j?H:N,0,nl);for(let i=0;i<3;i++){const q=new THREE.OctahedronGeometry(.0068);q.scale(.8,1.5,.8);put(r,q,H,[Math.cos(i*2.094)*R,0,Math.sin(i*2.094)*R],nl);}g.add(r);bake(r,M,true);}
+  // small lightnings: each has its own shape, svGlow lights them for an instant
+  let sd=s>0?5:17;const rn=()=>(sd=(sd*16807)%2147483647)/2147483647;for(let j=0;j<4;j++){const b=new THREE.Group(),a0=rn()*6.28,P=[];b.name='svB';for(let i=0;i<=7;i++){const k=i/7,a=a0+k*(2+rn()*.7),R=(.05+.018*Math.sin(k*PI))*(1+(rn()-.5)*.5);P.push(V(Math.cos(a)*R,lerp(.04,-.17,k)+(rn()-.5)*.03,Math.sin(a)*R));}
+   for(let i=0;i<7;i++){const d=P[i+1].clone().sub(P[i]),n=d.length(),w=.0026*(1-.6*i/7),e=put(b,new THREE.CylinderGeometry(w*.8,w,n,4,1).translate(0,n/2,0),H,[P[i].x,P[i].y,P[i].z],nl);e.quaternion.setFromUnitVectors(V(0,1,0),d.normalize());}b.visible=false;g.add(b);bake(b,M,true);}
+  for(const [c,z,op] of [[NEO,.5,.42],[0x7dff95,.22,.34]]){const q=new THREE.Sprite(new THREE.SpriteMaterial({map:texGlow,color:c,transparent:true,opacity:op,blending:THREE.AdditiveBlending,depthWrite:false}));q.name='svS';q.scale.set(z,z,1);q.userData.z=z;q.position.y=-.06;g.add(q);}
+  return{g,F,t2};}
+ // the life of the gloves: k is how much he is casting
+ function svGlow(h,dt,k){const g=h.g||h,S=g.userData.sv||(g.userData.sv={r:[],b:[],s:[],k:0,t:0});if(!S.r.length)for(const c of g.children)(c.name==='svR'?S.r:c.name==='svB'?S.b:c.name==='svS'?S.s:[]).push(c);S.k=lerp(S.k,k,1-Math.exp(-dt*9));S.r.forEach((r,i)=>r.rotateY(dt*(i?-2.6:1.7)*(1+S.k*3)));
+  if((S.t-=dt)<0){S.t=.04+Math.random()*.07;for(const b of S.b){b.visible=Math.random()<.16+S.k*.5;if(b.visible)b.rotation.y=Math.random()*6.28;}}
+  S.s.forEach((q,i)=>{const z=q.userData.z*(1+.07*Math.sin(T*(i?9:3.1)+i)+S.k*(q.userData.up||.5));q.scale.set(z,z,1);});}
+ // no sceptre: only the point the spells leave from, just past the fingers
+ function staffSv(){const g=new THREE.Group(),cr=new THREE.Group(),rg=new THREE.Group(),tip=new THREE.Object3D();cr.position.y=rg.position.y=.79;tip.position.y=.22;g.add(cr,rg,tip);return{g,cr,rg,tip};}
  function buildSv(L,M){const root=new THREE.Group(),K=kitSv(L),o=K.o,cap=pa(L.cape),HM=pa(0x6b5530),deep=pa(L.deep),rb=pa(L.robe),lin=pa(0xffffff,0,'sky'),gold=pa(L.trim),lea=pa(L.sash),lt=pa(L.eye,1),blk=pa(0x07090b),G=()=>{const g=new THREE.Group();root.add(g);return g;};
   /* hips: a tunic to the knee, open in front, the banner with his seal */
   const hips=G(),skirt=new THREE.Group();hips.add(skirt);skirt.position.y=.13;put(hips,loft([[-.16,0],[-.145,.065,.06],[-.1,.128,.108],[-.02,.148,.118],[.1,.146,.114],[.14,.13,.1]]),deep);
@@ -1217,8 +1228,14 @@ vec3 wnd(vec3 p){float w=aX.y,k=aX.z,t=uW.x,s=uW.y;if(w<=0.)return p;
   const lL=leg(-1),lR=leg(1);
   for(const b of [hips,skirt,torso,halo,neck,hood,aL.up,aL.lo,aR.up,aR.lo,lL.up,lL.lo,lL.ft,lR.up,lR.lo,lR.ft])bake(b,M);
   const st=staffSv(L,M,K);root.add(st.g);return{root,r:{hips,skirt,torso,halo,neck,head,hood,face,aL,aR,lL,lR,staff:st,tip:st.tip}};}
- function fpArmSv(L,M){const K=kitSv(L),g=new THREE.Group(),h=handSv(1,L,M,K),a=new THREE.Group();h.g.scale.setScalar(1.7);h.g.position.set(.075,.012,.03);h.g.rotation.set(0,-1.3,-1.45,'ZYX');g.add(h.g);curlOf(1,h).curl(1);a.position.set(.085,0,.04);a.quaternion.setFromUnitVectors(V(0,1,0),V(.42,-.42,.8).normalize());g.add(a);
-  put(a,loft([[.0,.05],[.03,.075],[.07,.07],[.3,.084],[.5,.09]],{seg:18,sub:2}),K.st,0,K.o);for(const y of [.035,.12,.3])put(a,ring(y<.1?.076:y<.2?.076:.086,.006),K.br,[0,y,0],K.o);bake(a,M);g.traverse(o=>{o.castShadow=false;});return g;}
+ // first person: both hands. The right one grips when there is a weapon, the left one then steps aside
+ function fpArmSv(L,M){const K=kitSv(L),g=new THREE.Group(),mk=s=>{const w=new THREE.Group(),h=handSv(s,L,M,K),a=new THREE.Group();h.g.scale.setScalar(1.7);w.add(h.g);const c=curlOf(s,h);a.quaternion.setFromUnitVectors(V(0,1,0),V(s*.3,-.62,.72).normalize());a.position.set(s*.012,-.03,.045);w.add(a);
+   put(a,loft([[.0,.05],[.03,.075],[.07,.07],[.3,.084],[.5,.09]],{seg:18,sub:2}),K.st,0,K.o);for(const y of [.12,.3])put(a,ring(y<.2?.076:.086,.006),K.br,[0,y,0],K.o);put(a,ring(.077,.0055),pa(NEO,1.3),[0,.036,0],{ol:false});bake(a,M);return{w,h,a,c,cu:.3};},R=mk(1),Q=mk(-1),q1=new THREE.Quaternion().setFromEuler(new THREE.Euler(2.86,.12,.1)),q2=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,-1.3,-1.45,'ZYX')),
+   a1=R.a.quaternion.clone(),a2=new THREE.Quaternion().setFromUnitVectors(V(0,1,0),V(.42,-.42,.8).normalize()),p1=R.a.position.clone(),D=new THREE.Matrix4(),e=new THREE.Euler(),q=new THREE.Quaternion(),p=V(-.38,-.36,-.78),one=V(1,1,1);
+  Q.h.g.quaternion.setFromEuler(new THREE.Euler(2.86,-.12,-.1));g.add(R.w,Q.w);Q.w.matrixAutoUpdate=false;let up=0,rx=-.22;g.traverse(o=>{o.castShadow=false;if(o.name==='svS'){o.userData.z*=.72;o.userData.up=.12;o.material=o.material.clone();o.material.opacity*=.4;}});
+  g.userData.tick=(dt,wp,k,both)=>{R.h.g.quaternion.copy(wp?q2:q1);R.h.g.position.set(wp?.075:0,wp?.012:0,wp?.03:0);R.a.quaternion.copy(wp?a2:a1);if(wp)R.a.position.set(.085,0,.04);else R.a.position.copy(p1);const f=1-Math.exp(-dt*12);R.cu=wp?1:lerp(R.cu,k>.5?.04:.34,f);R.c.curl(R.cu);Q.cu=lerp(Q.cu,both?.04:.42,f);Q.c.curl(Q.cu);up=lerp(up,both?1:0,f);rx=lerp(rx,both?fpHand.rotation.x:-.22,f);
+   Q.w.visible=!wp;p.set(lerp(-.38,-.29,up),lerp(-.36,Math.max(-.3,fpHand.position.y),up)+(P.moving?-Math.sin(P.walk)*.014:Math.sin(T*1.8+1)*.003),-.78);D.compose(p,q.setFromEuler(e.set(rx,0,-.16)),one);fpHand.updateMatrix();Q.w.matrix.copy(fpHand.matrix).invert().multiply(D);Q.w.matrixWorldNeedsUpdate=true;svGlow(R.h,dt,wp?.2:k);svGlow(Q.h,dt,both?k:k*.35);};
+  return g;}
 
  /* one mould per look, light copies for heroes, friends and clones */
  const MO={},KEY=L=>Object.keys(LOOK0).map(k=>L[k]).join();
@@ -1235,7 +1252,7 @@ vec3 wnd(vec3 p){float w=aX.y,k=aX.z,t=uW.x,s=uW.y;if(w<=0.)return p;
   a.position.set(.085,0,.04);a.quaternion.setFromUnitVectors(V(0,1,0),V(.42,-.42,.8).normalize());g.add(a);put(a,loft([[-.02,.036],[.12,.048],[.4,.06]],{seg:12,sub:1}),pa(L.glove));put(a,ring(.042,.008),pa(L.trim),[0,.05,0]);cloth(a,(u,v)=>{const q=-u*2*PI;return pol(q,lerp(.13,.09,v),lerp(.15,.09,v),lerp(.17+.03*Math.cos(q),.85,v));},22,5,[pa(L.robe),pa(0xffffff,.72,'sky'),pa(L.trim)],0,{th:.014});bake(a,m.M);g.traverse(o=>{o.castShadow=false;});return g;}
  // wind and steps, once a frame: U from the mage, P the pose, s the speed
  function wind(u,ps,s,busy,dt){const w=u.U.uW.value,k=u.U.uK.value;w.set(T,s,-ps.hip[1]-.13+.03,0);const h=ps.hip;k.set(ps.fL[2]-h[2],ps.fR[2]-h[2],ps.fL[0]-h[0],ps.fR[0]-h[0]);u.skirt.rotation.x=-clamp(ps.lean[0],-.3,.7)*.45;u.halo.rotation.z+=dt*(.22+(busy?3.2:0)+s*.5);}
- return{mage,staff,fpArm,wind,mould,loft,free};
+ return{mage,staff,fpArm,wind,mould,loft,free,svGlow};
 })();
 // the look chosen by the player; without a choice it is the one of the seat in the room
 /* ---------- flesh: a body grown as one skin. Every part is a soft lump; lumps close to each other melt together, so there are no joints to see.
@@ -1341,7 +1358,10 @@ function ik(S_,T_,a,b,pl,up,lo){ia.copy(T_).sub(S_);let l=ia.length();ia.divideS
 let spd=0,blinkT=2,hairV=0;
 /* feet follow the ground on a slope: height of the ground under each foot (left, right) from the mage's own level */
 function feetOn(on,dt){const s=Math.sin(P.face),c=Math.cos(P.face),k=1-Math.exp(-dt*20),G=P.fg||(P.fg=[0,0]);[PS.fL,PS.fR].forEach((F,i)=>{const h=on?clamp(worldH(P.x+F[0]*c+F[2]*s,P.z-F[0]*s+F[2]*c)-P.y,-.32,.42):0;G[i]=lerp(G[i],h,k);});}
+// the sovereign has nothing to grip: the right hand rests, swings and opens like the left one
+function svHands(g){const n=(a,b)=>Math.abs(a-b)<1e-6,r=g.hR;if(n(g.cR[0],.95))g.cR=[cast||act||poseT>0?.04:.38];if(n(r[0],.35)&&n(r[2],-.2)){const b=g.hL[1]-.9;g.hL=[-.36,.99+b,-.17];g.hR=[.36,.99+b,-.17];g.cL=[.38];g.twist=[0];}else if(n(r[0],.36)&&n(g.hL[0],-.3)){g.hR=[.3,g.hL[1],-.24-g.hL[2]];g.cR=g.cL=[.55];}g.sp=g.hR;}
 function poseMage(dt,g,fg){
+ if(MU.look.sv){const o=!MU.wpOn&&!EG.on&&MU.staff.g.visible;if(o)svHands(g);const k=cast?1:act||poseT>0?.7:0;KST.svGlow(MU.aL.h,dt,k);KST.svGlow(MU.aR.h,dt,k);}
  const k=1-Math.exp(-dt*(g.rate||13));for(const n in PS)if(g[n])for(let i=0;i<PS[n].length;i++)PS[n][i]=lerp(PS[n][i],g[n][i],n==='fL'||n==='fR'?1-Math.exp(-dt*24):k);
  const m=MU,h=fg?[PS.hip[0],PS.hip[1]+Math.min(0,fg[0],fg[1])*.7,PS.hip[2]]:PS.hip;m.hips.position.set(h[0],h[1],h[2]);m.hips.rotation.set(PS.lean[0]*-.3,PS.twist[0]*.35,0);
  m.torso.position.set(h[0],h[1]+.07,h[2]);m.torso.rotation.set(-PS.lean[0],PS.twist[0],0);m.torso.updateMatrix();
@@ -9064,7 +9084,7 @@ function animMage(dt){
   {const w=wpFp();if(w){tp=tmp.set(w[0],w[1],w[2]);tr=new THREE.Euler(w[3],w[4],w[5]);}}
   const bob=P.moving?Math.sin(P.walk)*.014:Math.sin(T*1.8)*.003;fpHand.position.lerp(tmp2.copy(tp).add(ia.set(P.moving?Math.cos(P.walk*.5)*.01:0,bob,0)),k);
   fpHand.rotation.x=lerp(fpHand.rotation.x,tr.x,k);fpHand.rotation.y=lerp(fpHand.rotation.y,tr.y,k);fpHand.rotation.z=lerp(fpHand.rotation.z,tr.z,k);
-  fpStaff.cr.rotation.y+=dt*1.6;fpStaff.rg.rotation.set(1.2+Math.sin(T)*.3,T*1.3,0);}
+  fpStaff.cr.rotation.y+=dt*1.6;fpStaff.rg.rotation.set(1.2+Math.sin(T)*.3,T*1.3,0);if(fpArm.userData.tick)fpArm.userData.tick(dt,WP.on&&!(MU.wpGone>0),cast||poseT>0||sweepT>0?1:0,s3||ap==='both');}
 }
 
 /* ---------- the realistic look, every frame ---------- */
@@ -9521,7 +9541,7 @@ Object.assign(RG,{sk:null,
 {const v=stor('arcana-rg').w;RG.w0=Number.isInteger(v)&&v>=-1&&v<4?v:0;const e=$('rgA0');
  e.innerHTML=[...WPL.filter(w=>!w.leg).map((w,i)=>[i,w.n]),[-1,'Nessuna']].map(([i,n])=>`<button class="pill" type="button" data-w="${i}" aria-pressed="${i===RG.w0}">${n}</button>`).join('');
  e.addEventListener('click',q=>{const b=q.target.closest('button');if(!b)return;RG.w0=+b.dataset.w;stor('arcana-rg',{w:RG.w0});e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});}
-const VER=29967770,EVN=14;$('verT').textContent='Versione '+VER;
+const VER=29967789,EVN=14;$('verT').textContent='Versione '+VER;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x),r2(q.y),r2(q.z)];if(a){e.push(r2(a.x),r2(a.y),r2(a.z),a.b?1:0);if(a.s)e.push(a.s);}CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CO.on||CX)return;if(!ride||![14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60].includes(s)){if(s===98){const q=cvAim();CO.emit('b',98,0,{x:q.p.x,y:q.p.y,z:q.p.z,b:!!q.boss,s:q.m});}else CO.emit('b',s);}};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}else if(s===8){const q=cutStr();a=q?{x:q[0].x,y:q[0].y,z:q[0].z,s:q[1]}:{x:cut.y||ME.y+1.6,y:0,z:0};}else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}CO.emit('r',s,c.t,a);};
