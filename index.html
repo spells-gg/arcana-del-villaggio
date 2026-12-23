@@ -185,7 +185,7 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
   <div id="start">
     <div class="card">
       <h1>Arcana del villaggio</h1>
-      <p>Un giovane mago, quattro luoghi e cinque reami da esplorare, sessantasei incantesimi in otto scuole, quattro lame da trovare, la leggendaria Excalibur nella roccia e cinque boss da abbattere.</p>
+      <p>Un giovane mago, quattro luoghi e cinque reami da esplorare, sessantasei incantesimi in otto scuole, quattro lame da trovare, la leggendaria Excalibur nella roccia, l'ascia dei temporali e cinque boss da abbattere.</p>
       <div class="pick" id="pickS"></div>
       <ul class="spells">
       </ul>
@@ -219,7 +219,7 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29966300?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29966362?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -362,7 +362,13 @@ const SPELLS=[
  ["1","Carica","Carica del re","#fff2b0","<path d=\"M2 16h12M2 24h10M2 32h12\" stroke=\"#ffc840\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M14 21h22l10 3-10 3H14z\" fill=\"#fffbe6\" stroke=\"#7a5a10\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M16 14v20\" stroke=\"#e9b93c\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M40 10l1.500 4 4 1.500-4 1.500-1.500 4-1.500-4-4-1.500 4-1.500z\" fill=\"#fff\"/>"],
  ["1","Egida","Egida di Avalon","#ffe9a0","<path d=\"M6 40a18 18 0 0 1 36 0\" fill=\"rgba(255,233,160,.25)\" stroke=\"#ffe48a\" stroke-width=\"3.5\" stroke-linecap=\"round\"/><path d=\"M22 12h4v24h-4z\" fill=\"#fffbe6\" stroke=\"#7a5a10\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M16 14h16\" stroke=\"#e9b93c\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M24 4v6\" stroke=\"#24408a\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M2 42h44\" stroke=\"#ffc840\" stroke-width=\"3\" stroke-linecap=\"round\"/>"],
  ["1","Giudizio","Giudizio","#fff2b0","<path d=\"M9 4h4v18l-2 5-2-5zM22 2h4v26l-2 6-2-6zM35 6h4v16l-2 5-2-5z\" fill=\"#fffbe6\" stroke=\"#7a5a10\" stroke-width=\"2\" stroke-linejoin=\"round\"/><path d=\"M6 8h10M19 7h10M32 10h10\" stroke=\"#e9b93c\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M4 42h40M11 34v4M24 38v2M37 34v4\" stroke=\"#ffc840\" stroke-width=\"3\" stroke-linecap=\"round\"/>"],
- ["1","Luce","Luce di Excalibur","#fff7c8","<path d=\"M17 46 20 4h8l3 42z\" fill=\"#fff7c8\" stroke=\"#ffc840\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M24 6v38\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M8 14l5 3M6 26h6M8 38l5-3M40 14l-5 3M42 26h-6M40 38l-5-3\" stroke=\"#ffe48a\" stroke-width=\"3\" stroke-linecap=\"round\"/>"]
+ ["1","Luce","Luce di Excalibur","#fff7c8","<path d=\"M17 46 20 4h8l3 42z\" fill=\"#fff7c8\" stroke=\"#ffc840\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><path d=\"M24 6v38\" stroke=\"#fff\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M8 14l5 3M6 26h6M8 38l5-3M40 14l-5 3M42 26h-6M40 38l-5-3\" stroke=\"#ffe48a\" stroke-width=\"3\" stroke-linecap=\"round\"/>"],
+ ["1","Tuono","Colpi del tuono","#8ff5e4","<path d=\"M8 36A24 24 0 0 1 40 12\" fill=\"none\" stroke=\"#8ff5e4\" stroke-width=\"6\" stroke-linecap=\"round\"/><path d=\"M26 16l-9 14h8l-4 14 15-18h-9l6-10z\" fill=\"#fff\" stroke=\"#5a46b8\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>"],
+ ["1","Lancio","Lancio e ritorno","#bff8ee","<path d=\"M36 12a17 17 0 1 0 5 16\" fill=\"none\" stroke=\"#8ff5e4\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M30 6l9 6-8 7z\" fill=\"#8ff5e4\"/><path d=\"M18 34 29 19\" stroke=\"#d9cdb6\" stroke-width=\"4\" stroke-linecap=\"round\"/><path d=\"M24 14c8-1 12 5 11 13-3-5-6-7-11-7z\" fill=\"#55617a\" stroke=\"#c8bcff\" stroke-width=\"2\" stroke-linejoin=\"round\"/>"],
+ ["1","Richiamo","Richiamo dei fulmini","#8ff5e4","<path d=\"M6 14c0-6 8-9 12-5 4-6 15-5 16 2 6-1 10 7 4 10H10c-4 0-5-4-4-7z\" fill=\"#5a6478\" stroke=\"#c8bcff\" stroke-width=\"2\"/><path d=\"M14 24l-4 9h5l-3 10 9-13h-5l3-6zM32 24l-4 9h5l-3 10 9-13h-5l3-6z\" fill=\"#8ff5e4\" stroke=\"#fff\" stroke-width=\"1.2\" stroke-linejoin=\"round\"/>"],
+ ["1","Volo","Volo di tempesta","#c8bcff","<path d=\"M24 4l9 14h-6v14h-6V18h-6z\" fill=\"#c8bcff\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/><path d=\"M10 30l4 5-5 3 5 6M38 30l-4 5 5 3-5 6M24 35v9\" fill=\"none\" stroke=\"#8ff5e4\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],
+ ["1","Fiume","Fiume di folgori","#9fb8ff","<path d=\"M4 26l9-5 3 7 9-8 3 8 8-7 8 3\" fill=\"none\" stroke=\"#8ff5e4\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M4 26l10 7 6-5 8 9 5-7 11 4M8 24l10-10 6 4 12-8\" fill=\"none\" stroke=\"#a48cff\" stroke-width=\"2.500\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/>"],
+ ["1","Occhio","Occhio della tempesta","#c8bcff","<path d=\"M24 5a19 19 0 1 1-17 11M24 12a12 12 0 1 0 11 8\" fill=\"none\" stroke=\"#c8bcff\" stroke-width=\"3.500\" stroke-linecap=\"round\"/><path d=\"M27 14l-9 12h7l-3 12 11-15h-7z\" fill=\"#8ff5e4\" stroke=\"#fff\" stroke-width=\"1.5\" stroke-linejoin=\"round\"/>"]
 ],NSP=SPELLS.length,IDS=SPELLS.map((_,i)=>i+1);
 /* ---------- the schools: short name, full name, colour, what it is about, its spells in key order (from the quickest to the strongest).
    The numbers are the places in the list above: they travel between players, so they never change ---------- */
@@ -379,7 +385,8 @@ const WSC=[['Spada','Spada','#dfe8f8','La spada che hai trovato: si impugna sceg
  ['Katana','Katana','#ff8aa6','La katana che hai trovato: si impugna scegliendo questa scuola',[72,73,74,75,76],'katana'],
  ['Spada lunga','Spada lunga','#ffd98a','La spada lunga che hai trovato: si impugna scegliendo questa scuola',[77,78,79,80,81],'lunga'],
  ['Scimitarra','Scimitarra','#7af0c8','La scimitarra che hai trovato: si impugna scegliendo questa scuola',[82,83,84,85,86],'scimitarra'],
- ['Excalibur','Excalibur','#ffe48a','Excalibur, la spada leggendaria che hai estratto dalla roccia: si impugna scegliendo questa scuola',[87,88,89,90,91],'excalibur']];
+ ['Excalibur','Excalibur','#ffe48a','Excalibur, la spada leggendaria che hai estratto dalla roccia: si impugna scegliendo questa scuola',[87,88,89,90,91],'excalibur'],
+ ['Nembifera','Nembifera','#8ff5e4','Nembifera, l\'ascia dei temporali: volo e fulmini finché la tieni in mano. Si impugna scegliendo questa scuola',[92,93,94,95,96,97],'nembifera']];
 for(const p of [...SCHOOLS,...WSC])p[4].forEach((s,i)=>{SPELLS[s-1][0]='1234567890F'[i];});
 const svg=p=>`<svg viewBox="0 0 48 48" aria-hidden="true">${p}</svg>`;
 $('bar').innerHTML=[...SCHOOLS,...WSC].flatMap(p=>p[4]).map(n=>[SPELLS[n-1],n-1]).map(([s,i])=>`<button class="slot" id="s${i+1}" type="button" aria-label="${s[2]}" title="${s[2]}" style="--c:${s[3]}"><kbd>${s[0]}</kbd>${svg(s[4])}<span>${s[1]}</span><i class="cd"></i></button>`).join('');
@@ -1203,6 +1210,14 @@ function sfx_(n,k){k=k||1;if(muted||!ac()||!MG)return;const t=AC.currentTime;
  else if(n==='exCall'){noise(t,.75,'bandpass',300,2300,.3,1.2);tone(t,.7,'sine',70,150,.24);}
  // the blade is full: a gust and a thump
  else if(n==='exFull'){noise(t,.24,'bandpass',1200,4200,.3,1);tone(t,.24,'sine',180,60,.42);}
+ // a bolt of the axe: a dry crack and a short rumble
+ else if(n==='tnBolt'){noise(t,.07,'highpass',2600,5200,.3*k);noise(t+.015,.6,'lowpass',R(1500,2100),80,.62*k);tone(t,.36,'sine',R(105,130),34,.42*k);}
+ else if(n==='tnBig'){noise(t,.14,'highpass',1800,5200,.42*k);noise(t+.02,1.7,'lowpass',2400,55,.95*k);tone(t,1.1,'sine',92,26,.75*k);noise(t+.35,1.2,'lowpass',420,60,.4*k);}
+ else if(n==='tnArc'){for(let i=0;i<4;i++)noise(t+i*.035+R(0,.02),.035,'bandpass',R(1400,3600),900,.2*k,1.6);}
+ else if(n==='tnThrow'){for(let i=0;i<4;i++)noise(t+i*.11,.13,'bandpass',420,1700,(.34-i*.06)*k,1.3);}
+ else if(n==='tnCatch'){noise(t,.12,'lowpass',900,160,.5);tone(t,.14,'sine',150,62,.4);noise(t+.02,.06,'highpass',3000,1800,.1);}
+ else if(n==='tnFly'){noise(t,.8,'bandpass',240,2200,.42,.9);tone(t,.5,'sine',70,140,.3);}
+ else if(n==='tnRise'){noise(t,.8,'bandpass',220,1500,.28,1);tone(t,.8,'sine',46,96,.34);}
  else if(n==='tick'){noise(t,.04,'highpass',R(2000,5000),1500,.1);}
 }
 function hum(type,f0,f1,dur,pk){if(muted||!ac()||!MG)return null;const t=AC.currentTime,o=AC.createOscillator();o.type=type;o.frequency.setValueAtTime(f0,t);o.frequency.linearRampToValueAtTime(f1,t+dur);const g=AC.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(pk,t+.25);o.connect(g);g.connect(MG);o.start();
@@ -1211,7 +1226,7 @@ function hum(type,f0,f1,dur,pk){if(muted||!ac()||!MG)return null;const t=AC.curr
 /* ---------- state ---------- */
 let P={x:1,z:22,y:0,vy:0,yaw:0,pitch:.02,face:0,walk:0,moving:false};
 let fp=false,started=false,sel=1,cast=null,poseT=0,runeT=9,camDist=6.5,purpleHold=0;
-const CDMAX=[0,.45,12,2.5,5,8,6,8,1.2,2.5,4,5,4,3,5,5,2.5,4,5,3,2,6,4,3,4,2.5,5,.8,8,4,8, 4,4.5,3.5,14,7, 10,1.6,3,3,9,4.5,5.5,14,5,8, 4.5, .3,5,4.5,3.5,8,5,7,9, 6, 3,5,5,5,7, 12, 6,3.5,8,12, 10, .34,4,6,5,9, .2,5,6,7,8, .62,5,4,7,11, .26,2.5,5,8,10, .34,4.5,10,8,13];let cd=CDMAX.map(()=>0);
+const CDMAX=[0,.45,12,2.5,5,8,6,8,1.2,2.5,4,5,4,3,5,5,2.5,4,5,3,2,6,4,3,4,2.5,5,.8,8,4,8, 4,4.5,3.5,14,7, 10,1.6,3,3,9,4.5,5.5,14,5,8, 4.5, .3,5,4.5,3.5,8,5,7,9, 6, 3,5,5,5,7, 12, 6,3.5,8,12, 10, .34,4,6,5,9, .2,5,6,7,8, .62,5,4,7,11, .26,2.5,5,8,10, .34,4.5,10,8,13, .4,4.5,7,3.5,8,16];let cd=CDMAX.map(()=>0);
 const PAD={on:false,wh:false,rm:0};let keys={};const joy={x:0,y:0,id:null};
 const tmp=new THREE.Vector3(),tmp2=new THREE.Vector3();
 const ray=new THREE.Raycaster(),v2=new THREE.Vector2();
@@ -3141,7 +3156,7 @@ const sealsTxt=()=>M&&M.castle?` · Sigilli ${(SEALS[M.id]||new Set()).size} / 5
    Runs after the map's own build(), with its own dice, so what was there before stays where it is.
    Everything solid goes through put(): it can be cut, blown up and thrown like the rest */
 // places that must stay clear: arrival, seals, castle and its circle, the shrine, the rock of Excalibur, the other swords
-function wdKeep(x,z,r){const n=(a,b,q)=>Math.hypot(x-a,z-b)<q+r;if(n(M.spawn[0],M.spawn[1],11))return false;const s=SHP[M.id],w=WPX[M.id];if(s&&n(s[0],s[1],6)||w&&n(w[0],w[1],7))return false;for(const q of WPL)if(!q.need&&q.at[0]===MAPS.indexOf(M)&&n(q.at[1],q.at[2],4))return false;
+function wdKeep(x,z,r){const n=(a,b,q)=>Math.hypot(x-a,z-b)<q+r;if(n(M.spawn[0],M.spawn[1],11))return false;const s=SHP[M.id],w=WPX[M.id];if(s&&n(s[0],s[1],6)||w&&n(w[0],w[1],7))return false;const y=WPY[M.id];if(y&&n(y[0],y[1],5))return false;for(const q of WPL)if(!q.need&&q.at[0]===MAPS.indexOf(M)&&n(q.at[1],q.at[2],4))return false;
  if(M.seals)for(const q of M.seals)if(n(q[0],q[1],7))return false;const c=M.castle;return !(c&&(Math.hypot(x-c.x,(z-c.z)*.9)<47+r||Math.abs(x)<9+r&&z>c.z&&z<c.z+62));}
 // the nearest good place to a wished one: dry, level enough, off the road, nothing in the way
 function wdSpot(x,z,r,o){o=o||{};for(let q=0;q<(o.n||60);q++){const a=q*2.4,d=Math.sqrt(q)*(o.st||2.6),X=x+Math.cos(a)*d,Z=z+Math.sin(a)*d;if(Math.hypot(X,Z)>238||!wdKeep(X,Z,r)||(!o.wet&&baseH(X,Z)<.3)||(!o.road&&pathD(X,Z)<r*.8+2)||slope(X,Z,Math.min(r,5))>(o.sl||2.4)||!free(X,Z,r,.3))continue;return[X,Z];}return null;}
@@ -5010,7 +5025,7 @@ const EPO={
  fling(g){LUN(g);g.lean=[.3];g.twist=[-.3];g.hL=[-.1,1.1,-.62];g.hR=[.2,1.12,-.62];g.cL=g.cR=[1];g.shout=true;},
  avatar(g){const q=Math.sin(T*3)*.03;g.hip=[0,.95,0];g.lean=[-.1];g.twist=[0];g.fL=[-.08,.2,.1];g.fR=[.09,.3,.2];g.hL=[-.66,1.42+q,-.1];g.hR=[.66,1.42-q,-.1];g.cL=g.cR=[.05];g.head=[.12,0];},
  pour(g){const q=Math.sin(T*44)*.008;g.hip=[0,.95,0];g.lean=[.24];g.twist=[0];g.fL=[-.1,.22,.3];g.fR=[.12,.34,.42];g.hL=[-.16,1.42+q,-.62];g.hR=[.16,1.42-q,-.62];g.cL=g.cR=[.05];g.shout=true;}};
-function elPose(g,mv,dt){const n=act&&act.ep||(cast&&cast.s>19&&NS[cast.s].ep)||(EL.pt>0?EL.p:'')||(EL.fly&&!cast&&!act?'fly':'')||egPose();if(BH.sh||BH.dash>0||BH.down>0||BH.on&&(BH.ph==='dead'||BH.ph==='lost')){MU.staff.g.visible=true;return;}if(n)EL.qt=1.1;else EL.qt-=dt;MU.staff.g.visible=!(EL.qt>0);if(!n)return;const l=[g.hip,g.fL,g.fR];g.rate=24;EPO[n](g);if(EG.fl&&!act&&n!=='egH'&&n!=='egS'){g.hip=[0,.94,0];g.fL=[-.12,.16,.14];g.fR=[.14,.26,.24];}if(mv&&!EL.fly&&!EG.fl)[g.hip,g.fL,g.fR]=l;}
+function elPose(g,mv,dt){const n=act&&act.ep||(cast&&cast.s>19&&NS[cast.s].ep)||(EL.pt>0?EL.p:'')||(EL.fly&&!cast&&!act?EL.fly.ax?'axFly':'fly':'')||egPose();if(BH.sh||BH.dash>0||BH.down>0||BH.on&&(BH.ph==='dead'||BH.ph==='lost')){MU.staff.g.visible=true;return;}if(n)EL.qt=1.1;else EL.qt-=dt;MU.staff.g.visible=!(EL.qt>0);if(!n)return;const l=[g.hip,g.fL,g.fR];g.rate=24;EPO[n](g);if(EG.fl&&!act&&n!=='egH'&&n!=='egS'){g.hip=[0,.94,0];g.fL=[-.12,.16,.14];g.fR=[.14,.26,.24];}if(mv&&!EL.fly&&!EG.fl)[g.hip,g.fL,g.fR]=l;}
 // where a hand is, also in first person
 function hnd(s){const f=fwd(),r=rgt();if(fp&&!CX)return V3(P.x+f.x*.8+r.x*s*.28,P.y+1.4,P.z+f.z*.8+r.z*s*.28);const v=(s<0?MU.aL:MU.aR).h.g.getWorldPosition(V3());return v.addScaledVector(f,.08);}
 // what the hero points at, also for a mate. The boss draws the aim a little
@@ -5088,7 +5103,7 @@ NS[25]={col:'#ffe2a8',ep:'wind',begin(){const o=[.9,1.5,2.1].map((r,i)=>ringS(r,
 
 /* ---- 26 air: flight on a ball of wind. The same key comes down like a hammer ---- */
 NS[26]={begin(){cast=null;if(ride){say('Scendi prima dalla barca');return;}if(EL.fly){if(EL.fly.t>.4)flyEnd(true);return;}cd[26]=.4;EL.fly={t:0,h:P.y+3.2,m:BF.on?5.5:14,r:[0,1,2].map(i=>ringS(1.15-i*.22,{w:.2,f:15,op:.9}))};P.vy=0;elCast(2,1.2);sfx('gust',1.2);burst(AI,V3(P.x,P.y+.2,P.z),22,.8,14,2,.8,.4,1.5,1);if(!BF.on)say('Volo: muoviti guardando in alto o in basso, '+(PAD.on?padG().a:kn('Space'))+' sale, stesso tasto per piombare a terra');},end(){}};
-function flyEnd(dive){const F=EL.fly;if(!F)return;EL.fly=null;F.r.forEach(q=>kill(q.m));cd[26]=CDMAX[26];if(!dive)return;let t=0;const hh=P.y;ep('stomp',1.2);P.vy=-34;sfx('whoosh');const cx=CX;fxl.push(dt=>{t+=dt;P.vy=Math.min(P.vy,-34);if(t<(cx?2.5:60)&&P.y>floorH()+.35&&!(cx&&t>.7))return true;const p=V3(P.x,gy(P.x,P.z)+.4,P.z),k=clamp((hh-p.y)/14,.25,1);hurtAt(p,9,34+44*k,{post:12});ep('stomp',.4);EL.t=.2;burst(AI,p,20,1.6,32,3,.6,.4,1.3,1);for(let i=0;i<7;i++){const a0=i*.9;swoosh([...Array(16)].map((_,j)=>{const u=j/15,r=1+u*(7+5*k),a=a0+u*1.7,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;return V3(x,gy(x,z)+.5,z);}),{w:.4,life:.5,L:.8,f:4});}blast(p,4+4*k,16);carve(p.x,p.z,p.x,p.z,2+3*k,.4+.4*k);debris(p,8,1.5,11,DIRT);sfx('boom',.9);shake(.6);return false;});}
+function flyEnd(dive){const F=EL.fly;if(!F)return;EL.fly=null;if(F.ax){cd[95]=CDMAX[95];if(dive)tnDive();return;}F.r.forEach(q=>kill(q.m));cd[26]=CDMAX[26];if(!dive)return;let t=0;const hh=P.y;ep('stomp',1.2);P.vy=-34;sfx('whoosh');const cx=CX;fxl.push(dt=>{t+=dt;P.vy=Math.min(P.vy,-34);if(t<(cx?2.5:60)&&P.y>floorH()+.35&&!(cx&&t>.7))return true;const p=V3(P.x,gy(P.x,P.z)+.4,P.z),k=clamp((hh-p.y)/14,.25,1);hurtAt(p,9,34+44*k,{post:12});ep('stomp',.4);EL.t=.2;burst(AI,p,20,1.6,32,3,.6,.4,1.3,1);for(let i=0;i<7;i++){const a0=i*.9;swoosh([...Array(16)].map((_,j)=>{const u=j/15,r=1+u*(7+5*k),a=a0+u*1.7,x=p.x+Math.cos(a)*r,z=p.z+Math.sin(a)*r;return V3(x,gy(x,z)+.5,z);}),{w:.4,life:.5,L:.8,f:4});}blast(p,4+4*k,16);carve(p.x,p.z,p.x,p.z,2+3*k,.4+.4*k);debris(p,8,1.5,11,DIRT);sfx('boom',.9);shake(.6);return false;});}
 function flyMove(dt){const F=EL.fly;if(CX)return;const sp=P.sp||0,up=keys.Space?8:0,lk=P.moving?-Math.sin(P.pitch-.16)*sp*.8*((keys.KeyS||joy.y<-.4)?-1:1):0,g=floorH();F.h=clamp(F.h+(up+lk)*dt,g+1.7,BF.on?g+3.2:1e4);P.vy=0;P.y=lerp(P.y,F.h+Math.sin(T*2.2)*.1,1-Math.exp(-dt*4.5));P.air=.1;}
 
 /* ---- 27 water: a ring round the hips, let go as a whip. Held, it strikes three times ---- */
@@ -5162,8 +5177,8 @@ NS[30]={col:'#d8f4ff',begin(){if(ride){cast=null;say('Scendi prima dalla barca')
 function dropStones(){for(const o of EL.st){scene.remove(o.m);debris(o.m.position,o.big?8:3,.5,4,DIRT);}EL.st=[];}
 function elUp(dt){kuUp(dt);EL.pt=Math.max(0,EL.pt-dt);EL.t+=dt;const c=cast&&cast.s>19?cast:null;if(EL.hv&&(!c||c.s!==EL.hv.s)){EL.hv.k();EL.hv=null;}if(EL.hv)EL.hv.up(c);
  if(c&&NS[c.s].hold)srcd(c.s,()=>NS[c.s].hold(c,dt));if(EL.st.length){if(c&&c.s===20)for(const o of EL.st)stonePos(o,dt);else dropStones();}
- const F=EL.fly;if(F){F.t+=dt;F.r.forEach((q,i)=>{q.m.visible=!inDomain;q.m.position.set(P.x,P.y-.32+i*.16,P.z);q.m.rotation.set(.35*Math.sin(T*4+i*2),T*(11-i*3)*(i%2?-1:1),.35*Math.cos(T*4+i*2));q.U.uO.value=.9*sm(0,.3,F.t);});if(Math.random()<dt*20)AI.emit(V3(P.x+R(-.5,.5),P.y-.3,P.z+R(-.5,.5)),V3(R(-3,3),R(-4,-1),R(-3,3)),.6,.2,.6,0);if(F.t>F.m||inDomain)flyEnd(false);}}
-function elClear(){kuClear();woodClear();petClear();EG.lk=EG.fl=null;if(EG.wk){EG.wk.w.forEach(w=>kill(w.m));EG.wk=null;}if(EL.hv){EL.hv.k();EL.hv=null;}if(EL.st.length)dropStones();if(EL.fly){EL.fly.r.forEach(q=>kill(q.m));EL.fly=null;cd[26]=CDMAX[26];}EL.pt=0;}
+ const F=EL.fly;if(F){F.t+=dt;F.r.forEach((q,i)=>{q.m.visible=!inDomain;q.m.position.set(P.x,P.y-.32+i*.16,P.z);q.m.rotation.set(.35*Math.sin(T*4+i*2),T*(11-i*3)*(i%2?-1:1),.35*Math.cos(T*4+i*2));q.U.uO.value=.9*sm(0,.3,F.t);});if(F.ax)tnTrail(F,dt);else if(Math.random()<dt*20)AI.emit(V3(P.x+R(-.5,.5),P.y-.3,P.z+R(-.5,.5)),V3(R(-3,3),R(-4,-1),R(-3,3)),.6,.2,.6,0);if(F.t>F.m||inDomain)flyEnd(false);}}
+function elClear(){kuClear();woodClear();petClear();EG.lk=EG.fl=null;if(EG.wk){EG.wk.w.forEach(w=>kill(w.m));EG.wk=null;}if(EL.hv){EL.hv.k();EL.hv=null;}if(EL.st.length)dropStones();if(EL.fly){EL.fly.r.forEach(q=>kill(q.m));const s=EL.fly.ax?95:26;EL.fly=null;cd[s]=CDMAX[s];}EL.pt=0;}
 
 /* ---------- a fifth school: the golden fox with nine tails ----------
    One body of flat yellow light. Vertex colour: r 0 skin, .5 dark seal marks, 1 white (teeth, eyes); g how much it burns orange */
@@ -5654,6 +5669,8 @@ NS[66]={col:'#ff3a30',begin(){cast=null;cd[66]=CDMAX[66];const bo=BF.on,q=eAim(b
    A new weapon is one entry in WPL (with its model `mk` and its three colours `C`), one page in WSC, its carry pose in wpPose and its spells; the rest is shared ---- */
 // the rock of Excalibur stands near the middle of every map (WPX, by map id: the nearest free flat ground to the centre), as the user chose after the test. It is one sword: once pulled, every rock is empty. It comes out only behind the `need` foes
 const WPX={villaggio:[3,0],citta:[0,9],foresta:[0,0],isola:[28,0],eclisse:[12,-6],sole:[0,20],luna:[-10,30],ruota:[-10,6],newyork:[0,0]};
+// the axe of the storms fell in every map, a short walk from the arrival (WPY, by map id). It is free to take, and like Excalibur it is one: once taken, it is gone from every map
+const WPY={villaggio:[17,8],citta:[12,3],foresta:[15,5],isola:[24,67],eclisse:[12,158],sole:[12,160],luna:[12,160],ruota:[12,166],newyork:[13,164]};
 const WPL=[{id:'spada',n:'Spada del viandante',k:'Corpo a corpo',c:'#9fe8ff',C:[0xffffff,0x9fe8ff,0x4aa8ff],at:[0,7.5,11],mk:wpSword,len:1.12,
  d:'Una catena di tre fendenti e quattro mosse. Si impugna scegliendo la scuola Spada.',hint:'Si dice che una lama aspetti nella piazza del villaggio, conficcata in una pietra.',
  ic:'<path d="M9 39 34 14l5-5-1 6-25 25z" fill="#e9f0fa" stroke="#14203a" stroke-width="2" stroke-linejoin="round"/><path d="M8 30l10 10" stroke="#e0aa48" stroke-width="4" stroke-linecap="round"/><path d="M6 42l5-5" stroke="#3b2f5a" stroke-width="4" stroke-linecap="round"/>'},
@@ -5670,11 +5687,15 @@ const WPL=[{id:'spada',n:'Spada del viandante',k:'Corpo a corpo',c:'#9fe8ff',C:[
 {id:'excalibur',n:'Excalibur',k:'★ Leggendaria',c:'#ffe48a',C:[0xffffff,0xfff2b0,0xffc840],at:[0,-15,6],mk:wpExc,len:1.36,leg:1,need:20,
  d:'La spada dei re. Fendenti che lanciano luce, uno scudo che ferma ogni colpo, spade dal cielo e un raggio che attraversa il campo. Si impugna scegliendo la scuola Excalibur.',
  hint:()=>'Una spada dorata è conficcata in una grande roccia al centro di ogni mappa, sotto un\'alta colonna di luce dorata. Cede solo a chi ha sconfitto 20 nemici: tu sei a '+Math.min(wpN(),20)+' su 20. I nemici sono nei regni, o dove risvegli un santuario.',
- ic:'<path d="M24 3l4 5v22h-8V8z" fill="#fffbe6" stroke="#7a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M24 8v20" stroke="#ffc840" stroke-width="2.5" stroke-linecap="round"/><path d="M10 27c5 4 9 5 14 5s9-1 14-5c-2 7-7 9-14 9s-12-2-14-9z" fill="#e9b93c" stroke="#7a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M24 36v7" stroke="#24408a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="45" r="2.6" fill="#e9b93c" stroke="#7a5a10" stroke-width="1.5"/><circle cx="24" cy="32" r="2.6" fill="#3a8cff" stroke="#fff" stroke-width="1"/><path d="M6 8l1.500 4 4 1.500-4 1.500L6 19l-1.500-4-4-1.500 4-1.500zM41 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fff2b0"/>'}];
+ ic:'<path d="M24 3l4 5v22h-8V8z" fill="#fffbe6" stroke="#7a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M24 8v20" stroke="#ffc840" stroke-width="2.5" stroke-linecap="round"/><path d="M10 27c5 4 9 5 14 5s9-1 14-5c-2 7-7 9-14 9s-12-2-14-9z" fill="#e9b93c" stroke="#7a5a10" stroke-width="2" stroke-linejoin="round"/><path d="M24 36v7" stroke="#24408a" stroke-width="5" stroke-linecap="round"/><circle cx="24" cy="45" r="2.6" fill="#e9b93c" stroke="#7a5a10" stroke-width="1.5"/><circle cx="24" cy="32" r="2.6" fill="#3a8cff" stroke="#fff" stroke-width="1"/><path d="M6 8l1.500 4 4 1.500-4 1.500L6 19l-1.500-4-4-1.500 4-1.500zM41 14l1 3 3 1-3 1-1 3-1-3-3-1 3-1z" fill="#fff2b0"/>'},
+{id:'nembifera',n:'Nembifera',k:'★ Leggendaria',c:'#8ff5e4',C:[0xffffff,0x8ff5e4,0x8a6cff],at:[-1,0,0],mk:wpAxe,len:1.3,leg:1,sky:1,
+ d:'L\'ascia dei temporali. Chi la impugna vola, la lancia e la vede tornare in mano, chiama i fulmini e porta con sé la tempesta. Si impugna scegliendo la scuola Nembifera.',
+ hint:'Un\'ascia è caduta dal cielo in ogni mappa, poco lontano dal punto d\'arrivo. Cerca la colonna di luce turchese su cui cadono i fulmini: basta avvicinarsi per prenderla.',
+ ic:'<path d="M14 45 27 9" stroke="#d9cdb6" stroke-width="4" stroke-linecap="round"/><path d="M27 6c13 1 18 12 14 25-4-7-9-10-18-9z" fill="#55617a" stroke="#8ff5e4" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 12 12 7M22 17l-13-1M20 22 9 25" stroke="#c9783f" stroke-width="3" stroke-linecap="round"/><path d="M8 32l-4 6h5l-3 7" fill="none" stroke="#a48cff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'}];
 const WP={own:new Set((Array.isArray(stor('arcana-armi').o)?stor('arcana-armi').o:[]).filter(i=>WPL.some(w=>w.id===i))),on:false,k:0,lie:[],map:-1,fp:null,fps:[],ban:null,ctr:0,arm:0,gh:0,vx:0,vz:0,lx:0,lz:0,kc:Math.max(0,stor('arcana-armi').k|0),aeg:0},WPM={x:0,z:0,t:0,vx:0,vz:0},wpMx=new THREE.Matrix4();
 let RGW=null; // the weapons of a roguelike run (null outside the mode): while a run is on, only those count
 // a boss fight lends the weapons that lie around the maps (not the one that asks for `need` foes); the foes counted for the rock are those of the run while a run is on
-const wpLent=id=>!RGW&&BF.on&&WPL.some(w=>w.id===id&&!w.need),wpHas=id=>(RGW||WP.own).has(id)||wpLent(id),wpN=()=>RGW?RG.kx:WP.kc,wpLock=i=>!!PAGES[i][4]&&!wpHas(PAGES[i][4]);
+const wpLent=id=>!RGW&&BF.on&&WPL.some(w=>w.id===id&&!w.leg),wpHas=id=>(RGW||WP.own).has(id)||wpLent(id),wpN=()=>RGW?RG.kx:WP.kc,wpLock=i=>!!PAGES[i][4]&&!wpHas(PAGES[i][4]);
 // a page that is still locked is stepped over, in the way the player was going
 function wpPage(i){const n=PAGES.length,d=i===page-1?-1:1;let j=(i%n+n)%n,g=0;while(wpLock(j)&&g++<n)j=((j+d)%n+n)%n;return j;}
 const wpSave=()=>stor('arcana-armi',{o:[...WP.own],k:WP.kc});
@@ -5721,12 +5742,30 @@ function wpExc(){const b=MK.B(),pr=t=>Math.min(1,.5+t*9)*(t>.88?Math.max(.03,(1-
  b.at(0,0,0).tube([0,.12,0],[-.27,.21,0],.036,.015,0xe9b93c,0,{bulge:1.3}).tube([0,.12,0],[.27,.21,0],.036,.015,0xe9b93c,0,{bulge:1.3}).ball(.028,-.28,.215,0,0xfff0b0).ball(.028,.28,.215,0,0xfff0b0).ball(.05,0,.125,0,0xe9b93c).ball(.034,0,.125,.03,0x3a8cff).glowLast(1).ball(.034,0,.125,-.03,0x3a8cff).glowLast(1);
  b.cyl(.023,.02,.27,8,0,-.135,0,0,0x24408a).ball(.028,0,-.05,0,0xe9b93c,0,1,.3,1).ball(.027,0,-.14,0,0xe9b93c,0,1,.3,1).ball(.026,0,-.23,0,0xe9b93c,0,1,.3,1).ball(.045,0,-.3,0,0xe9b93c).ball(.022,0,-.3,.032,0x3a8cff).glowLast(.9);
  const m=MK.steel(b.done()),gl=sprite(texGlow,0xffdc6a,true,m);gl.position.y=.72;gl.scale.setScalar(.95);gl.material.opacity=.3;return m;}
+/* Nembifera: a slate crescent on one side, three copper prongs that catch the lightning on the other, a crystal above, a haft of pale ash bound in copper */
+function wpAxe(){const b=MK.B(),SL=0x55617a,CU=0xc9783f,AS=0xd9cdb6,cr=(y0,y1,xo,xi,d,c,gl)=>{const n=14,L=[];for(let i=0;i<=n;i++){const u=i/n*2-1,o=xo(u),q=Math.min(xi(u),o-.004),w=(o-q)/2;L.push([lerp(y0,y1,i/n),Math.max(.002,w),d*Math.min(1,(1-u*u)*3+.12),(o+q)/2,0,2]);}b.loft(L,c,gl||0,{seg:14,sub:2});};
+ const out=u=>.05+.4*Math.sqrt(Math.max(0,1-u*u*.86)),inn=u=>-.05+.27*Math.sqrt(Math.max(0,1-u*u*.94));
+ b.at(0,0,0);cr(.5,1.26,out,inn,.03,SL);cr(.53,1.23,u=>out(u)+.012,u=>out(u)-.035,.012,0x8ff5e4,1);
+ b.tube([0,.8,0],[.24,.72,0],.03,.022,CU).tube([0,.98,0],[.24,1.04,0],.03,.022,CU).tube([.02,.89,0],[.27,.89,0],.018,.014,0xa48cff,1);
+ for(const [y,l,r] of [[1.04,.3,.2],[.89,.36,0],[.74,.3,-.2]]){b.tube([0,y,0],[-l*.55,y+r*.25,0],.028,.022,CU).tube([-l*.55,y+r*.25,0],[-l,y+r*.75,0],.022,.007,CU).ball(.02,-l,y+r*.75,0,0xa48cff).glowLast(1);}
+ b.cyl(.052,.046,.46,10,0,.67,0,0,0x3a4256).ball(.06,0,.69,0,CU,0,1,.35,1).ball(.06,0,1.11,0,CU,0,1,.35,1).cone(.036,.22,6,0,1.14,0,0,0x8ff5e4).glowLast(.9);
+ b.cyl(.024,.027,1.02,8,0,-.34,0,0,AS);for(const y of [-.3,-.02,.24,.5])b.ball(.034,0,y,0,CU,0,1,.42,1);b.cyl(.03,.03,.22,8,0,-.26,0,0,0x2e3448).ball(.042,0,-.38,0,CU).ball(.026,0,-.42,0,0x8ff5e4).glowLast(1);
+ const m=MK.steel(b.done()),gl=sprite(texGlow,0x7af0dc,true,m);gl.position.set(.1,.9,0);gl.scale.setScalar(1.1);gl.material.opacity=.3;return m;}
+// the ray over the axe: seen from the whole map against a bright sky too (so it covers what is behind instead of only adding light), turning bands of violet round a white core. It widens with the distance, so it never gets thin
+const tnRayG=(()=>{const g=new THREE.CylinderGeometry(1,1,1,28,1,true);g.translate(0,.5,0);return g;})();
+function tnRay(g){const mk=(core)=>{const m=new THREE.ShaderMaterial({uniforms:{uT:bigU.uT,uC:{value:core},uN:{value:1}},transparent:true,depthWrite:false,side:THREE.FrontSide,
+  vertexShader:'varying vec2 vU;varying float vF;void main(){vU=uv;vec4 q=modelViewMatrix*vec4(position,1.);vF=abs(dot(normalize((modelViewMatrix*vec4(normal.x,0.,normal.z,0.)).xz),normalize(q.xz)));gl_Position=projectionMatrix*q;}',
+  fragmentShader:'uniform float uT,uC,uN;varying vec2 vU;varying float vF;void main(){float s=.5+.5*sin(vU.x*12.566+vU.y*46.-uT*3.2),p=smoothstep(.86,1.,fract(vU.y*5.-uT*.7));vec3 c=mix(vec3(.02,.72,.68),vec3(.42,.26,.95),s*.55);c=mix(c,vec3(.86,1.,.97),uC>.5?.8:p*.5);float a=(uC>.5?.85:.62)*pow(vF,uC>.5?1.2:1.6)*(1.-smoothstep(.55,1.,vU.y))*mix(smoothstep(.012,.05,vU.y)*(uC>.5?.6:.75),1.,uN);gl_FragColor=vec4(c,a);}'});const o=new THREE.Mesh(tnRayG,m);o.frustumCulled=false;o.renderOrder=2+core;return o;};
+ const r=new THREE.Group(),a=mk(0),b=mk(1);r.add(a,b);g.add(r);r.userData.f=l=>{const w=clamp(l*.022,1,3.6);a.scale.set(w,170,w);b.scale.set(w*.3,170,w*.3);a.material.uniforms.uN.value=b.material.uniforms.uN.value=sm(9,24,l);};r.userData.f(20);return r;}
+// where it fell: a ring of glassy shards round a burnt hollow; the axe hangs above it and the sky keeps looking for it
+function tnNest(b,x,z){const h0=worldH(x,z);b.at(0,0,0).ball(1.1,0,-.02,0,0x23262e,0,1,.12,1);for(let i=0;i<11;i++){const a=i/11*6.283,r=1.15+.35*Math.sin(i*2.3),cx=Math.cos(a)*r,cz=Math.sin(a)*r;b.at(cx,worldH(x+cx,z+cz)-h0-.08,cz,-a,0,-.5).cone(.12+.05*(i%3),.5+.3*((i*7)%5)/5,5,0,0,0,0,i%3?0x4a5870:0x6a5ab0);if(i%3===0)b.glowLast(.55);}b.at(0,0,0);}
 let wpExG_=null;const wpExG=()=>wpExG_||(wpExG_=wpExc().geometry);
 /* how it is carried when nothing is being cast: each weapon its own way */
 function wpPose(g,mv,air){if(!MU.wpOn||EG.on)return;g.cR=[1];const k=MU.wpK||0,c=Math.cos(P.walk);
  if(k===1){if(air){g.hR=[.4,1.28,-.12];g.sd=[.1,.7,.7];}else if(mv){g.hR=[.38,.9+Math.abs(c)*.03,.06-c*.05];g.sd=[.2,-.3,.93];}else{g.hR=[.3,1.26,-.1];g.sd=[.12,.98,.14];g.hL=[.2,1.13,-.14];g.cL=[1];}}
  else if(k===2){if(air){g.hR=[.44,1.3,-.1];g.sd=[.2,.55,.8];}else if(mv){g.hR=[.32,1.22+Math.abs(c)*.02,-.1];g.sd=[.25,.62,.74];}else{g.hR=[.4,1.22,-.14];g.sd=[.42,-.86,.1];}}
  else if(k===3){if(air){g.hR=[.46,1.2,-.1];g.sd=[.6,.3,.74];}else if(mv){g.hR=[.42,.95+Math.abs(c)*.03,.04-c*.06];g.sd=[.55,.15,.82];}else{g.hR=[.42,1.02,-.12];g.sd=[.62,.3,-.72];}}
+ else if(k===5){if(air){g.hR=[.46,1.3,-.1];g.sd=[.25,.8,.5];}else if(mv){g.hR=[.34,1.16+Math.abs(c)*.02,-.12];g.sd=[.24,.66,.7];}else{g.hR=[.44,1.02,-.16];g.sd=[.1,.98,-.12];}}
  else if(k===4){if(air){g.hR=[.14,1.72,-.02];g.sd=[.05,.62,.78];g.hL=[.02,1.66,-.04];g.cL=[1];}else if(mv){g.hR=[.42,.98+Math.abs(c)*.03,-.08-c*.04];g.sd=[.18,-.3,-.94];}else{g.hR=[.05,1.02,-.34];g.sd=[0,1,-.05];g.hL=[-.05,.92,-.34];g.cL=[1];}}
  else if(air){g.hR=[.46,1.3,-.1];g.sd=[.2,.55,.8];}
  else if(mv){g.hR=[.4,.92+Math.abs(c)*.03,.02-c*.06];g.sd=[.3,-.38,.87];}
@@ -5741,6 +5780,7 @@ function wpAfter(dt){const u=MU;if(!CX){wpTick(dt);const id=started&&!EG.on?PAGE
  const s=u.wp=u.wps[k];if(!on)return;u.staff.g.visible=false;
  if(WPL[k].leg&&!inDomain&&!(fp&&!CX)&&Math.random()<dt*10)puff(V3(P.x+(Math.random()-.5)*.9,P.y+.2+Math.random()*1.7,P.z+(Math.random()-.5)*.9),{tex:texGlow,c:WPL[k].C[1+(Math.random()<.4)],add:true,s:.07+Math.random()*.09,g:0,life:.7,v:V3(0,1.1,0),op:.8});
  const d=ia.fromArray(PS.sd).normalize(),h=u.aR.h.g.position;s.position.copy(h).addScaledVector(d,.03);
+ if(WPL[k].sky&&!inDomain&&!(fp&&!CX)&&Math.random()<dt*4){const q=V3(s.position.x+d.x*.9,s.position.y+d.y*.9,s.position.z+d.z*.9);if(s.parent)s.parent.localToWorld(q);tnZap([{p:jag(q,q.clone().add(V3((Math.random()-.5)*1.1,(Math.random()-.5)*1.1,(Math.random()-.5)*1.1)),5,.1),w0:.05,w1:.01}],Math.random()<.5,.12);}
  const tip=ib.copy(h).addScaledVector(d,1),v=ic.copy(tip).sub(u.wpTip);u.wpTip.copy(tip);v.addScaledVector(d,-v.dot(d));const l=v.length();
  if(l>.012&&l<2){v.divideScalar(l);if(v.dot(u.wpE)<0)v.negate();u.wpE.lerp(v,Math.min(1,l*8));}
  const e=u.wpE;e.addScaledVector(d,-e.dot(d));if(e.lengthSq()<1e-4)e.set(d.y,-d.x,0);e.normalize();wpMx.makeBasis(e,d,ie.crossVectors(e,d));s.quaternion.setFromRotationMatrix(wpMx);
@@ -5748,20 +5788,22 @@ function wpAfter(dt){const u=MU;if(!CX){wpTick(dt);const id=started&&!EG.on?PAGE
 // a mate holds a weapon when its flags say so; which one comes with its place (an older build sends none: the sword)
 function wpNet(f,w){MU.wpOn=!!(f&32768);if(MU.wpOn)MU.wpK=clamp((w||1)-1,0,WPL.length-1);}
 // first person: the hand that swings. The poses of the other weapons borrow those of the sword
-const WFP={k1:'sw1',k2:'sw2',k3:'sw1',k4:'sw3',kCut:'sw1',kCtr:'swL',kFl:'swS',l1:'sw1',l2:'sw2',lSh:'swT',lSp:'swS',lUp:'swL',lDn:'sw3',s1:'sw1',s2:'sw2',s3:'swS',sDs:'swT',sTh:'sw1',sVo:'swS',sDa:'swS',e1:'sw1',e2:'sw2',e3:'sw3',eDn:'sw3',eTh:'swT',eAeg:'swL',eJud:'swL',eUp:'swL',exUp:'swL'};
+const WFP={k1:'sw1',k2:'sw2',k3:'sw1',k4:'sw3',kCut:'sw1',kCtr:'swL',kFl:'swS',l1:'sw1',l2:'sw2',lSh:'swT',lSp:'swS',lUp:'swL',lDn:'sw3',s1:'sw1',s2:'sw2',s3:'swS',sDs:'swT',sTh:'sw1',sVo:'swS',sDa:'swS',e1:'sw1',e2:'sw2',e3:'sw3',eDn:'sw3',eTh:'swT',eAeg:'swL',eJud:'swL',eUp:'swL',exUp:'swL',t1:'sw1',t2:'sw2',t3:'sw3',tTh:'sw1',tCall:'swL',tBeam:'swT'};
 function wpFp(){if(CX||!WP.on||!(EL.pt>0))return null;const t=EL.t,k=sm(.03,.2,t);
  switch(WFP[EL.p]||EL.p){case'sw1':return[lerp(.5,-.1,k),-.22,-.7,-.9,0,lerp(-1.5,1.3,k)];case'sw2':return[lerp(-.1,.5,k),-.28+.1*k,-.7,-.9,0,lerp(1.4,-1.4,k)];
   case'sw3':case'swD':return[.28,lerp(.05,-.4,sm(.1,.26,t)),-.7,lerp(.5,-1.6,sm(.1,.26,t)),0,.1];case'swT':return[.2,-.22,lerp(-.6,-1.05,sm(0,.1,t)),-1.5,0,.1];
   case'swS':return[.4,-.24,-.7,-1,0,-1.4+Math.sin(t*22)*.8];case'swL':return[.28,.02,-.72,.4,0,.1];}return null;}
 /* what lies on this map, waiting */
 function wpSpot(){for(const o of WP.lie)scene.remove(o.g);WP.lie.length=0;WP.map=mapI;
- for(const w of WPL){const has=RGW&&w.need?!!RG.xt:wpHas(w.id);const mid=w.need&&M&&WPX[M.id];if((has&&!w.need)||RGW&&!w.need||(!mid&&w.at[0]!==mapI))continue;const g=new THREE.Group(),x=mid?mid[0]:w.at[1],z=mid?mid[1]:w.at[2],b=MK.B(),col=w.C[1],big=!!w.need;
+ for(const w of WPL){const has=RGW&&w.need?!!RG.xt:wpHas(w.id);const mid=M&&(w.need?WPX[M.id]:w.sky?WPY[M.id]:0);if((has&&!w.need)||RGW&&!w.need||(!mid&&w.at[0]!==mapI))continue;const g=new THREE.Group(),x=mid?mid[0]:w.at[1],z=mid?mid[1]:w.at[2],b=MK.B(),col=w.C[1],big=!!w.need;
   if(big){b.at(0,0,0).ball(.9,0,.2,0,0x8a8792,0,1.15,.64,1).ball(.55,.72,.08,.3,0x767380,0,1,.5,1).ball(.5,-.7,.06,-.34,0x9a97a4,0,1,.5,1.1).ball(.42,.15,.05,.78,0x807d8a,0,1.1,.45,1).ball(.4,-.25,.05,-.78,0x8f8c98,0,1,.45,1).ball(.42,.12,.7,-.12,0x5f8a4e,0,1.3,.14,1.2);
    for(let i=0;i<7;i++){const a=i/7*6.283+.3,cx=Math.cos(a)*3.3,cz=Math.sin(a)*3.3,hh=.75+.25*Math.sin(i*2.1);b.at(cx,worldH(x+cx,z+cz)-worldH(x,z),cz,0,-a,0).ball(.3,0,hh*.5,0,i%2?0x9b98a6:0x85828f,0,.75,hh/.6,.5);}}
+  else if(w.sky)tnNest(b,x,z);
   else b.at(0,0,0).ball(.62,0,.1,0,0x8e8a96,0,1.15,.55,1).ball(.4,.42,.06,.2,0x7a7684,0,1,.5,1).ball(.34,-.4,.05,-.22,0x9a96a2,0,1,.5,1.1);
   const rock=MK.mesh(b.done()),s=w.mk(),gl=sprite(texGlow,col,true,g),pil=new THREE.Mesh(cylG,lkOn?beamM(col,1):addMat(col,.16)),rn=rune(1.5,col,.7);
   s.rotation.z=Math.PI+.1;s.position.set(.02,.3+w.len,0);gl.position.y=1.05;gl.scale.setScalar(2.6);pil.scale.set(.32,16,.32);pil.position.y=8;pil.material.fog=false;
   if(big){s.rotation.z=Math.PI+.04;s.position.set(0,1.3,0);gl.position.y=1.5;gl.scale.setScalar(3.6);pil.scale.set(.75,90,.75);pil.position.y=45;(pil.material.uniforms?pil.material.uniforms.uC.value:pil.material.color).setHex(w.C[2]);if(has)s.visible=gl.visible=pil.visible=rn.visible=false;}
+  if(w.sky){s.rotation.z=-.25;s.position.set(0,1.05,0);gl.position.y=1.9;gl.scale.setScalar(3.4);pil.scale.set(.5,90,.5);pil.position.y=45;(pil.material.uniforms?pil.material.uniforms.uC.value:pil.material.color)  .setHex(0x4ae0cc);g.userData.ray=tnRay(g);if(!WP.skd&&!RGW)WP.sk=15;}
   scene.remove(rn);g.add(rock,s,pil,rn);rn.position.y=.08;if(big)rn.scale.set(3.3,3.3,1);g.position.set(x,worldH(x,z),z);scene.add(g);WP.lie.push({w,g,s,gl,pil,rn,t:0,sy:s.position.y,pl:0,wob:0,in:0,done:big&&has});if(big&&!has&&!WP.tipd&&!RGW)WP.tip=7;}}
 // a column of light that stands for a moment
 function wpSky(p,r,C,life){const g=new THREE.Group(),m=new THREE.Mesh(cylG,addMat(C[1],.45)),n=new THREE.Mesh(cylG,addMat(0xffffff,.6));m.material.fog=n.material.fog=false;g.add(m,n);m.position.y=n.position.y=35;g.position.set(p.x,gy(p.x,p.z),p.z);scene.add(g);
@@ -5775,15 +5817,17 @@ function wpBan(a,b,c){let e=WP.ban;if(!e){e=WP.ban=document.createElement('div')
   e.style.cssText='position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:30;pointer-events:none;text-align:center;padding:14px 26px;border-radius:18px;background:rgba(8,10,22,.78);border:2px solid #9fe8ff;color:#fff;font:800 16px Nunito,sans-serif;transition:opacity .5s;box-shadow:0 0 30px -6px #9fe8ff';document.body.appendChild(e);}
  e.innerHTML='';e.style.borderColor=c;e.style.boxShadow='0 0 30px -6px '+c;const h=document.createElement('div'),p=document.createElement('div');h.textContent=a;h.style.cssText='font:800 26px Cinzel,serif;margin-bottom:4px;color:'+c;p.textContent=b;e.append(h,p);e.style.opacity='1';clearTimeout(WP.bt);WP.bt=setTimeout(()=>{e.style.opacity='0';},4200);}
 function wpTake(o){const w=o.w,p=V3(o.g.position.x,o.g.position.y+1.1,o.g.position.z);if(RGW){RG.xt=1;RG.take(RG.exc());}else{WP.own.add(w.id);wpSave();}if(w.need){o.done=true;o.s.visible=o.gl.visible=o.pil.visible=o.rn.visible=false;}else{scene.remove(o.g);WP.lie.splice(WP.lie.indexOf(o),1);}
- glitter(p,w.C[1],26,.4);wpRing(p,5,.7,w.C[1]);flashScr('235,240,255',.45,.5);sfx('chest');if(!w.leg)sfx('bell');shake(.3);
+ glitter(p,w.C[1],26,.4);wpRing(p,5,.7,w.C[1]);flashScr('235,240,255',.45,.5);if(!w.sky)sfx('chest');if(!w.leg)sfx('bell');shake(.3);
  wpUI();const i=PAGES.findIndex(q=>q[4]===w.id);if(i>=0)setPage(i);wpBan(w.n,(w.leg?'Arma leggendaria. ':'')+'Nuova scuola: '+PAGES[i][0]+'. Si impugna scegliendola ('+kn('KeyQ')+').',w.c);
- if(w.leg){flashScr('255,240,200',.8,1.1);sfx('boom',.7);sfx('swell',1.8);shake(.8);glitter(p,w.C[2],60,.8);wpSky(p,2.4,w.C,1.6);for(let j=0;j<3;j++)later(j*.18,()=>wpRing(p,9+6*j,.9,w.C[1+j%2]));later(.05,()=>ep('exUp',1.7));}}
+ if(w.leg){flashScr('255,240,200',.8,1.1);sfx('boom',.7);sfx('swell',1.8);shake(.8);glitter(p,w.C[2],60,.8);wpSky(p,2.4,w.C,1.6);for(let j=0;j<3;j++)later(j*.18,()=>wpRing(p,9+6*j,.9,w.C[1+j%2]));later(.05,()=>ep('exUp',1.7));if(w.sky){holdMood('storm',.8,2.2);later(.25,()=>tnBolt(V3(P.x,0,P.z),4,0,{show:1,big:1}));}}}
 function wpTick(dt){if(WPM.t>0&&dt>0){const k=Math.min(1,WPM.t/dt);WPM.x=WPM.vx*k;WPM.z=WPM.vz*k;WPM.t-=dt;}else WPM.x=WPM.z=0;if(WP.map!==mapI)wpSpot();
- if(WP.bf!==BF.on){WP.bf=BF.on;wpUI();if(wpLock(page))setPage(page);WP.lt=BF.on&&!RGW&&WPL.some(w=>!w.need&&!WP.own.has(w.id))&&!WP.ltd?1:0;}
+ if(WP.bf!==BF.on){WP.bf=BF.on;wpUI();if(wpLock(page))setPage(page);WP.lt=BF.on&&!RGW&&WPL.some(w=>!w.leg&&!WP.own.has(w.id))&&!WP.ltd?1:0;}
  if(WP.lt&&BF.on&&BF.ph==='fight'){WP.lt=0;WP.ltd=1;say('Armi in prestito per la sfida: scegli con '+kn('KeyQ')+'.',3.5);}
+ if(WP.sk>0&&started&&!going&&!BF.on&&!inDomain&&(WP.sk-=dt)<=0){WP.skd=1;if(!wpHas('nembifera'))say('Poco lontano dall\'arrivo i fulmini cadono su un\'ascia: segui la colonna turchese.',4.5);}
  if(WP.tip>0&&started&&!going&&!BF.on&&!inDomain&&(WP.tip-=dt)<=0){WP.tipd=1;const w=WPL.find(q=>q.need);say(WP.kc<w.need?'Excalibur è al centro della mappa. Nemici: '+WP.kc+' su '+w.need+'.':'Excalibur ti aspetta al centro della mappa.',4.5);}WP.ctr=Math.max(0,WP.ctr-dt);WP.arm=Math.max(0,WP.arm-dt);WP.aeg=Math.max(0,WP.aeg-dt);
  if(dt>0){const x=(P.x-WP.lx)/dt-WPM.x,z=(P.z-WP.lz)/dt-WPM.z,k=Math.min(1,dt*18);if(Math.hypot(x,z)<30){WP.vx+=(x-WP.vx)*k;WP.vz+=(z-WP.vz)*k;}WP.lx=P.x;WP.lz=P.z;}
  for(const o of WP.lie.slice()){o.t+=dt;o.g.position.y=worldH(o.g.position.x,o.g.position.z);o.rn.rotation.z+=dt*.6;o.gl.material.opacity=.55+.25*Math.sin(o.t*2.4);o.pil.material.opacity=.13+.05*Math.sin(o.t*1.7);o.g.visible=!inDomain&&!BF.on;
+  if(o.w.sky){const gx=o.g.position.x,gz=o.g.position.z;o.s.position.y=o.sy+.12*Math.sin(o.t*1.6);o.s.rotation.y+=dt*.8;o.g.userData.ray.userData.f(Math.hypot(P.x-gx,P.z-gz));o.zt=(o.zt===undefined?1.5:o.zt)-dt;if(o.zt<=0&&o.g.visible&&started&&!going){o.zt=2.6+Math.random()*2.6;const l=Math.hypot(P.x-gx,P.z-gz);if(l<90){const h=V3(gx,o.g.position.y+2,gz);tnZap([{p:jag(h.clone().add(V3((Math.random()-.5)*18,60,(Math.random()-.5)*18)),h,15,1.7),w0:1,w1:.5}],0,.34);tnGround(V3(gx,0,gz),2.6,5);if(l<45)sfx('tnBolt',.5*(1-l/60));}}}
   if(o.w.need){const gx=o.g.position.x,gz=o.g.position.z,d=Math.hypot(P.x-gx,P.z-gz),ok=started&&!going&&!inDomain&&!BF.on&&!ride&&!EXP.dead&&!(act&&act.av)&&Math.abs(P.y-o.g.position.y)<3.5;
    if(ok&&d<.98&&d>.01){const k=(.98-d)/d;P.x+=(P.x-gx)*k;P.z+=(P.z-gz)*k;} // the boulder is solid
    if(o.done)continue;
@@ -6086,6 +6130,80 @@ NS[91]={col:'#fff7c8',ep:'eUp',begin(){sfx('exCall');MU.wiG=0;},k:()=>cast?Math.
   if(k>=1&&!u.wiG){u.wiG=1;sfx('exFull');puff(V3(P.x,P.y+3.1,P.z),{tex:texStar,c:0xffffff,add:true,s:3,g:0,life:.3,v:V3(),op:1});}
   if(!CX&&c.t>3)releaseCast(91);},
  end(c){const k=Math.min(1,c.t/1.4),N=EXN()[8],n=Math.round(lerp(N[0],N[1],k)),C=EXC;cd[91]=CDMAX[91];ep('eDn',.7);sfx('whoosh',.7);if(!CX)WP.arm=.5;later(.12,()=>wpBeam(fwd(),n,k,C));}};
+/* ---- Nembifera, the axe of the storms: a legendary weapon that gives flight and lightning. A slate crescent edged with teal light, three copper prongs behind it, an ash haft.
+   Lightning here is teal with a violet heart, so it reads apart from the blue of the thunder spear and of the fire without flame ---- */
+// chain ×3, the bolts of the third blow, the throw [out, back], one called bolt, the dive [least, most], one tick of the torrent, one bolt of the eye, its last
+const TNN=()=>BF.on?[17,17,25,8,[42,32],15,[44,74],6,11,70]:[42,42,58,26,[66,50],58,[60,120],17,38,170],TNC=WPL[5].C,TNZ=[0x2fd6c4,0x7a5cff];
+Object.assign(EPO,{t1:wpSw(2.2,-1.8,1.42,1,.42,-.34,.04,.22,1,.5),t2:wpSw(-2.1,1.9,1,1.42,-.34,.5,.04,.22,1,.5),t3:wpOv(.1,.27),
+ tTh(g){const k=sm(0,.16,EL.t),b=lerp(-.9,1.5,k);LUN(g);g.rate=40;g.hip=[0,.76,-.08];g.lean=[lerp(-.1,.36,k)];g.twist=[lerp(.7,-.7,k)];g.hR=[lerp(.34,.08,k),lerp(1.72,1.24,k),lerp(.1,-.72,k)];g.sd=[.05,Math.cos(b),-Math.sin(b)];g.cR=[k<.6?1:.2];g.hL=[-.44,1.2,-.1];g.cL=[.6];g.shout=true;},
+ tCall(g){HOR(g);g.rate=26;g.hip=[0,.8,0];g.lean=[-.16];g.twist=[-.15];g.hR=[.26,1.9,-.02];g.sd=[.04,1,-.05];g.cR=[1];g.hL=[-.5,1.2,-.16];g.cL=[.3];g.head=[.32,0];g.shout=true;},
+ tBeam(g){const q=Math.sin(T*46)*.008;LUN(g);g.rate=30;g.lean=[.26];g.twist=[-.3];g.hR=[.12,1.32+q,-.6];g.sd=[0,.12,-1];g.cR=[1];g.hL=[-.02,1.22-q,-.4];g.cL=[1];g.shout=true;},
+ // in flight the axe goes first and pulls the hero along
+ axFly(g){const q=Math.sin(T*2.6)*.03,m=P.moving;g.hip=[0,.95+q,0];g.twist=[m?-.35:0];g.lean=[m?.85:.04];g.fL=[-.07,.34+q,m?.55:.06];g.fR=[.1,.5+q,m?.5:.14];g.hR=m?[.12,1.62+q,-.62]:[.42,1.12+q,-.14];g.sd=m?[0,.22,-1]:[.12,.97,-.2];g.cR=[1];g.hL=m?[-.36,.98,.34]:[-.5,1.12+q,.04];g.cL=[m?1:.2];if(m)g.head=[.4,0];}});
+// the head of the axe in the world
+const tnTip=()=>{const u=MU,s=u.wp;if(fp&&!CX||!s||!s.parent)return hnd(1);return s.localToWorld(V3(.12,.92,0));};
+function tnZap(l,k,life){zap(l,TNZ[k?1:0],life||.2,.45);}
+// arcs that run along the ground, from p outwards
+function tnGround(p,r,n){tnZap(crawl(p,r,n,0,.16),0,.26);tnZap(crawl(p,r*.7,Math.ceil(n/2),0,.1),1,.3);}
+// a bolt from the sky on p. o.big: the last one
+function tnBolt(p,r,n,o){o=o||{};const b=!!o.big,y=gy(p.x,p.z),q=V3(p.x,y,p.z),s=V3(p.x+R(-16,16),y+72,p.z+R(-16,16)),m=jag(s,q,18,b?2.6:2),l=[{p:m,w0:b?1.9:1.3,w1:b?1.1:.65}],v=[];
+ for(let i=0;i<(b?6:3);i++){const c=m[5+i*2];v.push({p:jag(c,c.clone().add(V3(R(-11,11),R(-13,1),R(-11,11))),7,1),w0:.55,w1:.03});}if(b)for(let i=0;i<3;i++)v.push({p:jag(s.clone().add(V3(R(-8,8),0,R(-8,8))),q,20,3),w0:.7,w1:.4});
+ tnZap(l,0,b?.5:.3);tnZap(v,1,b?.5:.34);tnGround(q,r*1.5,b?14:6);wpRing(q,r*1.5,.35,TNC[1]);wpSpark(V3(q.x,y+.8,q.z),b?2.2:1.6,TNC);
+ flashL.color.set(0x8ff5e4);flashL.position.set(q.x,y+4,q.z);flashI=b?3.6:2.2;if(b||o.fl)flashScr('200,255,246',b?.3:.14,b?.4:.2);shake(b?1.2:.28);sfx(b?'tnBig':'tnBolt',o.v||1);
+ if(!o.show){if(wpHurt(V3(q.x,y+1,q.z),r,n)&&b)sfx('crash',.8);if(!BF.on){blast(q,r*.8,b?20:11);scorch(q.x,q.z,r*.9,[.13,.15,.17]);if(b)carve(q.x,q.z,q.x,q.z,3.6,1);}}}
+// the foes near a place, nearest first
+function tnNear(x,z,r){if(BF.on)return[];return FO.filter(f=>f.hp>0&&!f.under&&Math.hypot(f.x-x,f.z-z)<r+f.r).sort((a,b)=>Math.hypot(a.x-x,a.z-z)-Math.hypot(b.x-x,b.z-z));}
+// lightning that leaps from f to those round it
+function tnLeap(f,n,k,hs){const l=tnNear(f.x,f.z,9).filter(q=>q!==f&&!(hs&&hs.has(q))).slice(0,k),a=V3(f.x,f.y+f.h*.6,f.z);if(!l.length)return;tnZap(l.map(q=>({p:jag(a,V3(q.x,q.y+q.h*.6,q.z),8,.35),w0:.2,w1:.1})),1,.24);for(const q of l){hs&&hs.add(q);foDmg(q,n,q.x-f.x,q.z-f.z);}foSweep();}
+/* 92: the thunderous blows. Three wide cuts; the third splits the ground and bolts walk away from it */
+NS[92]={col:'#8ff5e4',begin(){cast=null;const u=MU,n=u.wcT>T-.9?(u.wcN+1)%3:0,N=TNN(),f=fwd(),C=TNC,T1=n===2?.23:.12,air=!!EL.fly;u.wcN=n;u.wcT=T+(n===2?.25:0);cd[92]=n===2?.72:CDMAX[92];
+ ep('t'+(n+1),n===2?.56:.38);sfx('whoosh',n===2?.9:1.2+.15*n);if(!CX){const gp=wpGap(f);wpGo(f.x,f.z,gp<7?clamp((gp-1.5)/.12,0,34):n===2?10:8,.12);}
+ let t=0,hit=false;fxl.push(dt=>{t+=dt;if(!hit&&t>=T1){hit=true;const h=V3(P.x+f.x*2.6,P.y+1.2,P.z+f.z*2.6);
+   if(n<2){const s=n?-1:1;wpArc(1.65*-s,1.45*s,3.1,n?.85:1.55,n?1.6:1,{c:C[1],w:.8});tnZap([-1,0,1].map(i=>{const a=P.yaw+i*.8;return{p:jag(V3(P.x-Math.sin(a)*1.4,P.y+1.2,P.z-Math.cos(a)*1.4),V3(P.x-Math.sin(a)*3.6,P.y+R(.6,1.7),P.z-Math.cos(a)*3.6),6,.22),w0:.14,w1:.03};}),n,.18);sfx('tnArc',.8);}
+   else{wpDown(f,2.6,3.1,C,1);shake(.4);sfx('crash',.6);if(P.y-gy(P.x,P.z)<3||!air)tnGround(V3(h.x,0,h.z),4.5,8);
+    for(let i=0;i<3;i++)later(.07+i*.09,()=>tnBolt(V3(h.x+f.x*(2.5+i*3.6),0,h.z+f.z*(2.5+i*3.6)),2.6,N[3],{v:.7}));}
+   if(wpCut(N[n],n===2?4.6:4.2,{k:n===2?1.7:1.2,sh:n===2?.34:.15,pw:n===2?10:0,snd:n===2?.8:1,kb:n===2?1:.12,C})){const l=tnNear(h.x,h.z,3);if(l[0])tnLeap(l[0],N[n]*.35,2);}}
+  return t<.34;});}};
+/* 93: the throw. The axe flies out spinning, strikes, leaps on as lightning and comes back to the hand by itself */
+NS[93]={col:'#bff8ee',begin(){cast=null;if(MU.wpGone>0){cd[93]=.3;return;}cd[93]=CDMAX[93];const u=MU,N=TNN()[4],q=eAim(55),C=TNC,D=.16;ep('tTh',.46);sfx('whoosh',.8);
+ let t=0,g=null,m,p,d,a=0,back=false,bh=false,sn=0,zz=0,L=0,hs=new Set();
+ const strikeAt=(n)=>{let ok=false;if(BF.on){if(!bh&&wpHurt(p,2.4,n))bh=ok=true;}else for(const f of FO){if(f.hp<=0||f.under||hs.has(f)||Math.hypot(f.x-p.x,f.z-p.z)>1.9+f.r||Math.abs(f.y+f.h*.5-p.y)>f.h*.5+1.6)continue;hs.add(f);foDmg(f,n,d.x,d.z);tnLeap(f,n*.45,2);ok=true;}
+  if(ok){foSweep();shake(.3);sfx('slash',.8);sfx('tnArc');wpSpark(p,2,C);wpRing(p,3,.3,C[1]);}return ok;};
+ fxl.push(dt=>{t+=dt;if(!g){if(t<D)return true;g=new THREE.Group();m=WPL[5].mk();m.position.set(-.1,-.62,0);const s=new THREE.Group();s.add(m);g.add(s);g.userData.s=s;const gl=sprite(texGlow,C[1],true,g);gl.scale.setScalar(2.6);gl.material.opacity=.45;g.userData.gl=gl;
+   p=hnd(1);const e=liveP(q);d=e.clone().sub(p);L=clamp(d.length()+1.5,12,BF.on?48:55);d.normalize();g.scale.setScalar(1.35);scene.add(g);u.wpGone=1;sfx('tnThrow');}
+  if(!back){const e=liveP(q),w=e.clone().sub(p),l=w.length();if(q.foe&&l>1.5)d.lerp(w.divideScalar(l),Math.min(1,dt*9)).normalize();p.addScaledVector(d,64*dt);a+=64*dt;if(p.y<gy(p.x,p.z)+.8)p.y=gy(p.x,p.z)+.8;
+    if(strikeAt(N[0])&&(BF.on||q.foe&&hs.has(q.foe))||a>=L){back=true;t=0;hs=new Set();bh=false;const y=gy(p.x,p.z);if(p.y-y<4){tnGround(V3(p.x,0,p.z),4,7);if(!BF.on){blast(p,2.6,12);if(q.d&&q.d.alive&&p.distanceTo(e)<4)destroy(q.d,p.clone().addScaledVector(d,-2),14);}}sfx('tnBolt',.6);}}
+  else{const w=V3(P.x,P.y+1.3,P.z).sub(p),l=w.length();if(l<1.5||t>3){scene.remove(g);g.userData.gl.material.dispose();u.wpGone=0;sfx('tnCatch');shake(.14);wpSpark(hnd(1),1.4,C);return false;}d.copy(w).divideScalar(l);p.addScaledVector(d,Math.min(l,68*dt));if(t>.08)strikeAt(N[1]);}
+  sn+=dt*30;g.position.copy(p);g.rotation.y=Math.atan2(d.x,d.z)-Math.PI/2;g.userData.s.rotation.z=-sn;g.visible=!inDomain;zz-=dt;if(zz<=0){zz=.05;tnZap([0,1].map(()=>({p:jag(p.clone().add(V3(R(-.5,.5),R(-.5,.5),R(-.5,.5))),p.clone().addScaledVector(d,-R(1.5,3.4)).add(V3(R(-1,1),R(-1,1),R(-1,1))),6,.25),w0:.13,w1:.02})),Math.random()<.5,.14);}
+  puff(p.clone(),{tex:texGlow,c:C[1+(Math.random()<.5)],add:true,s:R(.3,.6),g:0,life:.3,v:V3(),op:.8});return true;});}};
+/* 94: the call. The axe goes up and five bolts come down, one after the other, on the foes nearest to where the hero aims */
+NS[94]={col:'#8ff5e4',begin(){cast=null;cd[94]=CDMAX[94];const q=eAim(60),n=TNN()[5];ep('tCall',.95);sfx('tnRise');holdMood('storm',.75,1.5);
+ later(.12,()=>{const h=tnTip();tnZap([{p:jag(h,h.clone().add(V3(R(-5,5),46,R(-5,5))),14,1.4),w0:.4,w1:1.2}],0,.3);wpSpark(h,2,TNC);});
+ later(.26,()=>{const e=liveP(q).clone(),l=tnNear(e.x,e.z,15);for(let i=0;i<5;i++){const f=l.length?l[i%l.length]:null,a=i/5*6.283+R(0,1),r=f?i<l.length?0:R(0,1):i?R(1.4,4):0;later(i*.11,()=>{const c=f&&f.hp>0?f:e;tnBolt(V3(c.x+Math.cos(a)*r,0,c.z+Math.sin(a)*r),3.2,n,{fl:!i});});}});}};
+/* 95: the flight. The axe pulls the hero through the air, faster than the wind does; the same key throws him down with the lightning */
+NS[95]={col:'#c8bcff',begin(){cast=null;if(ride){say('Scendi prima dalla barca');return;}if(EL.fly){if(EL.fly.t>.4)flyEnd(true);return;}cd[95]=.4;EL.fly={ax:1,t:0,h:P.y+3.6,m:BF.on?9:60,r:[],z:0};P.vy=0;sfx('tnFly');sfx('tnArc',.7);tnGround(V3(P.x,0,P.z),3.4,7);wpRing(V3(P.x,0,P.z),5,.5,TNC[1]);dustRing(V3(P.x,gy(P.x,P.z)+.2,P.z),1.4,9,[0xb9c8cc,0x9fb0b8,0xd4dee0],7);
+ if(!BF.on&&!CX)say('Volo: muoviti guardando in alto o in basso, '+(PAD.on?padG().a:kn('Space'))+' sale, stesso tasto per piombare a terra con un fulmine');},end(){}};
+// every frame of that flight, for the hero and for each mate: who puts the axe away falls
+function tnTrail(F,dt){if(F.t>.6&&(CX?!(MU.wpOn&&MU.wpK===5):!(WP.on&&WP.k===5))){flyEnd(false);return;}F.z-=dt;if(F.z>0||inDomain)return;F.z=P.moving?.05:.16;const h=tnTip(),b=V3(P.x,P.y+.5,P.z),v=P.moving?fwd().multiplyScalar(-1):V3(0,-1,0);
+ tnZap([{p:jag(h,b.clone().addScaledVector(v,R(1,2.4)).add(V3(R(-.7,.7),R(-.6,.6),R(-.7,.7))),7,.24),w0:.11,w1:.02}],Math.random()<.5,.13);puff(b.clone().add(V3(R(-.4,.4),R(-.4,.6),R(-.4,.4))),{tex:texGlow,c:TNC[1+(Math.random()<.5)],add:true,s:R(.25,.5),g:0,life:.45,v:v.clone().multiplyScalar(3),op:.8});}
+function tnDive(){const N=TNN()[6],hh=P.y,cx=CX;let t=0,z=0;ep('t3',1.4);EL.t=.1;P.vy=-46;sfx('whoosh',.7);sfx('tnArc');fxl.push(dt=>{t+=dt;P.vy=Math.min(P.vy,-46);z-=dt;if(z<=0&&!inDomain){z=.04;const b=V3(P.x,P.y+1.2,P.z);tnZap([{p:jag(b,b.clone().add(V3(R(-1.4,1.4),R(4,8),R(-1.4,1.4))),7,.5),w0:.3,w1:.05}],0,.16);}
+  if(t<(cx?2.5:60)&&P.y>floorH()+.35&&!(cx&&t>.7))return true;const k=clamp((hh-gy(P.x,P.z))/16,.25,1),p=V3(P.x,gy(P.x,P.z),P.z);ep('t3',.42);EL.t=.3;tnBolt(p,7,lerp(N[0],N[1],k),{big:1});wpRing(p,13,.55,TNC[2]);wpRing(p,8,.4,0xffffff);dustRing(V3(p.x,p.y+.3,p.z),3,14,[0xb9c8cc,0x9fb0b8,0xd4dee0],12);debris(V3(p.x,p.y+.4,p.z),10,1.8,12,DIRT);
+  for(let i=0;i<5;i++){const a=i/5*6.283+.4;later(.12+i*.05,()=>tnBolt(V3(p.x+Math.cos(a)*6.5,0,p.z+Math.sin(a)*6.5),2.2,0,{show:1,v:.5}));}return false;});}
+/* 96: the torrent. While the key is held a river of lightning leaves the axe, sticks to what is aimed at and leaps on to two more */
+NS[96]={col:'#9fb8ff',ep:'tBeam',begin(){chargeHum=hum('sawtooth',58,92,2.4,.035);MU.tnK=0;sfx('tnArc');},k:()=>cast?Math.max(0,1-cast.t/2.4):0,
+ hold(c,dt){const u=MU;if(c.t<.16)return;u.tnK-=dt;if(u.tnK<=0){u.tnK=.12;const n=TNN()[7],q=eAim(38),a=tnTip(),e=q.hit||q.foe||q.boss?liveP(q):a.clone().addScaledVector(eye.getWorldDirection(V3()),30);const w=e.clone().sub(a);if(w.length()>40)e.copy(a).addScaledVector(w.normalize(),40);
+   tnZap([{p:jag(a,e,15,.5),w0:.2,w1:.5},{p:jag(a,e,19,1),w0:.09,w1:.2}],0,.15);tnZap([{p:jag(a,e,17,1.4),w0:.08,w1:.16}],1,.17);wpSpark(e,.9,TNC);flashL.color.set(0x8ff5e4);flashL.position.copy(e);flashI=1.6;shake(.06);if(Math.random()<.5)sfx('tnArc',.55);
+   if(q.foe){const f=q.foe;if(f.hp>0){foDmg(f,n,e.x-P.x,e.z-P.z);foSweep();if(f.hp>0||f.x!==undefined)tnLeap(f,n*.5,2);}}else hurtAt(e,1.8,n,{at:1});if(!BF.on&&q.hit&&!q.foe){blast(e,1.4,8);if(q.d&&q.d.alive&&c.t>.7)destroy(q.d,e.clone().add(V3(0,-1,0)),12);}}
+  if(!CX&&c.t>2.4)releaseCast(96);},
+ end(c){cd[96]=CDMAX[96]*clamp(.35+c.t/2.4*.65,.35,1);ep('tBeam',.12);}};
+/* 97: the eye of the storm. For three seconds the sky follows the hero and strikes round him; then the greatest bolt falls where he aims */
+NS[97]={col:'#c8bcff',begin(){cast=null;cd[97]=CDMAX[97];const N=TNN(),C=TNC,TT=3,W=22;ep('tCall',1.3);sfx('tnRise');sfx('tnBig',.6);holdMood('storm',1,TT+1.3);if(!CX)WP.arm=Math.max(WP.arm,TT);
+ const rn=rune(5,C[2],0),g=new THREE.Group(),cl=[...Array(26)].map((_,i)=>{const s=sprite(texGlow,i%3?0x39424f:0x5a5478,false,g),a=i*2.4,r=5+Math.sqrt(i)*4.6;s.position.set(Math.cos(a)*r,R(-1.5,1.5),Math.sin(a)*r);s.scale.set(17,9,1);s.material.opacity=0;s.material.fog=false;return s;});scene.add(g);
+ let t=0,h=.35,z=0,i=0,last=false;fxl.push(dt=>{t+=dt;const k=Math.min(1,t/.5)*(t>TT+.4?Math.max(0,1-(t-TT-.4)/.9):1);g.position.set(P.x,Math.max(P.y,gy(P.x,P.z))+27,P.z);g.rotation.y+=dt*.9;g.visible=rn.visible=!inDomain;for(const s of cl)s.material.opacity=.6*k;rn.position.set(P.x,gy(P.x,P.z)+.15,P.z);rn.rotation.z+=dt*1.6;rn.material.opacity=.8*k;
+  z-=dt;if(z<=0&&t<TT){z=.1;const a=R(0,6.283),b=a+R(-.9,.9),r=R(4,18);tnZap([{p:jag(g.position.clone().add(V3(Math.cos(a)*r,-1,Math.sin(a)*r)),g.position.clone().add(V3(Math.cos(b)*(r+7),-1,Math.sin(b)*(r+7))),8,.9),w0:.3,w1:.05}],1,.16);}
+  h-=dt;if(h<=0&&t<TT){h=.19;const l=tnNear(P.x,P.z,W);let x,y;if(BF.on&&bossFight()&&BO.vis&&i%2===0){x=BO.x+R(-1,1);y=BO.z+R(-1,1);}else if(l.length){const f=l[i%Math.min(l.length,8)];x=f.x;y=f.z;}else{const a=R(0,6.283),r=R(5,W);x=P.x+Math.cos(a)*r;y=P.z+Math.sin(a)*r;}i++;tnBolt(V3(x,0,y),3,N[8],{v:.75});}
+  if(!last&&t>=TT+.15){last=true;ep('t3',.6);const e=liveP(eAim(48));later(.18,()=>tnBolt(V3(e.x,0,e.z),7.5,N[9],{big:1}));}
+  if(t<TT+1.3)return true;scene.remove(g);cl.forEach(s=>s.material.dispose());removeObj(rn);return false;});}};
 /* ---------- the shrines ----------
    Every map has one. Awake, the foes of that map come; asleep, none do and those in the field withdraw. The use key, next to it, turns it.
    The realms are born with theirs awake (as they always were), the four open maps with theirs asleep.
@@ -7032,7 +7150,7 @@ function updatePlayer(dt){
  let f=(keys.KeyW||keys.ArrowUp?1:0)-(keys.KeyS||keys.ArrowDown?1:0)+joy.y,s=(keys.KeyD?1:0)-(keys.KeyA?1:0)+joy.x;
  if(keys.ArrowLeft)P.yaw+=dt*2.2;if(keys.ArrowRight)P.yaw-=dt*2.2;
  const sy=Math.sin(P.yaw),cy=Math.cos(P.yaw);let mx=-sy*f+cy*s,mz=-cy*f-sy*s;const l=Math.hypot(mx,mz);if(l>1){mx/=l;mz/=l;}
- const busyCast=cast||dom.ph==='sign';const sp=P.sp=((act&&act.av)?keys.ShiftLeft||keys.ShiftRight?24:14:ride?11:keys.ShiftLeft||keys.ShiftRight?13:7.5)*(EL.fly&&!(act&&act.av)?BF.on?1.5:2:EG.fl&&!(act&&act.av)?BF.on?1.5:inReal()?1.9:2.3:1)*(EL.ck&&!(act&&act.av)?1.35:1)*(lockA()||dom.ph==='sign'||BF.stun>0||EXP.dead?0:BF.sh?.35:busyCast?BF.on?.7:.45:1)*(EXP.slow>0&&!BF.on?.55:1)*RG.spK();P.mx=mx;P.mz=mz;
+ const busyCast=cast||dom.ph==='sign';const sp=P.sp=((act&&act.av)?keys.ShiftLeft||keys.ShiftRight?24:14:ride?11:keys.ShiftLeft||keys.ShiftRight?13:7.5)*(EL.fly&&!(act&&act.av)?EL.fly.ax?BF.on?1.6:2.7:BF.on?1.5:2:EG.fl&&!(act&&act.av)?BF.on?1.5:inReal()?1.9:2.3:1)*(EL.ck&&!(act&&act.av)?1.35:1)*(lockA()||dom.ph==='sign'||BF.stun>0||EXP.dead?0:BF.sh?.35:busyCast?BF.on?.7:.45:1)*(EXP.slow>0&&!BF.on?.55:1)*RG.spK();P.mx=mx;P.mz=mz;
  let nx=P.x+(mx*sp+WPM.x)*dt,nz=P.z+(mz*sp+WPM.z)*dt;if((BF.on||inReal())&&!inDomain){const q=BF.dash>0?30:0;nx+=(BF.dx*q+(BF.kx||0)+(BF.px||0))*dt;nz+=(BF.dz*q+(BF.kz||0)+(BF.pz||0))*dt;}
  if(inDomain){const r=Math.hypot(nx,nz);if(r>10.5){nx*=10.5/r;nz*=10.5/r;}}
  else{nearD=RG.near(dest.filter(d=>d.alive&&Math.abs(d.x-P.x)<34&&Math.abs(d.z-P.z)<34));
@@ -7204,7 +7322,7 @@ const RGP=['Copricapo','Veste','Talismano'],RGPW=['Elmo','Corazza','Guanti'];
 RGSET.push(['Il duellante','−15% ricarica e +10% critico delle armi','ogni uccisione con un\'arma toglie 1 s alle ricariche delle armi e cura del 3% della vita']);
 // weapons as rewards: what grows with the rarity, and the passive each one gets at Legendary (order of WPL)
 const RGWS=[['d',.12,'danni'],['c',.05,'ricarica'],['x',.03,'critico']];
-const RGWP=[['Lama del sole','il terzo fendente della catena lancia anche una Lama di luce'],['Taglio fantasma','ogni critico della katana colpisce di nuovo dopo 0,25 s con il 60% dei danni'],['Passo del gigante','ogni colpo della spada lunga scuote la terra: 35% dei danni ai nemici entro 4 m dal colpito'],['Vento tagliente','ogni uccisione con la scimitarra azzera la ricarica di Passo del vento e dà +25% velocità per 2 s'],['Luce dei re','ogni uccisione con Excalibur cura il 3% della vita e toglie 1 s alle sue ricariche']];
+const RGWP=[['Lama del sole','il terzo fendente della catena lancia anche una Lama di luce'],['Taglio fantasma','ogni critico della katana colpisce di nuovo dopo 0,25 s con il 60% dei danni'],['Passo del gigante','ogni colpo della spada lunga scuote la terra: 35% dei danni ai nemici entro 4 m dal colpito'],['Vento tagliente','ogni uccisione con la scimitarra azzera la ricarica di Passo del vento e dà +25% velocità per 2 s'],['Luce dei re','ogni uccisione con Excalibur cura il 3% della vita e toglie 1 s alle sue ricariche'],['Cuore del temporale','ogni uccisione con Nembifera fa cadere un fulmine sul nemico più vicino e toglie 1 s alle sue ricariche']];
 // relics for blades: 1 = any weapon of the run, an id = that weapon
 const RGR=[['eco','Eco',r=>Math.round((.15+.075*r)*100)+'% che l\'incantesimo si ripeta da solo'],['cat','Catena',r=>'ogni colpo salta su '+(1+(r>>1))+(r>1?' nemici':' nemico')+' entro 8 m con il '+(40+5*r)+'% dei danni'],['rim','Rimbalzo',r=>'i colpi rimbalzano: un fulmine salta su '+(1+(r>>1))+(r>1?' nemici':' nemico')+' entro '+(16+2*r)+' m con il '+(35+10*r)+'% dei danni (al massimo una volta ogni '+(.4-.05*r).toFixed(2).replace('.',',')+' s)'],['san','Sanguisuga',r=>'ti curi del '+(3+1.5*r).toString().replace('.',',')+'% dei danni che fai'],['cao','Caos',r=>Math.round((.1+.05*r)*100)+'% che parta anche un incantesimo a caso della stessa scuola'],['fra','Frammenti',r=>'i nemici uccisi esplodono con il '+Math.round((.2+.075*r)*100)+'% della loro vita'],['gel','Gelo',r=>'i colpi rallentano i nemici del '+(25+5*r)+'% per 2 s'],['bra','Brace',r=>'i colpi bruciano: altro '+(15+5*r)+'% dei danni nei 3 s dopo'],['des','Destino',r=>'i critici fanno ×'+(2.2+.15*r).toFixed(2).replace('.',',')+' invece di ×1,75'],['sec','Seconda vita',()=>'una volta per mappa, invece di cadere torni con il 40% di vita',4],['avi','Avidità',r=>'+'+(40+10*r)+'% monete, ma +10% danno subito'],['cal','Calamita',r=>'le monete si attirano da '+(8+2*r)+' m'],
  ['emo','Emorragia',r=>'i colpi delle armi fanno sanguinare: altro '+(20+5*r)+'% dei danni nei 4 s dopo'],['fur','Furia',r=>'ogni colpo d\'arma dà una carica (fino a 10): +'+(2+.5*r).toString().replace('.',',')+'% danni delle armi per carica; si perdono dopo 2 s senza colpire'],['con','Contraccolpo',r=>'con un\'arma in pugno, chi ti colpisce entro 6 m riceve '+(250+50*r)+'% del danno'],
@@ -7273,7 +7391,7 @@ const RG={pr:[],ws:[],on:false,waves:5,ord:[],k:0,loop:0,wave:0,W:0,ph:'',t:0,to
  save(boss){const s=RG.r('sec');if(s<0||RG.saved)return false;RG.saved=true;if(boss)BF.hp=40;else EXP.hp=EXP.max*.4;EXP.inv=2;BF.inv=2;flashScr('255,230,160',.6,.6);say('Seconda vita!',3);sfx('bell');return true;},
  kill(f,p){if(!RG.on)return;if(f.wv){RG.alive=Math.max(0,RG.alive-1);RG.lx=f.x;RG.lz=f.z;}
   if(act&&act.kind==='fx'&&RG.sc(6)>=3&&act.left!==undefined)act.left+=1;
-  const bw=T-(f.lsT||-9)<.6?f.lsW:-1;if(bw>=0){if(RG.sc(8)>=3){for(const p_ of WSC)for(const i of p_[4])if(cd[i]>0)cd[i]=Math.max(0,cd[i]-1);RG.heal((BF.on?100:EXP.max)*.03);}if(bw===3&&RG.ws[3]&&RG.ws[3].r>=4){cd[83]=0;RG.vT=T+2;}if(bw===4&&RG.ws[4]){for(const i of WSC[4][4])if(cd[i]>0)cd[i]=Math.max(0,cd[i]-1);RG.heal((BF.on?100:EXP.max)*.03);}}
+  const bw=T-(f.lsT||-9)<.6?f.lsW:-1;if(bw>=0){if(RG.sc(8)>=3){for(const p_ of WSC)for(const i of p_[4])if(cd[i]>0)cd[i]=Math.max(0,cd[i]-1);RG.heal((BF.on?100:EXP.max)*.03);}if(bw===3&&RG.ws[3]&&RG.ws[3].r>=4){cd[83]=0;RG.vT=T+2;}if(bw===5&&RG.ws[5]&&RG.ws[5].r>=4){for(const i of WSC[5][4])if(cd[i]>0)cd[i]=Math.max(0,cd[i]-1);if(T>(RG.nbT||0)){RG.nbT=T+.3;const x=f.x,z=f.z;later(.12,()=>{const q=RG.on&&tnNear(x,z,14)[0];if(q)srcd(94,()=>tnBolt(V3(q.x,0,q.z),2.4,TNN()[5]*.7,{v:.6}));});}}if(bw===4&&RG.ws[4]){for(const i of WSC[4][4])if(cd[i]>0)cd[i]=Math.max(0,cd[i]-1);RG.heal((BF.on?100:EXP.max)*.03);}}
   const fr=RG.r('fra');if(fr>=0){const d=f.max*(.2+.075*fr),x=f.x,z=f.z;later(.1,()=>{shock(V3(x,worldH(x,z)+1,z),3.5,0xfff0c0,0xffa040,.3);RG.inFx=1;try{for(const q of FO)if(q.hp>0&&Math.hypot(q.x-x,q.z-z)<5)RG.hit(q,d);}finally{RG.inFx=0;}foSweep();});}
   const g=f.mini?[1,4,8]:f.post?[.25,1,2]:[.08,1,2];if(RN()<g[0])RG.coin(p,Math.round(R(g[1],g[2])));},
 bounce(f,r,d){const n=1+(r>>1),R_=16+2*r,hit=new Set([f]);let a={x:f.x,y:f.y+f.h*.6,z:f.z};
@@ -7295,7 +7413,7 @@ bounce(f,r,d){const n=1+(r>>1),R_=16+2*r,hit=new Set([f]);let a={x:f.x,y:f.y+f.h
  // ---- items ----
  rar(){const t=Math.min(1,RG.W/20),w=[60,26,10,3.5,.5].map((a,i)=>lerp(a,[30,30,22,13,5][i],t));let r=RN()*w.reduce((a,b)=>a+b,0);for(let i=0;i<5;i++){r-=w[i];if(r<=0)return i;}return 0;},
  // a weapon for the run: the ones not had yet come first
- rollW(){const r=RG.rar(),l=RGWP.map((w,i)=>i).filter(i=>!WPL[i].need),no=l.filter(i=>!RG.ws[i]),w=no.length&&RN()<.75?pick(no):pick(l);return{id:RG.uid++,r,b:{},st:{},kind:'wp',w,name:WPL[w].n};},
+ rollW(){if(!RG.ws[5]&&RN()<.12)return{id:RG.uid++,r:Math.max(3,RG.rar()),b:{},st:{},kind:'wp',w:5,name:WPL[5].n};const r=RG.rar(),l=RGWP.map((w,i)=>i).filter(i=>!WPL[i].leg||WPL[i].sky&&RG.ws[i]),no=l.filter(i=>!RG.ws[i]),w=no.length&&RN()<.75?pick(no):pick(l);return{id:RG.uid++,r,b:{},st:{},kind:'wp',w,name:WPL[w].n};},
  roll(){if(RN()<.12)return RG.rollW();const r=RG.rar(),q=RN(),it={id:RG.uid++,r,b:{}};
   if(q<.34){const g=pick(RGG);it.kind='gen';it.name=g[0];for(const[k,v]of g[1])it.b[k==='?'?pick(RGK):k]=(it.b[k]||0)+v;if(!g[2])RG.lines(it);}
   else if(q<.67){const hw=RG.hasW(1),fav=Object.entries(RG.casts).filter(e=>+e[0]>=0&&(+e[0]<8||hw)).sort((a,b)=>b[1]-a[1]),sc=fav.length&&RN()<.5?+fav[0][0]:RN()*(SCHOOLS.length+(hw?1:0))|0;it.kind='set';it.sc=Math.max(0,sc);it.pc=RN()*3|0;it.name=(it.sc===8?RGPW:RGP)[it.pc]+' · '+RGSET[it.sc][0];RG.lines(it);}
@@ -7407,9 +7525,9 @@ pack(){if(!RG.on)return 0;return[CO.w.ep,RG.chosen||0,RG.wave,RG.waves,RGPH.inde
 
 // ---- the weapons in the roguelike: the one a run starts with, chosen in its window and kept on this computer ----
 {const v=stor('arcana-rg').w;RG.w0=Number.isInteger(v)&&v>=-1&&v<4?v:0;const e=$('rgA0');
- e.innerHTML=[...WPL.filter(w=>!w.need).map((w,i)=>[i,w.n]),[-1,'Nessuna']].map(([i,n])=>`<button class="pill" type="button" data-w="${i}" aria-pressed="${i===RG.w0}">${n}</button>`).join('');
+ e.innerHTML=[...WPL.filter(w=>!w.leg).map((w,i)=>[i,w.n]),[-1,'Nessuna']].map(([i,n])=>`<button class="pill" type="button" data-w="${i}" aria-pressed="${i===RG.w0}">${n}</button>`).join('');
  e.addEventListener('click',q=>{const b=q.target.closest('button');if(!b)return;RG.w0=+b.dataset.w;stor('arcana-rg',{w:RG.w0});e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});}
-const VER=29966300,EVN=14;$('verT').textContent='Versione '+VER;
+const VER=29966362,EVN=14;$('verT').textContent='Versione '+VER;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x),r2(q.y),r2(q.z)];if(a)e.push(r2(a.x),r2(a.y),r2(a.z),a.b?1:0);CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CO.on||CX)return;if(!ride||![14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60].includes(s))CO.emit('b',s);};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}else if(s===8)a={x:cut.y||ME.y+1.6,y:0,z:0};else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}CO.emit('r',s,c.t,a);};
