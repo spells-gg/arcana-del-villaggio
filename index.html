@@ -224,7 +224,7 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29967052?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29967100?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -1621,8 +1621,8 @@ function blastStumps(p,r){for(let i=stumps.length-1;i>=0;i--){const s=stumps[i];
 function clearSpells(){clearSchools();while(stumps.length)dropStump(stumps[0]);for(const c of caps)kill(c);caps.length=0;for(const b of boulders)kill(b);boulders.length=0;for(const f of fires)f.t=1e9;}
 /* every hill higher than the blade loses its top, which slides off sideways */
 // the ground of the castle is never cut; the far pass (d0 100) only takes the mountains round the edge, not the land people live on
-function cutHills(y,fX,fZ,sx,sz,d0=9,D=95,top=60,go=10,cone=.42){
- const cs=M.castle,far=d0>50,yAt=(x,z)=>y+60*Math.max(far?1-sm(195,222,Math.hypot(x,z)):0,cs?1-sm(38,50,Math.hypot(x-cs.x,z-cs.z)):0);
+function cutHills(y,fX,fZ,sx,sz,d0=9,D=95,top=60,go=10,cone=.42,yf=null){
+ const cs=M.castle,far=d0>50,yAt=(x,z)=>(yf?yf(x,z):y)+60*Math.max(far?1-sm(195,222,Math.hypot(x,z)):0,cs?1-sm(38,50,Math.hypot(x-cs.x,z-cs.z)):0);
  const i0=Math.max(0,Math.floor((P.x-D+S/2)/ST)),i1=Math.min(N-1,Math.ceil((P.x+D+S/2)/ST)),j0=Math.max(0,Math.floor((P.z-D+S/2)/ST)),j1=Math.min(N-1,Math.ceil((P.z+D+S/2)/ST)),Pa=gGeo.attributes.position,C=gGeo.attributes.color,id=new Map(),pos=[],col=[],yk=[],set=standing(P.x-D,P.x+D,P.z-D,P.z+D,true);let n=0;
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*(N+1)+i,x=-S/2+i*ST,z=-S/2+j*ST,dx=x-P.x,dz=z-P.z,d=Math.hypot(dx,dz),h=gBase[k]-gDrop[k];if(d<d0||d>D||(dx*fX+dz*fZ)/d<cone||h>y+top)continue;const Y=yAt(x,z);if(h<Y+.12)continue;
   yk.push(Y);id.set(k,pos.length/3);pos.push(x,h,z);col.push(C.array[k*3],C.array[k*3+1],C.array[k*3+2]);}
@@ -1786,7 +1786,7 @@ NS[7]={col:'#ff2d55',begin(){
   else if(a.ph==='land'&&a.t>.4)endAct();
  };},end(){if(act&&act.s===7)act.go=true;}};
 function drawActs(dt){
- if(act&&act.draw)act.draw();drawFlashes(dt);
+ if(act&&act.draw)act.draw();cutPaint();drawFlashes(dt);
  if(blackA>0){fx.fillStyle=`rgba(0,0,0,${blackA})`;fx.fillRect(0,0,FW,FH);}
  if(iris>=0){const r=Math.hypot(FW,FH)*.62*Math.pow(iris,1.7)+6;fx.fillStyle='#000';fx.beginPath();fx.rect(0,0,FW,FH);fx.arc(FW/2,FH/2,r,0,6.2832,true);fx.fill();for(const [c,o,w] of [['#ff1f3d',.17,.1],['#fff3dc',.06,.12]]){fx.strokeStyle=c;fx.lineWidth=r*w;fx.beginPath();fx.arc(FW/2,FH/2,r*(1+o),0,6.2832);fx.stroke();}}
 }
@@ -1795,12 +1795,159 @@ function drawActs(dt){
 const KIT7=()=>{const cutL=new THREE.Mesh(boxG,addMat(0xffe9b0,1)),cutG=new THREE.Mesh(boxG,addMat(0xffb63a,.35)),cutS=sprite(texStar,0xfff0c0,true);for(const o of [cutL,cutG,cutS]){o.material.depthTest=false;o.material.fog=false;o.visible=false;o.renderOrder=5;}scene.add(cutL,cutG);
 return[cutL,cutG,cutS];};let [cutL,cutG,cutS]=KIT7();
 let cut={y:0,k:0};
-function cutLine(dt){const on=!!(cast&&cast.s===8);cutL.visible=cutG.visible=cutS.visible=on;if(!on)return;
+/* the drawn cut. While 8 is held the look stands still and the mouse (or the right stick) draws on the view;
+   the line is kept as directions from the eye, so the blade is the sheet of all the rays that go through it.
+   Points are [a,b]: right and up on a plane one metre ahead of the eye */
+const CUT0=.1,CUTM=7,cutT=()=>Math.tan(camera.fov*Math.PI/360);
+let cutTip=0;
+function cutNew(){cut.pts=[[0,0]];cut.cx=cut.cy=cut.len=0;cut.fix=!!RG.echoing;cut.ms=false;if(CX||cut.fix)return;
+ if(cutTip<2&&!RG.echoing){cutTip++;say(PAD.on?'Tieni premuto e disegna il taglio con la levetta destra':'Tieni premuto e disegna il taglio con il mouse',3.5);}}
+const cutOn=()=>!CX&&!!cast&&cast.s===8&&!!cut.pts&&!cut.fix;
+function cutAdd(x,y){const l=cutT()*.97,L=l*camera.aspect;cut.cx=clamp(x,-L,L);cut.cy=clamp(y,-l,l);const p=cut.pts,q=p[p.length-1],d=Math.hypot(cut.cx-q[0],cut.cy-q[1]);if(d<.012||cut.len>CUTM)return;cut.len+=d;p.push([cut.cx,cut.cy]);if(p.length%5===0)sfx('tick',.25);}
+function cutDraw(dx,dy){if(!cutOn())return false;const v=PAD.on?PAD.set.inv:OPT.inv;cutAdd(cut.cx+dx*.0024,cut.cy-dy*.0022*(v?-1:1));return true;}
+// a page that cannot hold the pointer: the line starts where the arrow is
+function cutPoint(px,py){if(!cutOn())return;const t=cutT(),x=(px/FW*2-1)*t*camera.aspect,y=(1-py/FH*2)*t;if(!cut.ms){cut.ms=true;cut.pts=[[x,y]];cut.cx=x;cut.cy=y;return;}cutAdd(x,y);}
+function cutPaint(){if(!cutOn()||cut.len<.02)return;const t=cutT(),X=p=>FW/2*(1+p[0]/(t*camera.aspect)),Y=p=>FH/2*(1-p[1]/t),p=cut.pts,a=p[0],e=[cut.cx,cut.cy],k=Math.min(1,cut.len/CUT0),near=cutShut(p,cut.len);
+ fx.save();fx.lineCap=fx.lineJoin='round';fx.globalCompositeOperation='lighter';
+ fx.beginPath();fx.moveTo(X(a),Y(a));for(let i=1;i<p.length-1;i++)fx.quadraticCurveTo(X(p[i]),Y(p[i]),(X(p[i])+X(p[i+1]))/2,(Y(p[i])+Y(p[i+1]))/2);fx.lineTo(X(e),Y(e));if(near)fx.lineTo(X(a),Y(a));
+ for(const [w,c] of [[15+2*Math.sin(T*31),`rgba(255,150,40,${.16*k})`],[7,`rgba(255,196,90,${.42*k})`],[2.4,`rgba(255,250,228,${.95*k})`]]){fx.lineWidth=w;fx.strokeStyle=c;fx.stroke();}
+ if(near){fx.strokeStyle='rgba(255,240,190,.9)';fx.lineWidth=2;fx.beginPath();fx.arc(X(a),Y(a),9+2*Math.sin(T*14),0,6.2832);fx.stroke();}
+ const x=X(e),y=Y(e),r=13+3*Math.sin(T*40);fx.strokeStyle='rgba(255,246,214,.95)';fx.lineWidth=1.8;fx.beginPath();for(let i=0;i<4;i++){const A=i*.7854+T*2,q=i%2?r*.55:r;fx.moveTo(x-Math.cos(A)*q,y-Math.sin(A)*q);fx.lineTo(x+Math.cos(A)*q,y+Math.sin(A)*q);}fx.stroke();fx.restore();}
+// a line that comes back near its start is a closed shape
+const cutShut=(p,len,n=5)=>p.length>n&&len>.22&&Math.hypot(p[0][0]-p[p.length-1][0],p[0][1]-p[p.length-1][1])<Math.max(.03,len*.13);
+function cutThin(p,e){const keep=new Uint8Array(p.length);keep[0]=keep[p.length-1]=1;const st=[[0,p.length-1]];while(st.length){const [a,b]=st.pop(),A=p[a],B=p[b],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy);let m=0,k=-1;for(let i=a+1;i<b;i++){const q=p[i],d=l<1e-5?Math.hypot(q[0]-A[0],q[1]-A[1]):Math.abs((q[0]-A[0])*dy-(q[1]-A[1])*dx)/l;if(d>m){m=d;k=i;}}if(m>e&&k>0){keep[k]=1;st.push([a,k],[k,b]);}}return p.filter((q,i)=>keep[i]);}
+const c64=(v,h,n)=>{let q=Math.round(clamp((v+h)/(2*h),0,1)*(64**n-1)),s='';for(let i=0;i<n;i++){s=B64[q%64]+s;q=Math.floor(q/64);}return s;},d64=(s,h)=>{let q=0;for(const c of s)q=q*64+B64.indexOf(c);return q/(64**s.length-1)*2*h-h;};
+// eye, look and line in a short text: whoever casts cuts from the same text the others receive
+function cutStr(){if(CX)return cut.net||null;if(cut.fix)return cut.last&&T-cut.lastT<3?cut.last:null;if(!cut.pts||!(cut.len>CUT0))return null;
+ let p=cut.pts.slice();const l=p[p.length-1];if(Math.hypot(l[0]-cut.cx,l[1]-cut.cy)>.002)p.push([cut.cx,cut.cy]);
+ p=p.map((q,i)=>i&&i<p.length-1?[(p[i-1][0]+2*q[0]+p[i+1][0])/4,(p[i-1][1]+2*q[1]+p[i+1][1])/4]:q);let e=.003,o=cutThin(p,e);while(o.length>64){e*=1.35;o=cutThin(p,e);}
+ const u=new THREE.Euler().setFromQuaternion(camera.quaternion,'YXZ'),E=camera.position,r=v=>Math.round(v*100)/100;
+ return[V3(r(E.x),r(E.y),r(E.z)),c64(u.y,3.2,3)+c64(u.x,3.2,3)+o.map(q=>c64(q[0],3,2)+c64(q[1],3,2)).join('')];}
+
+/* what is solid in a thing, as planes n·p<=c: walls and roof, or a round trunk; a tree has its crown too */
+function cutSolid(d){const g=d.group,b=g.position.y,sc=g.scale.y,top=d.top||1,pl=[],lo=(a,y,c,k)=>{pl.push([a*d.c+c*d.s,y,-a*d.s+c*d.c,k+(a*d.c+c*d.s)*d.x+(-a*d.s+c*d.c)*d.z+y*b]);};// local axes as in lx and lz
+ const prism=(r,y0,y1)=>{for(let i=0;i<12;i++){const a=i*.5236;lo(Math.cos(a),0,Math.sin(a),r*.985);}lo(0,1,0,y1);lo(0,-1,0,-y0);};let S,wide,hi=top,crown=null;
+ if(Array.isArray(d.cap)){const w=d.cap[0]/2*sc*.995,e=d.cap[1]/2*sc*.995;wide=[w,e];lo(1,0,0,w);lo(-1,0,0,w);lo(0,0,1,e);lo(0,0,-1,e);lo(0,-1,0,.3);if(d.rh&&d.ob){hi=d.h+d.rh;const h=d.rh*.95;for(const s of [1,-1])if(d.rax)lo(0,1,s*h/d.ob[1],d.h+h);else lo(s*h/d.ob[0],1,0,d.h+h);}else lo(0,1,0,top);S=pl.slice();}
+ else{const r=d.cap*sc*(d.kind==='tree'?.82:1);prism(r,-.3,top);S=pl.slice();wide=[r,r];if(d.kind==='tree'){pl.length=0;prism(d.r*.8,d.h*.34,d.h);crown=pl.slice();}}
+ // points spread in the volume: they tell how big each piece is and where it stands
+ const pt=[],add=(R0,R1,y0,y1,P_,n)=>{for(let i=0;i<n;i++)for(let j=0;j<9;j++)for(let k=0;k<n;k++){const a=lerp(-R0,R0,(i+.5)/n),c=lerp(-R1,R1,(k+.5)/n),y=b+lerp(y0,y1,(j+.5)/9),x=d.x+a*d.c+c*d.s,z=d.z-a*d.s+c*d.c;if(P_.every(q=>q[0]*x+q[1]*y+q[2]*z<=q[3]))pt.push([x,y,z,j===0&&y0===0]);}};
+ add(wide[0],wide[1],0,hi,S,crown?3:7);if(crown)add(d.r*.8,d.r*.8,d.h*.34,d.h,crown,7);return{S,crown,pt,b,H:crown?d.h:hi};}
+const cutRay=(E,D,P_)=>{let a=.3,b=1e9;for(const q of P_){const n=q[0]*D.x+q[1]*D.y+q[2]*D.z,k=q[3]-q[0]*E.x-q[1]*E.y-q[2]*E.z;if(Math.abs(n)<1e-7){if(k<0)return null;}else if(n>0)b=Math.min(b,k/n);else a=Math.max(a,k/n);if(a>=b)return null;}return[a,b];};
+
+/* a copy of the material that shows only one piece. uB takes a point of the moving piece back to where it stood when the blade passed */
+function cutMat(m,U,dep){const c=dep?new THREE.MeshDepthMaterial({depthPacking:THREE.RGBADepthPacking}):m.clone(),old=dep?null:m.onBeforeCompile,key=dep?'cutD':m.customProgramCacheKey.call(m)+'|cut';c.side=THREE.DoubleSide;if(!dep&&m.uniforms){c.uniforms=m.uniforms;}
+ const tail=(s,a)=>{const i=s.lastIndexOf('}');return s.slice(0,i)+a+s.slice(i);};
+ c.onBeforeCompile=(s,r)=>{if(old)old.call(m,s,r);if(!/#include <(begin_vertex|project_vertex)>|vec3 transformed/.test(s.vertexShader))return;Object.assign(s.uniforms,U);
+  s.vertexShader='uniform mat4 uCB;varying vec3 vCut;\n'+tail(s.vertexShader,'vCut=(uCB*modelMatrix*vec4(transformed,1.)).xyz;');
+  s.fragmentShader='uniform sampler2D uCM;uniform vec3 uCE,uCR,uCU,uCF;uniform vec4 uCW;uniform float uCG;varying vec3 vCut;\n'+tail(s.fragmentShader.replace(/void main\s*\(\s*\)\s*\{/,`void main(){vec3 cq=vCut-uCE;float cw=max(dot(cq,uCF),.05);vec2 cu=(vec2(dot(cq,uCR),dot(cq,uCU))/cw-uCW.xy)/uCW.zw;float cm=texture2D(uCM,cu).r;if(cm<.5)discard;`),dep?'':'gl_FragColor.rgb+=vec3(1.,.66,.24)*uCG*(1.-smoothstep(.5,.93,cm));');};
+ c.customProgramCacheKey=()=>key;return c;}
+
+const tmpBx=new THREE.Box3();
+const cutStat={n:0,p:0,ms:0};
+/* one thing against the blade. B: eye, axes, line. Gives true when it came apart */
+function cutThing(d,B,push){
+ if(!d.alive||d.held||d.fixed)return false;const {E,R:Rx,U:Ux,F:Fx,pts}=B,so=d.cap?cutSolid(d):null,pj=(x,y,z)=>{const a=x-E.x,b=y-E.y,c=z-E.z,w=a*Fx.x+b*Fx.y+c*Fx.z;return[(a*Rx.x+b*Rx.y+c*Rx.z)/w,(a*Ux.x+b*Ux.y+c*Ux.z)/w,w];};
+ const dir=(a,b)=>V3(Fx.x+a*Rx.x+b*Ux.x,Fx.y+a*Rx.y+b*Ux.y,Fx.z+a*Rx.z+b*Ux.z);
+ if(!so){// no shape to keep: it only breaks when the line crosses it
+  const c=pj(d.x,d.group.position.y+d.h*.5,d.z);if(c[2]<1||cutFar(B,c[0],c[1])*c[2]>Math.max(d.r*.7,.8))return false;destroy(d,V3(d.x,d.group.position.y,d.z),6);return true;}
+ const Q_=[];let x0=9,x1=-9,y0=9,y1=-9;for(const p of so.pt){const q=pj(p[0],p[1],p[2]);if(q[2]<.6)continue;Q_.push([q[0],q[1],p]);x0=Math.min(x0,q[0]);x1=Math.max(x1,q[0]);y0=Math.min(y0,q[1]);y1=Math.max(y1,q[1]);}
+ if(Q_.length<12)return false;const mx=(x1-x0)*.08+.002,my=(y1-y0)*.08+.002,sx=x1-x0,sy=y1-y0,o0=[x0,x1,y0,y1];if(x1+sx<B.x0||x0-sx>B.x1||y1+sy<B.y0||y0-sy>B.y1)return false;
+ // the whole drawn shape, leaves and sails too, must fit in the picture of the cut
+ {const q=tmpBx.setFromObject(d.group);for(let i=0;i<8;i++){const e=pj(i&1?q.max.x:q.min.x,i&2?q.max.y:q.min.y,i&4?q.max.z:q.min.z);if(e[2]<.6)continue;x0=Math.min(x0,Math.max(e[0],o0[0]-sx));x1=Math.max(x1,Math.min(e[0],o0[1]+sx));y0=Math.min(y0,Math.max(e[1],o0[2]-sy));y1=Math.max(y1,Math.min(e[1],o0[3]+sy));}}
+ x0=Math.max(x0-mx,-5);x1=Math.min(x1+mx,5);y0=Math.max(y0-my,-5);y1=Math.min(y1+my,5);if(x1<=x0||y1<=y0||x1<B.x0||x0>B.x1||y1<B.y0||y0>B.y1)return false;
+ const big=Math.max(x1-x0,y1-y0),n=big>.7?256:big>.12?128:64,cx=(x1-x0)/n,cy=(y1-y0)/n,inn=(a,b)=>a>=x0&&a<x1&&b>=y0&&b<y1,cell=(a,b)=>((b-y0)/cy|0)*n+((a-x0)/cx|0);
+ // the line as it passes here, in steps of half a cell; then its two ends go on straight until they leave the thing
+ const L=[];let hit=0;const run=(a,b,real)=>{const l=Math.max(Math.abs(b[0]-a[0])/cx,Math.abs(b[1]-a[1])/cy),N_=Math.max(1,Math.ceil(l*2));let t0=0,t1=1;for(const [p,v,m,M_] of [[a[0],b[0]-a[0],x0,x1],[a[1],b[1]-a[1],y0,y1]]){if(Math.abs(v)<1e-9){if(p<m||p>M_)return;}else{const u=(m-p)/v,w=(M_-p)/v;t0=Math.max(t0,Math.min(u,w));t1=Math.min(t1,Math.max(u,w));}}if(t0>t1)return;
+  for(let i=Math.floor(t0*N_);i<=Math.ceil(t1*N_);i++){const k=i/N_,x=lerp(a[0],b[0],k),y=lerp(a[1],b[1],k);if(!inn(x,y)){L.push(null);continue;}const D=dir(x,y),s=cutRay(E,D,so.S);if(real&&(s||so.crown&&cutRay(E,D,so.crown)))hit++;L.push([x,y,s,D]);}};
+ const dg=Math.hypot(x1-x0,y1-y0),back=(q,s)=>{let i=s>0?q.length-1:0,l=0;const e=q[i];while(i-s>=0&&i-s<q.length&&l<Math.min(dg*.25,B.len*.3)){l+=Math.hypot(q[i][0]-q[i-s][0],q[i][1]-q[i-s][1]);i-=s;}const h=Math.hypot(e[0]-q[i][0],e[1]-q[i][1])||1;return[e[0]+(e[0]-q[i][0])/h*dg*1.5,e[1]+(e[1]-q[i][1])/h*dg*1.5];};
+ const a0=pts[0],a1=pts[pts.length-1];if(!B.shut&&inn(a0[0],a0[1]))run(back(pts,-1),a0,false);for(let i=1;i<pts.length;i++)run(pts[i-1],pts[i],true);if(!B.shut&&inn(a1[0],a1[1])){run(a1,back(pts,1),false);}
+ if(hit<2)return false;
+ // the parts of the view that the line keeps apart
+ const G_=new Int16Array(n*n);for(const q of L)if(q)G_[cell(q[0],q[1])]=-1;let nl=0;const st=new Int32Array(n*n);
+ // empty air does not hold two pieces together: only cells with something solid behind them join
+ const sk=n>>6,ln=G_.slice();for(let j=0;j<n;j+=sk)for(let i=0;i<n;i+=sk){const D=dir(x0+(i+sk/2)*cx,y0+(j+sk/2)*cy);if(cutRay(E,D,so.S)||so.crown&&cutRay(E,D,so.crown))continue;for(let v=0;v<sk;v++)for(let u=0;u<sk;u++)G_[(j+v)*n+i+u]=-1;}
+ for(let i=0;i<n*n;i++){if(G_[i])continue;nl++;let h=0;st[h++]=i;G_[i]=nl;while(h){const k=st[--h],x=k%n;if(x&&!G_[k-1]){G_[k-1]=nl;st[h++]=k-1;}if(x<n-1&&!G_[k+1]){G_[k+1]=nl;st[h++]=k+1;}if(k>=n&&!G_[k-n]){G_[k-n]=nl;st[h++]=k-n;}if(k<n*n-n&&!G_[k+n]){G_[k+n]=nl;st[h++]=k+n;}}}
+ const cnt=new Map();for(const q of Q_){const l=G_[cell(clamp(q[0],x0,x1-1e-6),clamp(q[1],y0,y1-1e-6))];if(l>0)cnt.set(l,(cnt.get(l)||0)+1);}
+ const ok=[...cnt].filter(e=>e[1]>=Math.max(3,Q_.length*.018)).sort((a,b)=>b[1]-a[1]).slice(0,6).map(e=>e[0]);if(ok.length<2)return false;
+ // crumbs and the line itself go to the nearest piece
+ for(let i=0;i<n*n;i++)if(!(G_[i]>0&&ok.includes(G_[i])))G_[i]=0;
+ // first without going over the line, then the line and what is left
+ for(const over of [false,true]){let qh=0,qt=0;for(let i=0;i<n*n;i++)if(G_[i]>0)st[qt++]=i;const put_=(k,v)=>{if(!G_[k]&&(over||!ln[k])){G_[k]=v;st[qt++]=k;}};while(qh<qt){const k=st[qh++],x=k%n,v=G_[k];if(x)put_(k-1,v);if(x<n-1)put_(k+1,v);if(k>=n)put_(k-n,v);if(k<n*n-n)put_(k+n,v);}}
+ const PC=ok.map(l=>({l,n:0,base:0,c:V3(),b:new THREE.Box3(),v:[]})),of=l=>PC[ok.indexOf(l)],at_=(a,b)=>G_[cell(clamp(a,x0,x1-1e-6),clamp(b,y0,y1-1e-6))];
+ for(const q of Q_){const p=of(at_(q[0],q[1])),w=q[2];p.n++;p.c.x+=w[0];p.c.y+=w[1];p.c.z+=w[2];if(w[3])p.base++;p.b.expandByPoint(tmp.set(w[0],w[1],w[2]));}for(const p of PC)if(p.n)p.c.divideScalar(p.n);
+ // the faces of the cut, inside walls and trunks
+ let lw=0,l0=null,l1=null;for(let i=1;i<L.length;i++){const p=L[i-1],q=L[i];if(!p||!q||!p[2]||!q[2])continue;const tx=q[0]-p[0],ty=q[1]-p[1],h=Math.hypot(tx/cx,ty/cy);if(h<1e-6||h>3)continue;const nx=-ty/cy/h*cx*1.7,ny=tx/cx/h*cy*1.7,mx_=(p[0]+q[0])/2,my_=(p[1]+q[1])/2,A=at_(mx_+nx,my_+ny),C=at_(mx_-nx,my_-ny);if(A===C)continue;
+  const w=[p,q].map(o=>[0,1].map(k=>[E.x+o[3].x*o[2][k],E.y+o[3].y*o[2][k],E.z+o[3].z*o[2][k]]));for(const l of [A,C])of(l).v.push(...w[0][0],...w[0][1],...w[1][0],...w[1][0],...w[0][1],...w[1][1]);if(!l0||p[0]<l0[0])l0=p;if(!l1||q[0]>l1[0])l1=q;}
+ // how the cut leans, and whether it is straight enough to slide on
+ let slope=0,wavy=true;if(l0&&l1&&l1[0]-l0[0]>(x1-x0)*.25){slope=(l1[1]-l0[1])/(l1[0]-l0[0]);lw=0;for(const q of L)if(q&&q[2])lw=Math.max(lw,Math.abs(q[1]-l0[1]-(q[0]-l0[0])*slope));wavy=lw>(x1-x0)*.09;}
+ const kind=d.kind,g=d.group,wait=Math.max(.03,.16+(B.q||0)*.006-(B.el||0)),M0=M;d.alive=false;bGroup.remove(g);if(d.b){destroyed++;updCount();}if(d.die)d.die(d);
+ g.updateMatrixWorld(true);const stay=PC.slice().sort((a,b)=>b.base-a.base||b.n-a.n)[0],col=kind==='tree'?0xd9b27c:kind==='house'?0xcbb089:0xb4b6bc,fr=V3(Fx.x,0,Fx.z).normalize(),rt=V3(Rx.x,0,Rx.z);
+ for(const p of PC){const tx=new Uint8Array(n*n),at=(x,y)=>G_[clamp(y,0,n-1)*n+clamp(x,0,n-1)]===p.l?1:0;for(let y=0;y<n;y++)for(let x=0;x<n;x++)tx[y*n+x]=Math.round((at(x,y)*4+(at(x-1,y)+at(x+1,y)+at(x,y-1)+at(x,y+1))*2+at(x-1,y-1)+at(x+1,y-1)+at(x-1,y+1)+at(x+1,y+1))/16*255);
+  const tex=new THREE.DataTexture(tx,n,n,THREE.LuminanceFormat);tex.magFilter=tex.minFilter=THREE.LinearFilter;tex.unpackAlignment=1;tex.needsUpdate=true;
+  const U={uCB:{value:new THREE.Matrix4()},uCM:{value:tex},uCE:{value:E},uCR:{value:Rx},uCU:{value:Ux},uCF:{value:Fx},uCW:{value:new THREE.Vector4(x0,y0,x1-x0,y1-y0)},uCG:{value:0}},mats=[tex],seen=new Map(),dm=cutMat(null,U,true);mats.push(dm);
+  const G=new THREE.Group();G.matrixAutoUpdate=false;const ud=g.userData;g.userData={};const cl=g.clone(true);g.userData=ud;cl.traverse(o=>{if(!o.isMesh)return;let m=seen.get(o.material);if(!m){m=cutMat(o.material,U);seen.set(o.material,m);mats.push(m);}o.material=m;if(o.castShadow)o.customDepthMaterial=dm;});G.add(cl);
+  const geo=new THREE.BufferGeometry();geo.setAttribute('position',new THREE.Float32BufferAttribute(p.v,3));geo.computeVertexNormals();const cm=toon(col,{emissive:0xffb040,side:THREE.DoubleSide});mats.push(cm);if(p.v.length){const f=new THREE.Mesh(geo,cm);f.receiveShadow=true;G.add(f);}scene.add(G);
+  const pc={g:G,mats,geo};cutStat.p++;const glow=t=>{const k=t<0?(t>-.1?1:0):Math.max(0,1-t*.8);cm.emissiveIntensity=k;U.uCG.value=k;return k;};
+  if(p===stay){const s={x:d.x,z:d.z,r:d.r,g:G,mats,geo,palette:d.pal,b:p.b.clone()};stumps.push(s);let t=-wait;fxl.push(dt=>{t+=dt;return glow(t)>0||t<0;});continue;}
+  cutFall(p,pc,U,glow,{d,so,wait,M0,stay,slope,wavy,fr,rt,tree:kind==='tree',part:p.n/Q_.length,push});}
+ cutStat.n++;
+ // sparks where the blade came in
+ later(wait,()=>{for(let i=0,k=0;i<L.length&&k<14;i+=Math.max(1,L.length/14|0)){const o=L[i];if(!o||!o[2])continue;k++;const p=V3(E.x+o[3].x*o[2][0],E.y+o[3].y*o[2][0],E.z+o[3].z*o[2][0]);puff(p,{tex:texGlow,c:0xffd68a,add:true,s:R(.25,.55),g:.02,life:R(.3,.7),v:V3(R(-3,3),R(0,4),R(-3,3)),op:1});}});
+ return true;}
+/* a piece that lost its place: it slides down the cut, topples if it stood on the ground, or is knocked out from behind */
+function cutFall(p,pc,U,glow,o){const {d,so,stay,slope,wavy,fr,rt,tree}=o,G=pc.g,X=new THREE.Matrix4(),q=new THREE.Quaternion(),pos=V3(),h=p.b.max.y-p.b.min.y,cv=V3(),piv=p.c.clone(),side=p.c.clone().sub(stay.c).dot(rt),floor=p.base>0;
+ let way,ax,mode;if(floor){mode=0;way=Math.abs(side)>.25?rt.clone().multiplyScalar(Math.sign(side)):fr.clone();const e=[p.b.min.x,p.b.max.x].flatMap(x=>[p.b.min.z,p.b.max.z].map(z=>(x-p.c.x)*way.x+(z-p.c.z)*way.z));piv.addScaledVector(way,Math.max(...e)*.62);piv.y=so.b;}
+ else if(wavy){mode=2;way=fr.clone();}else{mode=1;way=rt.clone().multiplyScalar(Math.abs(slope)>.07?-Math.sign(slope):-1);}
+ ax=V3(way.z,0,-way.x);const dep=Math.abs((p.b.max.x-p.b.min.x)*fr.x)+Math.abs((p.b.max.z-p.b.min.z)*fr.z),sl=tree?3:4.5,low=p.b.min.y-so.b;let t=-o.wait,vy=0,w=0,an=0,far=0;
+ const end=()=>{scene.remove(G);pc.mats.forEach(m=>m.dispose());pc.geo.dispose();return false;};
+ fxl.push(dt=>{t+=dt;if(!G.parent||M!==o.M0)return end();glow(t);if(t<0)return true;let done=t>4.5;
+  if(mode===0){w+=dt*(.35+an*2.6);an+=w*dt;pos.addScaledVector(way,dt*.5);if(an>1.42)done=true;}
+  else{const v=mode===2?9:sl;pos.addScaledVector(way,v*dt);far+=v*dt;if(mode===1)pos.y-=Math.min(1.6,Math.abs(slope))*v*dt*(t<.55?1:0);if(mode===2?far>Math.min(dep*.75,7):t>.55){vy-=15*dt;w+=dt*.9;}pos.y+=vy*dt;an=w*w*.8;if(-pos.y>low*.85+.4)done=true;}
+  q.setFromAxisAngle(ax,an);X.makeRotationFromQuaternion(q);cv.copy(piv).applyMatrix4(X);X.setPosition(piv.x-cv.x+pos.x,piv.y-cv.y+pos.y,piv.z-cv.z+pos.z);G.matrix.copy(X);G.matrixWorldNeedsUpdate=true;U.uCB.value.copy(X).invert();
+  if(!done)return true;const c=p.c.clone().applyMatrix4(X),r=mode?V3(p.b.max.x-p.b.min.x,h,p.b.max.z-p.b.min.z).multiplyScalar(.5):V3(Math.abs(way.x)*h+Math.abs(way.z)*(p.b.max.x-p.b.min.x),1.6,Math.abs(way.z)*h+Math.abs(way.x)*(p.b.max.z-p.b.min.z)).multiplyScalar(.5),bx=new THREE.Box3(c.clone().sub(r),c.clone().add(r));
+  const k=clamp(o.part*2,.25,1);crumble(bx,d.pal,c.clone().setY(bx.min.y-2),7,Math.ceil((tree?10:30)*k));for(let i=0;i<Math.ceil((tree?2:5)*k);i++)puff(V3(R(bx.min.x,bx.max.x),bx.min.y+1,R(bx.min.z,bx.max.z)),{c:0xd8d2c4,s:R(2,4),g:3,life:R(1.6,2.8),op:.7});sfx('crash');return end();});}
+// distance of a point of the view from the line, zero inside a closed shape
+function cutFar(B,a,b){let m=9,ins=false;const p=B.pts;for(let i=1;i<p.length;i++){const A=p[i-1],C=p[i],dx=C[0]-A[0],dy=C[1]-A[1],k=clamp(((a-A[0])*dx+(b-A[1])*dy)/(dx*dx+dy*dy||1),0,1);m=Math.min(m,Math.hypot(a-A[0]-dx*k,b-A[1]-dy*k));if(B.shut&&(A[1]>b)!==(C[1]>b)&&a<A[0]+(b-A[1])/(C[1]-A[1])*dx)ins=!ins;}return ins?0:m;}
+
+function cutGo(){const Z=cutStr();cut.net=null;if(!CX&&!cut.fix)cut.pts=null;if(!Z)return false;if(!CX){cut.last=Z;cut.lastT=T;}const E=Z[0],s=Z[1],yw=d64(s.slice(0,3),3.2),pt=d64(s.slice(3,6),3.2),pts=[];for(let i=6;i+4<=s.length;i+=4)pts.push([d64(s.slice(i,i+2),3),d64(s.slice(i+2,i+4),3)]);if(pts.length<2)return false;
+ const F=V3(-Math.sin(yw)*Math.cos(pt),Math.sin(pt),-Math.cos(yw)*Math.cos(pt)),Rr=V3(Math.cos(yw),0,-Math.sin(yw)),U=V3().crossVectors(Rr,F);let len=0;for(let i=1;i<pts.length;i++)len+=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);
+ const shut=cutShut(pts,len,3);if(shut)pts.push(pts[0].slice());
+ const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),B={E,F,R:Rr,U,pts,len,shut,x0:Math.min(...xs)-.01,x1:Math.max(...xs)+.01,y0:Math.min(...ys)-.01,y1:Math.max(...ys)+.01},ray=(a,b)=>V3(F.x+a*Rr.x+b*U.x,F.y+a*Rr.y+b*U.y,F.z+a*Rr.z+b*U.z),fh=V3(F.x,0,F.z).normalize();
+ const pj=p=>{const d=V3().subVectors(p,E),w=d.dot(F);return[d.dot(Rr)/w,d.dot(U)/w,w];};
+ cd[8]=CDMAX[8];sweepT=.6;sfx('slash',2);sfx('boom',.5);flashScr('255,244,210',.5,.32);shake(.5);cutFly(B,ray);
+ // foes and bosses the line goes over, or that a closed shape holds
+ for(const f of BF.on?[]:FO.slice()){if(f.hp<=0||f.under)continue;let ok=false,w=0;for(const k of [.15,.5,.85]){const q=pj(V3(f.x,f.y+f.h*k,f.z));w=q[2];if(w>1&&w<92&&cutFar(B,q[0],q[1])*w<f.r+1.1){ok=true;break;}}if(ok)later(.08+w*.005,()=>{if(f.hp<=0)return;foDmg(f,78,f.x-P.x,f.z-P.z);foSweep();});}
+ if(bossFight()&&BO.vis){let w=0,ok=false;for(const k of [.2,.6,1,1.5,2]){const q=pj(V3(BO.x,BO.y+BO.sc*k,BO.z));w=q[2];if(w>1&&w<92&&cutFar(B,q[0],q[1])*w<BO.d.body+1){ok=true;break;}}if(ok)later(.12+w*.006,()=>{hurtB(78,BO.core.clone(),{post:12});sfx('slash',1.4);});}
+ // things, the near ones first
+ const l=[];for(const d of dest){if(!d.alive)continue;const dx=d.x-P.x,dz=d.z-P.z,q=Math.hypot(dx,dz);if(q>112||dx*fh.x+dz*fh.z<-d.r*.5)continue;l.push([q,d]);}l.sort((a,b)=>a[0]-b[0]);cutStat.n=cutStat.p=cutStat.ms=0;B.l=rgt().multiplyScalar(-1);B.P={x:P.x,y:P.y,z:P.z};
+ // the blade needs time to get far: the near things now, the others a few at a time, the land at the end
+ let n=0,i=0,el=0;const M0=M,go=()=>{const t0=performance.now();while(i<l.length&&n<44&&performance.now()-t0<7){B.q=l[i][0];B.el=el;if(cutThing(l[i++][1],B))n++;}const end=i>=l.length||n>=44;if(end)cutLand(B,ray,fh);cutStat.ms=Math.max(cutStat.ms,performance.now()-t0);return end;};
+ if(!go())fxl.push(dt=>{if(M!==M0)return false;el+=dt;return !go();});return true;}
+/* the light that flies away along the line */
+function cutFly(B,ray){const p=B.pts,mk=(w,c,o)=>{const v=[],ix=[];p.forEach((q,i)=>{const a=p[Math.max(0,i-1)],b=p[Math.min(p.length-1,i+1)],h=Math.hypot(b[0]-a[0],b[1]-a[1])||1,e=B.shut||i&&i<p.length-1?w:w*.15,nx=-(b[1]-a[1])/h*e,ny=(b[0]-a[0])/h*e,A=ray(q[0]+nx,q[1]+ny),C=ray(q[0]-nx,q[1]-ny);v.push(A.x,A.y,A.z,C.x,C.y,C.z);if(i){const k=i*2;ix.push(k-2,k-1,k,k,k-1,k+1);}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);const m=new THREE.Mesh(g,addMat(c,o));m.material.side=THREE.DoubleSide;m.material.fog=false;m.frustumCulled=false;m.position.copy(B.E);scene.add(m);return m;};
+ const L=[mk(.0026,0xfff6dc,1),mk(.0085,0xffb84a,.36)],o=[1,.36];
+ // the sheet behind the edge, seen by whoever stands to the side
+ {const v=[],ix=[];p.forEach((q,i)=>{const A=ray(q[0],q[1]);v.push(A.x,A.y,A.z,A.x*.62,A.y*.62,A.z*.62);if(i){const k=i*2;ix.push(k-2,k-1,k,k,k-1,k+1);}});const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(v,3));g.setIndex(ix);const m=new THREE.Mesh(g,addMat(0xffd27a,.2));m.material.side=THREE.DoubleSide;m.frustumCulled=false;m.position.copy(B.E);scene.add(m);L.push(m);o.push(.2);}
+ let t=0;fxl.push(dt=>{t+=dt;const s=4+110*sm(0,.6,t);L.forEach((m,i)=>{m.scale.setScalar(s);m.material.opacity=o[i]*(1-sm(.3,.75,t));});if(t<.75)return true;L.forEach(m=>{scene.remove(m);m.geometry.dispose();m.material.dispose();});return false;});}
+/* ground and hills. An open line takes the tops of the hills behind it; where it runs on the ground it leaves a furrow */
+function cutLand(B,ray,fh){const p=B.pts,l=B.l,P=B.P,N_=280,W=1.5,tb=new Float32Array(N_).fill(1e9),rh=V3(B.R.x,0,B.R.z);let a0=9,a1=-9,gx=null,gz=0,nc=0;
+ const st=[];for(let i=1;i<p.length;i++){const n=Math.max(1,Math.ceil(Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1])/.008));for(let k=i===1?0:1;k<=n;k++)st.push([lerp(p[i-1][0],p[i][0],k/n),lerp(p[i-1][1],p[i][1],k/n)]);}
+ for(const q of st){const D=ray(q[0],q[1]),h=Math.hypot(D.x,D.z)||.01,a=Math.atan2(D.x*rh.x+D.z*rh.z,D.x*fh.x+D.z*fh.z),k=Math.round((a+W)/(2*W)*(N_-1));if(k<0||k>=N_)continue;a0=Math.min(a0,a);a1=Math.max(a1,a);for(let j=Math.max(0,k-1);j<=Math.min(N_-1,k+1);j++)tb[j]=Math.min(tb[j],D.y/h);}
+ // furrow
+ const E=B.E,sk=Math.max(1,Math.floor(st.length/70));for(let i=0;i<st.length&&nc<34;i+=sk){const D=ray(st[i][0],st[i][1]);let h=null;if(D.y<.12)for(let s=2;s<85;s+=1+s*.03){const x=E.x+D.x*s,z=E.z+D.z*s;if(Math.abs(x)>LIM||Math.abs(z)>LIM)break;if(E.y+D.y*s<worldH(x,z)){h=[x,z];break;}}
+  if(!h||Math.hypot(h[0]-P.x,h[1]-P.z)<2.2){gx=null;continue;}if(gx!==null){const g=Math.hypot(h[0]-gx,h[1]-gz);if(g<1.8)continue;if(g<7){const A=V3(gx,worldH(gx,gz)+.15,gz),C=V3(h[0],worldH(h[0],h[1])+.15,h[1]);nc++;carve(gx,gz,h[0],h[1],.9,.55);stroke3(A,C,.09,1.1,0xffcf7a);if(nc%2)puff(A,{c:0xd8c8a4,s:R(1,1.8),g:1.6,life:R(.9,1.6),op:.5,v:V3(R(-1,1),R(1,2.5),R(-1,1))});}}gx=h[0];gz=h[1];}
+ if(B.shut||a1-a0<.16)return;
+ const yf=(x,z)=>{const dx=x-E.x,dz=z-E.z,a=Math.atan2(dx*rh.x+dz*rh.z,dx*fh.x+dz*fh.z),k=Math.round((a+W)/(2*W)*(N_-1));if(k<0||k>=N_||tb[k]>1e8)return 1e9;return E.y+tb[k]*Math.hypot(dx,dz);},lo=P.y+1.5;
+ cutHills(20,fh.x,fh.z,l.x,l.z,100,400,140,60,.6,(x,z)=>Math.max(7.5,yf(x,z)+1.5));
+ if(cutHills(P.y+20,fh.x,fh.z,l.x,l.z,9,95,60,10,.42,(x,z)=>Math.max(lo,yf(x,z))))for(let i=0;i<20;i++){const a=R(a0,a1),d=R(24,80),x=P.x+(fh.x*Math.cos(a)+rh.x*Math.sin(a))*d,z=P.z+(fh.z*Math.cos(a)+rh.z*Math.sin(a))*d;puff(V3(x,worldH(x,z)+1,z),{c:[0xe6d3b4,0xd9c4a2][i%2],s:R(5,9),g:4,life:R(2.4,4),op:.5,v:V3(l.x*R(2,6),R(.5,2),l.z*R(2,6))});}}
+
+function cutLine(dt){const on=!!(cast&&cast.s===8)&&!(cut.len>CUT0);if(!on&&cast&&cast.s===8)cut.k=Math.min(1,cast.t/.5);cutL.visible=cutG.visible=cutS.visible=on;if(!on)return;
  cut.k=Math.min(1,cast.t/.5);eye.getWorldDirection(aD);cut.y=clamp(eye.position.y+aD.y/Math.max(.2,Math.hypot(aD.x,aD.z))*24+.9,P.y+1.5,P.y+9);
  const f=fwd(),r=rgt(),L=34,c=V3(P.x+f.x*17,cut.y,P.z+f.z*17),e=sm(0,1,cut.k),m=-L/2+L*e/2;
  for(const [o,h] of [[cutL,.07],[cutG,.3]]){o.position.copy(c).addScaledVector(r,m);o.rotation.y=P.yaw;o.scale.set(L*e+.01,h*(1+.2*Math.sin(T*50)),.05);}
  cutS.position.copy(c).addScaledVector(r,-L/2+L*e);cutS.scale.setScalar(3.4+Math.sin(T*40)*.6);cutS.material.rotation+=dt*3;}
-NS[8]={col:'#ffd27a',begin(){chargeHum=hum('sine',300,1400,.6,.05);},k:()=>cut.k,end(){
+NS[8]={col:'#ffd27a',begin(){cutNew();chargeHum=hum('sine',300,1400,.6,.05);},k:()=>cut.k,end(){
+ if(cutGo())return;
  const y=cut.y||P.y+1.6,f=fwd(),l=rgt().multiplyScalar(-1);cd[8]=CDMAX[8];sweepT=.6;sfx('slash',2);sfx('boom',.5);flashScr('255,244,210',.55,.35);shake(.5);
  const m=rune(6,0xffc94a,1);m.position.set(P.x+f.x*24,y+.05,P.z+f.z*24);let t=0;fxl.push(dt=>{t+=dt;m.scale.setScalar(4+17*Math.sqrt(Math.min(1,t/.45)));m.rotation.z+=dt*1.4;m.material.opacity=Math.max(0,1-Math.max(0,t-.5)/1);if(t>1.5){removeObj(m);return false;}return true;});
  const r=rgt();for(let i=0;i<9;i++){const d=12+i*9,w=14+d*.8,c=V3(P.x+f.x*d,y+R(-.2,.2),P.z+f.z*d);stroke3(c.clone().addScaledVector(r,-w),c.clone().addScaledVector(r,w),.16+d*.004,.4+i*.03,0xfff0c8);}
@@ -6856,14 +7003,14 @@ function updateCasting(dt){
 let mCast=0,locked=false,lockFailed=false,lockOk=false,drag=null;
 const canLock=!!glc.requestPointerLock;
 const canView=()=>!inDomain&&!qLock()&&!(act&&act.fp!==undefined);
-function look(dx,dy){if(Math.abs(dx)+Math.abs(dy)>1.5)BF.lookT=0;P.yaw-=dx*.0024;P.pitch=clamp(P.pitch+dy*.0022,fp?-1.3:-.75,fp?1.3:1.05);}
+function look(dx,dy){if(cutDraw(dx,dy))return;if(Math.abs(dx)+Math.abs(dy)>1.5)BF.lookT=0;P.yaw-=dx*.0024;P.pitch=clamp(P.pitch+dy*.0022,fp?-1.3:-.75,fp?1.3:1.05);}
 function tryLock(){if(PAD.on||!canLock||lockFailed||locked)return;try{const r=glc.requestPointerLock();if(r&&r.catch)r.catch(noLock);}catch(e){noLock();}}
 // a browser refuses for a moment after Esc: only a page that never had the pointer gives up on it
 function noLock(){if(lockOk)return;lockFailed=true;updTip();}
 const lookM=(x,y)=>look(x*OPT.sens/100,y*OPT.sens/100*(OPT.inv?-1:1));
 document.addEventListener('pointerlockchange',()=>{const was=locked;locked=document.pointerLockElement===glc;if(locked){BF.aimK=1;lockOk=true;}updTip();if(was&&!locked&&bossFight()&&$('res').hidden&&$('bossM').hidden&&$('coopM').hidden&&!document.hidden)openBoss(true);});
 document.addEventListener('pointerlockerror',noLock);
-document.addEventListener('mousemove',e=>{if(locked)lookM(e.movementX,e.movementY);});
+document.addEventListener('mousemove',e=>{if(locked)lookM(e.movementX,e.movementY);else if(!drag)cutPoint(e.clientX,e.clientY);});
 glc.addEventListener('contextmenu',e=>e.preventDefault());
 glc.addEventListener('pointerdown',e=>{
  if(!started)return;
@@ -7197,7 +7344,7 @@ function animMage(dt){
  if(dom.ph==='sign'||dom.ph==='ink'){g.hL=[-.05,1.32,-.33];g.sign=[1];g.head=[-.08,0];g.lean=[.02];g.twist=[0];}
  if(ap==='seal'||sealT>0||(cast&&(cast.s===16||cast.s===58))){g.hL=[-.05,1.32,-.33];g.sign=[1];g.head=[-.08,0];g.lean=[.06];g.twist=[0];}
  if(ap==='both'){const q=Math.sin(T*38)*.007;g.lean=[-.14];g.twist=[0];g.hR=[.52+q,1.78,-.16];g.sd=[-.25,1,.05];g.hL=[-.54+q,1.8,-.16];g.cL=[.15];g.head=[.4,0];g.shout=true;if(!mv){g.hip=[0,.81,0];g.fL=[-.28,.085,-.1];g.fR=[.28,.085,.12];}}
- if(cast&&cast.s===8){const k=cut.k;g.twist=[lerp(.2,.75,k)];g.lean=[.16];g.hR=[-.1,1.22,-.44];g.sd=[-1,.12,.25];g.hL=[-.42,1.16,-.2];g.cL=[.9];if(!mv){g.hip=[0,.78,0];g.fL=[-.16,.085,-.3];g.fR=[.2,.085,.28];}}
+ if(cast&&cast.s===8){const k=cut.k;g.twist=[lerp(.2,.75,k)];g.lean=[.16];g.hR=[-.1+clamp((cut.cx||0)*.45,-.4,.4),1.22+clamp((cut.cy||0)*.6,-.35,.45),-.44];g.sd=[-1,.12,.25];g.hL=[-.42,1.16,-.2];g.cL=[.9];if(!mv){g.hip=[0,.78,0];g.fL=[-.16,.085,-.3];g.fR=[.2,.085,.28];}}
  else if(sweepT>0){const k=sm(.6,.36,sweepT);g.rate=26;g.twist=[lerp(.75,-.85,k)];g.lean=[.22];g.hR=[lerp(-.1,.62,k),1.24,-.34];g.sd=[lerp(-1,1,k),.06,-.75];g.hL=[-.46,1.1,.1];g.shout=true;if(!mv){g.hip=[0,.76,0];g.fL=[-.2,.085,-.32];g.fR=[.24,.085,.3];}}
  if(BH.on){if(BH.sh){const q=Math.sin(T*46)*.005;g.lean=[.1];g.twist=[.35];g.hL=[-.12+q,1.4,-.5];g.cL=[.02];g.hR=[.44,1.2,-.1];g.sd=[.25,1,-.15];g.head=[-.02,0];g.rate=26;if(!mv){g.hip=[0,.8,0];g.fL=[-.17,.085,-.3];g.fR=[.2,.085,.28];}}
   else if(BH.dash>0){g.lean=[.75];g.hip=[0,.72,0];g.hL=[-.42,1,.3];g.hR=[.46,1,.22];g.sd=[.2,.35,.9];g.fL=[-.1,.16,-.3];g.fR=[.1,.4,.42];g.rate=34;}
@@ -7597,10 +7744,10 @@ Object.assign(RG,{sk:null,
 {const v=stor('arcana-rg').w;RG.w0=Number.isInteger(v)&&v>=-1&&v<4?v:0;const e=$('rgA0');
  e.innerHTML=[...WPL.filter(w=>!w.leg).map((w,i)=>[i,w.n]),[-1,'Nessuna']].map(([i,n])=>`<button class="pill" type="button" data-w="${i}" aria-pressed="${i===RG.w0}">${n}</button>`).join('');
  e.addEventListener('click',q=>{const b=q.target.closest('button');if(!b)return;RG.w0=+b.dataset.w;stor('arcana-rg',{w:RG.w0});e.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));});}
-const VER=29967052,EVN=14;$('verT').textContent='Versione '+VER;
-CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x),r2(q.y),r2(q.z)];if(a)e.push(r2(a.x),r2(a.y),r2(a.z),a.b?1:0);CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
+const VER=29967100,EVN=14;$('verT').textContent='Versione '+VER;
+CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x),r2(q.y),r2(q.z)];if(a){e.push(r2(a.x),r2(a.y),r2(a.z),a.b?1:0);if(a.s)e.push(a.s);}CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CO.on||CX)return;if(!ride||![14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60].includes(s))CO.emit('b',s);};
-CO.rel=(s,c)=>{if(!CO.on||CX)return;let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}else if(s===8)a={x:cut.y||ME.y+1.6,y:0,z:0};else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}CO.emit('r',s,c.t,a);};
+CO.rel=(s,c)=>{if(!CO.on||CX)return;let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}else if(s===8){const q=cutStr();a=q?{x:q[0].x,y:q[0].y,z:q[0].z,s:q[1]}:{x:cut.y||ME.y+1.6,y:0,z:0};}else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}CO.emit('r',s,c.t,a);};
 CO.bump=(map,b,kind)=>{if(!CO.on||CO.net||CX)return;CO.w={ep:CO.w.ep+1,map,b,kind};CO.freshW();};
 CO.freshW=()=>{CO.cmds=[];CO.gq=[];CO.dmg=[0,0];CO.pred=0;BT=null;CO.bitT=0;for(const r of CO.rs){r.dg=null;r.fd=null;}};
 CO.tod=()=>{if(CO.on&&!CO.net)CO.td=[CO.td[0]+1,tod];};
@@ -7642,7 +7789,7 @@ function heed(r,e){const k=e[1],s=int(e[2],0,NSP,0);if(k==='q'){if(CO.host&&boss
   else if(k==='c'){if(act&&act.ctl)act.ctl(s);}
   else if(k==='a'){if(act&&act.again)act.again();}
   else if(k==='u'){if(act&&act.ctlUp&&!cast)act.ctlUp();}
-  else if(k==='r'){if(cast&&cast.s===s){cast.t=t;if(s===8&&r.aimP)cut.y=r.aimP.x;releaseCast(s);}}
+  else if(k==='r'){if(cast&&cast.s===s){cast.t=t;if(s===8&&r.aimP){const q=r.aimP;if(typeof e[13]==='string'&&/^[\w-]{14,280}$/.test(e[13])&&Math.hypot(q.x-S.x,q.z-S.z)<25)cut.net=[V3(q.x,q.y,q.z),e[13]];else cut.y=q.x;}releaseCast(s);}}
   else if(k==='b'&&s){if(s===2){dom.ph='sign';dom.t=0;sfx('whoosh');return;}
    if(act&&(act.s===s||!during(s)))abortActs();if(cast){cast=null;if(chargeHum){chargeHum.stop();chargeHum=null;}}cast={s,t:0};
    if(s===4){if(Q.ph)abortActs();cast={s,t:0};startQuake();}else if(s===3)orbR=.35;if(NS[s])NS[s].begin();}
