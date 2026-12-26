@@ -2,6 +2,14 @@
 
 Gioco 3D di magia nel browser: nove scenari, cinquantacinque incantesimi in otto scuole (Ki con la Kamehameha, Jujutsu, Cataclismi, i quattro elementi, arte del legno, Susanoo, 9 Tails ed Egida, l'armatura volante) e cinque boss, fra cui Mahoraga che si adatta agli incantesimi ripetuti. Si gioca da soli o in coop online fino a quattro giocatori, senza account.
 
+## Esplorazione
+
+Tutte le mappe in un mondo solo: si cammina da una terra all'altra senza fermarsi, si sale alle terre del cielo, si scende nel sottosuolo e si viaggia dalla carta grande. Per ora si gioca da soli.
+
+## Siderite
+
+Scuola con la corazza di ferro caduto dal cielo, la spada a catena elettrica e il fucile: dieci incantesimi. La corazza si indossa scegliendo la scuola.
+
 ## I reami dei boss
 
 Cinque delle nove mappe sono i reami dei boss: Regno dell'Eclisse (Vespero), Terre del Sole Spezzato (Meridio), Valle della Luna Rossa (Nerath), Santuario della Ruota (Mahoraga) e Metropoli invasa (Thanos).
