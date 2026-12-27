@@ -396,7 +396,7 @@ body:not(.touch) #trB,body:not(.touch) #padTu{display:none}#trB{margin-top:12px}
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29969236?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29969237?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -22592,21 +22592,29 @@ const cqUp=(k,x,y)=>x+(y-x)*k;
 // damage: three times as much when full
 const cqDm=k=>1+2*k;
 let cqTip=0;
+/* what is seen while a blow is being loaded, for all the blows and for the mate's copy too: a half clear bubble round each hand that grows with the load, and nothing else. No crack, no dust, nothing on the ground.
+   cqFx(s,o): s the spell; o who holds it: o.c the light of the spell, o.T seconds to be full, o.w which hands ('R','B'), o.cx null for the hero of this page or the mate. It gives back
+    start(p,h)   once, when the hold becomes a load (a tap never gets here). p the feet, h the hand
+    tick(k,n,dt) every frame, k 0..1, n the notches passed 0..3
+    end(rel)     once: true let go (the blow starts right after), false broken off. What was put in the scene goes away here */
+const cqFxG=new THREE.SphereGeometry(1,40,28),cqFxM=c=>new THREE.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:bigU.uT,uO:{value:0},uK:{value:0},uF:{value:0},uC:{value:new THREE.Color(c)}},
+ vertexShader:'uniform float uT,uK;varying vec3 vN,vV,vP;void main(){vP=position;vec4 v=modelViewMatrix*vec4(position*(1.+(.012+.02*uK)*sin(position.y*5.+uT*7.)*sin(position.x*4.-uT*5.)),1.);vN=normalize(normalMatrix*normal);vV=normalize(-v.xyz);gl_Position=projectionMatrix*v;}',
+ fragmentShader:'uniform float uT,uO,uK,uF;uniform vec3 uC;varying vec3 vN,vV,vP;void main(){vec3 n=normalize(vN);float d=clamp(dot(n,normalize(vV)),0.,1.),r=pow(1.-d,2.2),w=.5+.5*sin(vP.y*4.+vP.x*3.+uT*1.7+2.*sin(vP.z*3.-uT*1.1)),g=pow(max(0.,dot(n,normalize(vec3(-.45,.7,.55)))),26.);vec3 c=mix(uC,vec3(1.),.12+.45*r+.6*g+.3*uF);float a=.19+.05*uK+.06*w+.5*r+.6*g+.12*uF;gl_FragColor=vec4(c,clamp(a,0.,.92)*uO);}'});
+function cqFx(s,o){let m=0,f=0,a=0;const B=[1,-1].map(d=>{const q=new THREE.Mesh(cqFxG,cqFxM(o.c));q.frustumCulled=false;q.renderOrder=2;q.visible=false;scene.add(q);return[d,q];});return{
+ start(){},
+ tick(k,n,dt){const near=scNear(),z=near?.34:1;a=Math.min(1,a+dt*6);f=Math.max(0,f-dt*3.2);if(n>m){m=n;f=1;}
+  for(const[d,q]of B){q.visible=!inDomain;q.position.copy(hnd(d));q.scale.setScalar((.15+.16*Math.sqrt(k)+.03*f+.006*k*Math.sin(T*9+d))*z);const U=q.material.uniforms;U.uO.value=a*(near?.75:1);U.uK.value=k;U.uF.value=f;}},
+ end(){for(const[,q]of B){scene.remove(q);q.material.dispose();}B.length=0;}};}
 function cqLoad(s,q){NS[s]={col:q.col,get ep(){return cast&&cast.t>CQTAP?q.ep||'cqLd':'';},get k(){return cast&&cast.s===s&&cast.t>CQTAP?()=>cqLd(cast.t,q.T):undefined;},
- begin(){if(!q.ride&&!notAfloat())return;const c=cast;c.n=0;c.z=c.v=0;},
- hold(c,dt){const k=cqLd(c.t,q.T),t=c.t-CQTAP,near=scNear(),g=gy(P.x,P.z),low=P.y-g<3&&!inDomain,lo=scLow()*(isTouch?.55:1)*(CX?.6:1);if(t<=0)return;
-  if(!c.on){c.on=1;if(!CX){const e=$('charge');e.classList.add('cq');fxl.push(()=>{e.classList.toggle('full',cast===c&&cqLd(c.t,q.T)>=1);if(cast===c)return true;e.classList.remove('cq');return false;});}const hm=chargeHum=hum('sine',34,58,q.T,.075);if(hm)fxl.push(()=>{if(cast===c)return true;if(chargeHum===hm){hm.stop();chargeHum=null;}return false;});sfx('scIn',.5);}
-  // three steps: at each the shock leaves the feet and the ground splits a little further
-  const n=k>=1?3:k>=.66?2:k>=.33?1:0;if(n>c.n){c.n=n;const p=V3(P.x,(low?g:P.y)+.15,P.z);sfx('scBoom',.22+.16*n);if(n===3)sfx('rvFrana',.45);if(!inDomain){scRing(p,V3(0,1,0),.6,(near?3:4)+3.2*n,.5,{v:0,w:.2,op:near?.28:.5});if(low&&!wetAt(P.x,P.z)){scVeins(p,3+3*n,5+2*n,1.1);dustRing(V3(P.x,g+.3,P.z),1.6+n,Math.round((5+3*n)*lo),[0xd8c4a0,0xa8927a],4+2*n);}}if(!CX&&!reduce)shake(.12+.1*n);}
-  else if(n===3&&low&&!inDomain&&!wetAt(P.x,P.z)&&(c.cv=(c.cv??.8)-dt)<=0){c.cv=.8;scVeins(V3(P.x,g+.15,P.z),12,8,1.1);}
+ begin(){if(!q.ride&&!notAfloat())return;cast.n=0;},
+ hold(c,dt){const k=cqLd(c.t,q.T),t=c.t-CQTAP;if(t<=0)return;const H=q.w==='B'?hnd(1).lerp(hnd(-1),.5):hnd(1);
+  if(!c.on){c.on=1;c.fp=V3();c.fh=V3();c.fx=cqFx(s,{c:q.c,T:q.T,w:q.w||'R',cx:CX});c.fx.start(c.fp.copy(P),c.fh.copy(H));fxl.push(()=>{if(c.fx&&cast===c)return true;if(c.fx){const f=c.fx;c.fx=null;f.end(false);}return false;});if(!CX){const e=$('charge');e.classList.add('cq');fxl.push(()=>{e.classList.toggle('full',cast===c&&cqLd(c.t,q.T)>=1);if(cast===c)return true;e.classList.remove('cq');return false;});}const hm=chargeHum=hum('sine',34,58,q.T,.075);if(hm)fxl.push(()=>{if(cast===c)return true;if(chargeHum===hm){hm.stop();chargeHum=null;}return false;});sfx('scIn',.5);}
+  // three steps: at each a dull blow is heard and felt
+  const n=k>=1?3:k>=.66?2:k>=.33?1:0;if(n>c.n){c.n=n;sfx('scBoom',.22+.16*n);if(n===3)sfx('rvFrana',.45);if(!CX&&!reduce)shake(.12+.1*n);}
+  c.fp.copy(P);c.fh.copy(H);c.fx.tick(k,n,dt);
   if(inDomain)return;
-  // the light in the hand, small in first person
-  const h=q.w==='B'?hnd(1).lerp(hnd(-1),.5):hnd(1),z=near?.4:1;flashL.color.set(q.c);flashL.position.copy(h);flashI=Math.max(flashI,.35+1.1*k);
-  c.z-=dt;if(c.z<=0){c.z=.035/lo;const d=rndV(1,1).normalize().multiplyScalar(R(.8,1.5+1.3*k)*z);puff(h.clone().add(d),{tex:texGlow,c:q.c,add:true,s:(.12+.16*k)*z,g:.02,life:.3,v:d.clone().multiplyScalar(-3.2),drag:0,op:.9});puff(h.clone(),{tex:texGlow,c:q.c,add:true,s:(.35+.95*k)*z,g:.1,life:.09,v:V3(),drag:0,op:near?.35:.6});}
-  // earth and pebbles rise round the feet, wider as it grows
-  c.v-=dt;if(c.v<=0&&low){c.v=lerp(.12,.035,k)/lo;const a=R(0,6.283),r=R(1.6,2.6+5*k),x=P.x+Math.cos(a)*r,y=P.z+Math.sin(a)*r;if(!wetAt(x,y)){const e=V3(x,gy(x,y)+.15,y);puff(e,{c:Math.random()<.5?0xb7a07e:0x8f7c62,s:R(.1,.2)+.12*k,g:.05,life:R(.6,1.1),v:V3(0,R(1.5,2.5)+3*k,0),drag:.6,op:.85});if(Math.random()<.35)puff(e,{c:0xd9c8a8,s:.5+.5*k,g:.9,life:.7,v:V3(Math.cos(a)*1.5,.7,Math.sin(a)*1.5),drag:1.5,op:.28});}}
   if(!CX&&!reduce&&k>.25)shake((k>=1?.075:.05*k));},
- end(c){const k=cqLd(c.t,q.T);if(!CX&&!RG.echoing&&k<=0&&cqTip<3){cqTip++;say(isTouch&&!PAD.on?'Tieni premuto il tasto: il colpo cresce':'Tieni premuto: il colpo cresce',2.5);}q.go(k);}};}
+ end(c){const k=cqLd(c.t,q.T);if(c.fx){const f=c.fx;c.fx=null;f.end(true);}if(!CX&&!RG.echoing&&k<=0&&cqTip<3){cqTip++;say(isTouch&&!PAD.on?'Tieni premuto il tasto: il colpo cresce':'Tieni premuto: il colpo cresce',2.5);}q.go(k);}};}
 // low, the fist drawn back to the hip, everything held in: it trembles more and more
 EPO.cqLd=g=>{const k=cast?clamp((cast.t-CQTAP)/1.2,0,1):1,a=Math.sin(T*63)*(.004+.012*k),b=Math.sin(T*2.6)*.012;LUN(g);g.rate=20;g.hip=[a*.5,lerp(.82,.66,k)+b,.06];g.lean=[lerp(.04,.2,k)];g.twist=[lerp(-.3,-.95,k)];g.hR=[.44+a,1.16+b,lerp(.12,.36,k)];g.cR=[1];g.hL=[-.3-a,1.28+b,-.46];g.cL=[.35];g.head=[-.05,.4*k];};
 
@@ -24172,7 +24180,7 @@ const DGN={d:null,sl:null,gd:null,hot:0,seen:0,isT:0,
   const out=(q,top)=>{for(const h of s.m.hs){if(h.w.y-h.R>q.y+3||q.y>h.w.y+h.R+top)continue;const x=q.x-h.w.x,z=q.z-h.w.z,g=Math.hypot(x,z),r=h.R+.4;if(g<r&&g>.01){q.x=h.w.x+x/g*r;q.z=h.w.z+z/g*r;}}};if(!inDomain)out(P,4);for(const f of FO)if(f.hp>0&&!f.t.fly)out(f,0);
   const D=Math.hypot(P.x-s.d.x,P.z-s.d.z);if(D<130&&u<-.3){s.sm-=dt;if(s.sm<=0){s.sm=.13;const h=s.m.hs[1].w,g=landH(h.x,h.z)+1;puff(V3(h.x-Math.sin(DRB.f)*3+R(-1,1),g,h.z-Math.cos(DRB.f)*3+R(-1,1)),{c:0x8a8494,s:R(1,1.8),g:1.6,life:R(1.6,2.6),op:.45,v:V3(-Math.sin(DRB.f)*R(2,5),R(.3,1.4),-Math.cos(DRB.f)*R(2,5))});}}
   s.t-=dt;if(s.t<=0){s.t=7.85;if(D<60)tone_('orgrind');}}};
-const VER=29969236,EVN=14;$('verT').textContent='Versione '+VER;
+const VER=29969237,EVN=14;$('verT').textContent='Versione '+VER;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x+OWC.ox()),r2(q.y),r2(q.z+OWC.oz())];if(a){const w=k==='r'&&s===8&&!a.s?0:1;e.push(r2(a.x+OWC.ox()*w),r2(a.y),r2(a.z+OWC.oz()*w),a.b?1:0);if(a.s)e.push(a.s);}CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CO.on||CX)return;if(!ride||![131,132,134,135,14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60,122,123,129,133].includes(s)){if(s===98){const q=cvAim();CO.emit('b',98,0,{x:q.p.x,y:q.p.y,z:q.p.z,b:!!q.boss,s:q.m});}else CO.emit('b',s);}};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}else if(s===8){const q=cutStr();a=q?{x:q[0].x,y:q[0].y,z:q[0].z,s:q[1]}:{x:cut.y||ME.y+1.6,y:0,z:0};}else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};}CO.emit('r',s,c.t,a);};
