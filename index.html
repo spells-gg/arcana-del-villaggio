@@ -418,7 +418,7 @@ body:not(.touch) #trB,body:not(.touch) #padTu{display:none}#trB{margin-top:12px}
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29969390?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29969391?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -5354,7 +5354,7 @@ const AB={
  burrow:{rng:[8,40],cd:8,wind:.5,dur:2,aim:false,start(f){f.under=true;for(let i=0;i<10;i++)puff(V3(f.x,f.y,f.z),{c:0x5a4a44,s:R(1,2),g:1,life:1,op:.7,v:V3(R(-2,2),R(1,3),R(-2,2))});},upd(f,c,dt){const u=c.t-this.wind;if(u>1&&!c.mv){c.mv=1;const a=foRnd(f);c.tx=FT.x+Math.cos(a)*1.5;c.tz=FT.z+Math.sin(a)*1.5;f.x=f.nx=c.tx;f.z=f.nz=c.tz;foRing(c.tx,c.tz,3,0xff5020,.7);}if(u>1.7&&!c.hit){c.hit=1;f.under=false;f.y=foH(f.x,f.z)-1;foBoom(f.x,f.z,3,f.dmg*1.3,f.t.shot);}return u<2;}},
  spikes:{rng:[0,6],cd:5,wind:.9,start(f){foRing(f.x,f.z,6,0xff5020,.9);},fire(f){for(let i=0;i<14;i++){const a=i*.449,r=R(1.5,5.5);chunk(V3(f.x+Math.cos(a)*r,foH(f.x,f.z)+.2,f.z+Math.sin(a)*r),f.t.pal[0],.5,V3(0,R(5,9),0),{rock:true});}sfx('crack');if(foMe(f)<6.4&&P.y-worldH(P.x,P.z)<2)hurtMe(f.dmg*1.2);}},
  heal:{rng:[0,60],cd:6,wind:.8,ok:f=>foNear(f,14).some(o=>o.hp<o.max*.8),start(f){foRing(f.x,f.z,14,0x7dff9a,.8);},fire(f){for(const o of foNear(f,14)){o.hp=Math.min(o.max,o.hp+o.max*.35);glitter(V3(o.x,o.y+o.h,o.z),0x7dff9a,8,.4);}sfx('swell',.5);}},
- summon:{rng:[0,40],cd:12,wind:1,ok:f=>FO.length<34,start(f){foRing(f.x,f.z,4,f.t.shot||0xb070ff,1);},fire(f){const t=f.t.ug?FUT[M.id][f.t.ug][f.t.minion||0]:f.t.minion?M.foes.types[f.t.minion]:M.foes.types[0];UW.sy=f.y-(f.t.fly||0)+1;foSpawn(t,f.x+R(-3,3),f.z+R(-3,3),f.t.summonN||3).forEach(o=>{o.born=.6;o.ow=f.ow;if(f.wv){o.wv=1;RG.boost(o);}});glitter(V3(f.x,f.y+1,f.z),f.t.shot||0xb070ff,20,.5);}},
+ summon:{rng:[0,40],cd:12,wind:1,ok:f=>FO.length<34,start(f){foRing(f.x,f.z,4,f.t.shot||0xb070ff,1);},fire(f){const t=f.t.ug?FUT[M.id][f.t.ug][f.t.minion||0]:f.t.minion?M.foes.types[f.t.minion]:M.foes.types[0];UW.sy=f.y-(f.t.fly||0)+1;foSpawn(t,f.x+R(-3,3),f.z+R(-3,3),f.t.summonN||3).forEach(o=>{o.born=.6;o.ow=f.ow;if(f.wv||f.ct){if(f.ct)o.ct=1;else o.wv=1;RG.boost(o);}});glitter(V3(f.x,f.y+1,f.z),f.t.shot||0xb070ff,20,.5);}},
  teleport:{rng:[0,7],cd:6,wind:.3,aim:false,fire(f){glitter(V3(f.x,f.y+1,f.z),f.t.shot||0xb070ff,14,.5);for(let i=0;i<8&&!foPup();i++){const a=R(0,6.283),r=R(10,15),x=FT.x+Math.cos(a)*r,z=FT.z+Math.sin(a)*r;if(foH(x,z)>.2){f.x=x;f.z=z;f.y=foH(x,z);break;}}glitter(V3(f.x,f.y+1,f.z),f.t.shot||0xb070ff,14,.5);sfx('whoosh');}},
  slowOrb:{rng:[6,30],cd:5,wind:.6,fire(f){foShoot(f,FT.x,FT.y+1,FT.z,{c:0x9a7aff,sp:15,dmg:f.dmg*.7,slow:2.5,r:.55});}},
  slam:{rng:[0,5.5],cd:4.5,wind:.9,start(f){foRing(f.x,f.z,5*(f.t.s||1)*.7+1.5,0xff3020,.9);},fire(f){foBoom(f.x,f.z,5*(f.t.s||1)*.7+1.5,f.dmg*1.4,f.t.shot);shake(.3);}},
@@ -6692,7 +6692,7 @@ const FU=(()=>{
   fall(f){const t=f.t;if(!t.ug)return;cry(f,1.6);if(foPup())return;if(!f.rz&&!t.coin){gr.push({t,x:f.x,y:f.y-(t.fly||0),z:f.z,at:T,wv:f.wv,ow:f.ow,id:M.id});if(gr.length>10)gr.shift();}
    if(t.split){const[i,n]=t.split,x=f.x,y=f.y-(t.fly||0),z=f.z,m=M;later(.25,()=>{if(m!==M||!M.foes||FO.length>38)return;FU.bring(FUT[M.id][t.ug][i],x,y,z,n,f);});}},
   // foes that come next to another one, on its level
-  bring(t,x,y,z,n,f){UW.sy=y+1;const l=foSpawn(t,x,z,n);for(const o of l){o.born=.5;o.dz=0;o.rz=1;o.ow=f.ow;if(f.wv){o.wv=1;RG.boost(o);}}return l;},
+  bring(t,x,y,z,n,f){UW.sy=y+1;const l=foSpawn(t,x,z,n);for(const o of l){o.born=.5;o.dz=0;o.rz=1;o.ow=f.ow;if(f.wv||f.ct){if(f.ct)o.ct=1;else o.wv=1;RG.boost(o);}}return l;},
   // each frame, for every one of them
   tick(f,dt,pup){const t=f.t;if(f.dz>0){f.dz-=dt;if(f.hp<f.max||foFar(f)<t.dorm||f.cast||pup&&Math.hypot(f.nx-f.x0,f.nz-f.z0)>1.2)f.dz=0;if(f.dz<=0){f.dz=0;f.stun=Math.max(f.stun,pup?0:.35);cry(f,2);shake(foMe(f)<9?.25:0);}}
    if((f.cy=(f.cy??R(1,7))-dt)<=0){f.cy=R(6,15);if(!(f.dz>0))cry(f,1);}
@@ -25995,7 +25995,7 @@ bounce(f,r,d){const n=1+(r>>1),R_=16+2*r,hit=new Set([f]);let a={x:f.x,y:f.y+f.h
 pack(){if(!RG.on)return 0;return[CO.w.ep,LVG.sent(),RG.wave,RG.waves,RGPH.indexOf(RG.ph),RG.k,RG.loop,0,r2((RG.dx||0)+OWC.ox()),r2((RG.dz||0)+OWC.oz()),RG.ph==='wave'?RGO.lf():0,RG.W,Math.max(0,Math.ceil(RG.t||0)),RG.dm||0,RG.ds||0,RGO.pack()];},
  // the guest plays the run the host leads: same realm, waves and phases, its own rewards, coins and items
  follow(){if(!CO.on)return;if(CO.host){if(RG.on&&RG.guest)RG.lead();return;}if(RG.on&&!RG.guest)RG.guest=1;const h=CO.hostR&&CO.hostR.rg;if(!h||!Array.isArray(h)){RG.hold=0;if(RG.on&&RG.guest)RG.over('Chi guida la stanza ha chiuso la partita');return;}if(RG.hold)return;
-  if(!RG.on){if(!started||going||!OWC.is())return;RG.bare();$('rgE').hidden=true;const lo=CO.hostR.lo;RG.skP=Array.isArray(lo)&&lo[0]==='r'&&!LO.cf.has(lo[2]);RG.pg0=page;Object.assign(RG,{on:true,guest:1,waves:h[3],ord:RGO.ord(),k:0,loop:0,wave:0,W:0,coins:0,items:[],casts:{},falls:0,uid:1,chosen:0,ph:'pre',t:20,lobbyOn:false,saved:false,wpG:0,fu:0});RG.drops.length=0;RG.zero();RGO.zero();RG.keep();RG.arm1();RG.calc();RG.hand();openMaps(false);RGO.castles();RG.emit('start');say('Roguelike: segui chi guida la stanza',4);}
+  if(!RG.on){if(!started||going||!OWC.is())return;RG.t1=NOW();RG.bare();$('rgE').hidden=true;const lo=CO.hostR.lo;RG.skP=Array.isArray(lo)&&lo[0]==='r'&&!LO.cf.has(lo[2]);RG.pg0=page;Object.assign(RG,{on:true,guest:1,waves:h[3],ord:RGO.ord(),k:0,loop:0,wave:0,W:0,coins:0,items:[],casts:{},falls:0,uid:1,chosen:0,ph:'pre',t:20,lobbyOn:false,saved:false,wpG:0,fu:0});RG.drops.length=0;RG.zero();RGO.zero();RG.keep();RG.arm1();RG.calc();RG.hand();openMaps(false);RGO.castles();RG.emit('start');say('Roguelike: segui chi guida la stanza',4);}
   DGN.join(h,1);RGO.hear(h);RG.waves=h[3];if(RG.W!==h[11]&&RG.chosen>h[11])RG.chosen=0;RG.W=h[11];RG.t=h[12];const ph=RGPH[h[4]]||'pre';
   if(RG.ph==='loot'&&RG.drops.length)return;if(RG.ph==='wave'&&ph!=='wave')RGO.off();
   if(ph!=='wave'&&(ph==='loot'||ph==='wait'||RG.chosen<RG.W)){if(RG.chosen<RG.W&&RG.W>0){if(RG.ph!=='wait'&&!going&&!BF.on&&M.foes)RG.drop(h[8]-OWC.ox(),h[9]-OWC.oz());}else if(RG.ph!=='wait'){RG.ph='wait';RG.ui();}}
@@ -26032,7 +26032,7 @@ pack(){if(!RG.on)return 0;return[CO.w.ep,LVG.sent(),RG.wave,RG.waves,RGPH.indexO
  // leaving the mode, for any reason: everything the mode added goes away, the game is as it was before the run
  stop(reload){const was=RG.on;RG.on=false;LVG.stop();RG.dm=RG.ds=0;DGN.drop();DGN.wakeOut();DGN.gd=null;RG.gq=null;RG.sgT=0;RG.wt=0;if(RG.guest){RG.guest=0;RG.hold=1;}RG.lobbyOn=false;RG.ph='';RG.coinClear();RG.dropClear();RG.prClear();RG.shopOn=false;
   for(const id of['rgH','rgD','rgI','rgMap','rgM'])$(id).hidden=true;
-  if(was){for(let i=FO.length-1;i>=0;i--){const f=FO[i];if(f.wv||f.post){foKill(f,true);FO.splice(i,1);}}}
+  if(was){for(let i=FO.length-1;i>=0;i--){const f=FO[i];if(f.wv||f.post||f.ct){foKill(f,true);FO.splice(i,1);}}}
   if(LO.o&&(LO.o.m==='n'||LO.o.m==='r'&&LO.o.guest))LO.close();RG.skO=RG.sk=null;RG.skP=false;RG.coins=0;RG.items=[];RG.st={};RG.rl={};RG.ws=[];RG.fu=0;RG.sure=0;RG.vT=0;RG.zero();RG.arms();RG.set=RGSET.map(()=>[0,0]);RG.elm=[];RG.dbl=0;RG.casts={};RG.saved=false;EXP.max=100;EXP.hp=was?EXP.max:Math.min(EXP.hp,EXP.max);if(was){RG.bare();scUpd();if(PAGES[RG.pg0])setPage(RG.pg0);}
   if(RG.sv){for(const k in RG.sv){if(RG.sv[k])SEALS[k]=new Set(RG.sv[k]);else delete SEALS[k];}RG.sv=null;}
   RGO.stop(was);if(was&&reload&&!MND.on&&M.castle&&!BF.on&&!going&&!(CO.on&&!CO.host)){goMap(mapI);CO.bump(mapI,-1,0);}},
@@ -26079,9 +26079,9 @@ const RGO={L:{},bb:0,at:'',lv:0,gp:{},gq:0,mq:0,wl:'',pend:0,nt:0,ft:0,be:-1,pai
  cnt(){let n=0;for(const k of RGO.all())if(RGO.dn(k))n++;RG.k=n+RG.loop*RGO.all().length;},
  hint(i){const k=+Object.keys(RGO.T).find(k=>RGO.T[k]===i),m=BD[k].st?MAPS[BD[k].map]:RGO.mp('abisso'),s=BD[k].st?RGO.mp(RGO.src(m.id)):MAPS[OWZ[OWGT[0].q].i];return'Batti '+BD[k].n+': '+m.n+', da '+s.n;},
  // why the boss of a land cannot be called yet, or ''. dr: the dragon, who sleeps beside another boss
- no(id,dr){const k=RGO.bk(id);if(k<0&&!dr)return'Qui non c\'è nessuno da sfidare';if(!dr&&RGO.dn(k))return BD[k].n+' è già cadut'+(BD[k].fem?'a':'o');if(!RG.waves)return'';if(RG.ph==='wave')return'Finisci prima l\'ondata';const s=RGO.mp(id).st?RGO.src(id):id;return RGO.done(s)?'':'Finisci prima tutte le ondate: '+MND.nm(RGO.mp(s));},
+ no(id,dr){const k=RGO.bk(id);if(k<0&&!dr)return'Qui non c\'è nessuno da sfidare';if(!dr&&RGO.dn(k))return BD[k].n+' è già cadut'+(BD[k].fem?'a':'o');{const w=dr?'':RCT.why(id);if(w)return w;}if(!RG.waves)return'';if(RG.ph==='wave')return'Finisci prima l\'ondata';const s=RGO.mp(id).st?RGO.src(id):id;return RGO.done(s)?'':'Finisci prima tutte le ondate: '+MND.nm(RGO.mp(s));},
  // what is left to do here, for the line at the top
- goal(){const id=M.id,k=RGO.bk(id),n=(SEALS[id]||new Set()).size;if(M.st)return RGO.dn(k)?'Terra libera':RGO.no(id)||'Sfida '+BD[k].n;if(k>=0&&!RGO.dn(k))return n<5?'Sigilli '+n+'/5':'Evoca '+BD[k].n;const v=RGO.homes(id).find(v=>!RGO.dn(RGO.bk(MAPS[OWZ[v.to].i].id)));return v?'Cerca il passaggio: '+MND.nm(MAPS[OWZ[v.to].i]):'Terra libera';},
+ goal(){const id=M.id,k=RGO.bk(id),n=(SEALS[id]||new Set()).size;if(M.st)return RGO.dn(k)?'Terra libera':RCT.txt()||RGO.no(id)||'Sfida '+BD[k].n;if(k>=0&&!RGO.dn(k))return n<5?'Sigilli '+n+'/5':'Evoca '+BD[k].n;const v=RGO.homes(id).find(v=>!RGO.dn(RGO.bk(MAPS[OWZ[v.to].i].id)));return v?'Cerca il passaggio: '+MND.nm(MAPS[OWZ[v.to].i]):'Terra libera';},
  held:()=>typeof RBS!=='undefined'&&!!RBS.busy&&RBS.busy(),
  rm(d){const p=d.group.parent;if(p)p.remove(d.group);},
  // ---- into the world and out of it ----
@@ -26097,8 +26097,8 @@ const RGO={L:{},bb:0,at:'',lv:0,gp:{},gq:0,mq:0,wl:'',pend:0,nt:0,ft:0,be:-1,pai
   setTimeout(()=>{if(RG.on||!MND.on||!MND.ready)return;if(w&&BF.on){abortActs();clearBoss();EXP.hp=EXP.max;if(CO.on&&CO.host)CO.bump(mapI,-1,2);}if(!going)RGO.castles();},0);},
  // ---- what the room knows: bosses, waves and guards only add up ----
  // then the wave under way: its number, the foes this page still has to answer for, those carried over a border (number of the journey, how many), how many fight, the boss a guest asks for
- pack:()=>[RGO.bb,RG.loop,RG.ord.map(i=>{const l=RGO.l(MAPS[i].id);return l.w+l.g*1000;}),RGO.ser,RGO.mine(),RGO.cN,RGO.cA,RG.np||1,RGO.ak],
- hear(h){const a=h[15];if(!Array.isArray(a)||h[14]!==RG.ds||!Array.isArray(a[2]))return;if(CO.hostR&&h===CO.hostR.rg&&RG.guest)RG.np=int(a[7],1,16,1);const b=int(a[0],0,2**BD.length-1,0),o=int(a[1],0,99,0);if(o<RG.loop)return;if(o>RG.loop){RG.loop=o;RGO.round();}
+ pack:()=>[RGO.bb,RG.loop,RG.ord.map(i=>{const l=RGO.l(MAPS[i].id);return l.w+l.g*1000;}),RGO.ser,RGO.mine(),RGO.cN,RGO.cA,RG.np||1,RGO.ak,RCT.pack()],
+ hear(h){const a=h[15];if(!Array.isArray(a)||h[14]!==RG.ds||!Array.isArray(a[2]))return;if(CO.hostR&&h===CO.hostR.rg&&RG.guest)RG.np=int(a[7],1,16,1);const b=int(a[0],0,2**BD.length-1,0),o=int(a[1],0,99,0);if(o<RG.loop)return;if(o>RG.loop){RG.loop=o;RGO.round();}RCT.hear(a[9]);
   if(b&~RGO.bb){RGO.bb|=b;RGO.skT=Math.max(RGO.skT,T+5);}RGO.cnt();RG.ord.forEach((i,j)=>{const v=int(a[2][j],0,31999,0),l=RGO.l(MAPS[i].id);l.w=Math.max(l.w,v%1000);l.g|=v/1000|0;});},
  // every boss has fallen: the lands wake up again, and what has been beaten keeps counting
  round(){RGO.bb=0;RGO.L={};RG.dm=0;RGO.gp={};RGO.gq=1;RGO.seen.clear();for(const k of REALMS)delete SEALS[k];RGO.castles();RGO.cnt();RGO.at='';},
@@ -26109,7 +26109,7 @@ const RGO={L:{},bb:0,at:'',lv:0,gp:{},gq:0,mq:0,wl:'',pend:0,nt:0,ft:0,be:-1,pai
   if((RGO.ht-=dt)<=0){RGO.ht=.5;if(CO.on)for(const r of CO.rs)if(Array.isArray(r.rg))RGO.hear(r.rg);RGO.teach();}
   RGO.net(dt);RGO.heed();if(going||BF.on)return false;
   const v=lvOf(P.y);if(v!==RGO.lv){RGO.lv=v;RG.emit('level',v);}
-  if(RGO.at!==M.id)RGO.land();if(!M.foes)return true;
+  if(RGO.at!==M.id)RGO.land();RCT.tick(dt);if(!M.foes)return true;
   // the guards are counted only by who runs the land: whoever takes it back posts them again
   if(foPup()){RGO.gq=1;RGO.gp={};}else{if(RGO.gq){RGO.gq=0;RG.guards();}for(const i in RGO.gp)if(!FO.some(f=>f.post&&f.seal===+i&&f.hp>0)){delete RGO.gp[i];RGO.l(M.id).g|=1<<i;}}
   return true;},
@@ -26128,13 +26128,13 @@ const RGO={L:{},bb:0,at:'',lv:0,gp:{},gq:0,mq:0,wl:'',pend:0,nt:0,ft:0,be:-1,pai
  sage(){const o=RGO.sgD;if(o){o.gone=true;o.alive=false;RGO.rm(o);const i=RG.pr.indexOf(o);if(i>=0)RG.pr.splice(i,1);}RGO.sgD=null;const l=RGO.l(M.id);if(!l.sg&&M.id==='villaggio')l.sg=RGO.near(M.spawn[0]-Math.sin(M.spawn[2])*6,M.spawn[1]-Math.cos(M.spawn[2])*6,2,9);if(l.sg)RGO.sgD=RG.sage(l.sg[0],l.sg[1]);},
  // where a master is challenged
  unsig(){const d=RGO.sf;if(!d)return;d.gone=true;d.alive=false;RGO.rm(d);RGO.sf=null;},
- sigil(){RGO.unsig();const k=RGO.bk(M.id);if(k<0||RGO.dn(k))return;const a=BD[k].at||M.spawn,[x,z]=a,c=BD[k].c,d=RG.own(put('prop',pg('rgSfida',g=>{g.cyl(1.7,1.9,.24,10,0,-.1,0,K.stone,0x5a5668,1);g.cyl(1.2,1.3,.1,10,0,.14,0,0,0x2a2638,1);return g;}),x,z,0,{y:landH(x,z)-.02,fixed:true,r:1.8,rr:.1,h:.3,pal:STN,label:()=>'Sfida '+BD[k].n,use:()=>{if(!started||going||!RG.bossOk())return;startBoss(k,mapI);}}));
+ sigil(){RGO.unsig();const k=RGO.bk(M.id);if(k<0||RGO.dn(k)||!RCT.ok(M.id))return;const a=BD[k].at||M.spawn,[x,z]=a,c=BD[k].c,d=RG.own(put('prop',pg('rgSfida',g=>{g.cyl(1.7,1.9,.24,10,0,-.1,0,K.stone,0x5a5668,1);g.cyl(1.2,1.3,.1,10,0,.14,0,0,0x2a2638,1);return g;}),x,z,0,{y:landH(x,z)-.02,fixed:true,r:1.8,rr:.1,h:.3,pal:STN,label:()=>'Sfida '+BD[k].n,use:()=>{if(!started||going||!RG.bossOk())return;startBoss(k,mapI);}}));
   const s=sprite(texGlow,c,true,d.group);s.position.y=1;s.scale.setScalar(4.5);s.raycast=()=>{};const b=new THREE.Mesh(cylG,addMat(c,.2));b.scale.set(.5,26,.5);b.position.y=13;b.raycast=()=>{};d.group.add(b);RGO.sf=d;},
  // ---- waves ----
  // a mini boss leads the wave. n: it is one more than the others (otherwise it is one that was lost on the way)
  mini(i,n){const w=RG.where(),l=foMinis();if(!w||!l.length){if(!n)RGO.mq++;return;}const c=l[(Math.floor(i)%l.length+l.length)%l.length],m=foSpawn(c,w[0],w[1],1,true)[0];if(!m)return;m.wv=1;m.rk=2;RG.boost(m);foMini=m;RG.alive++;RG.sp++;if(n){RG.tot++;say(c.n+' guida l\'ondata!',4);}},
  // the foes are about to be swept away (a border, a fight, a curtain): what is left of the wave will come again, the guards go back to their post
- lost(){if(!RG.on)return;if(FO.some(f=>f.post))RGO.gq=1;RGO.gp={};if(RG.ph!=='wave')return;
+ lost(){if(!RG.on)return;RCT.lost();if(FO.some(f=>f.post))RGO.gq=1;RGO.gp={};if(RG.ph!=='wave')return;
   // who leaves companions behind leaves them his foes too: whoever runs the land next takes them
   if(CO.on&&!RGO.pu&&RGO.pq>=0&&RGO.runs().some(r=>r.ow.q===RGO.pq)){for(const f of FO)f.wv=0;RG.tot=RG.sp=RG.alive=RGO.mq=RGO.had=0;RGO.pu=1;return;}for(const f of FO)if(f.wv&&f.hp>0){RG.sp--;f.wv=0;if(f.mini)RGO.mq++;}RG.sp=Math.max(0,RG.sp);RG.alive=0;},
  // ---- one wave for the whole room, a part of it in every land where somebody fights ----
@@ -26181,7 +26181,7 @@ const RGO={L:{},bb:0,at:'',lv:0,gp:{},gq:0,mq:0,wl:'',pend:0,nt:0,ft:0,be:-1,pai
   if(typeof LT!=='undefined'&&LT.areaUp&&k!==5)LT.areaUp();if(RG.bossLoot)RG.bossLoot(k===5?'dragon':'boss',id,b.x,landH(b.x,b.z),b.z);RG.emit('bossDown',k,id);RG.ui();},
  out(ms){const n=RGO.zn=(RGO.zn||0)+1;setTimeout(()=>{if(RG.on&&BF.on&&n===RGO.zn)RGO.end();},ms);},
  // the fight is over: the land is there, with the sage beside
- end(net){abortActs();clearBoss();EXP.hp=EXP.max;EXP.dead=0;EXP.inv=3;if(!net&&CO.on)CO.bump(mapI,-1,2);const l=RGO.l(M.id);l.sg=RGO.near(P.x,P.z,4,14)||l.sg||[P.x+3,P.z+3];RGO.sage();RGO.gq=1;scUpd();updTip();RG.ui();
+ end(net){abortActs();clearBoss();STO.ring(null);EXP.hp=EXP.max;EXP.dead=0;EXP.inv=3;if(!net&&CO.on)CO.bump(mapI,-1,2);const l=RGO.l(M.id);l.sg=RGO.near(P.x,P.z,4,14)||l.sg||[P.x+3,P.z+3];RGO.sage();RGO.gq=1;scUpd();updTip();RG.ui();
   if(!net&&RGO.all().every(RGO.dn)&&!RGO.fin){RGO.fin=1;const s=RG.ds;later(6,()=>{if(!RG.on||RG.ds!==s)return;RGO.fin=0;RG.loop++;RGO.round();flashScr('255,236,190',.7,1.6);sfx('fanfare');say('Hai liberato tutte le terre! Il mondo si risveglia più forte: giro '+(RG.loop+1),8);});}},
  // who follows the leader starts and ends the fights with him, wherever he is
  net(dt){if(!CO.on||CO.host||!OWC.is()||!CO.hostR)return;const h=CO.hostR,b=CO.w.b;
@@ -26191,13 +26191,67 @@ const RGO={L:{},bb:0,at:'',lv:0,gp:{},gq:0,mq:0,wl:'',pend:0,nt:0,ft:0,be:-1,pai
  teach(){if(!RG.sk||RG.skP||BF.on||T<RGO.skT-3)return;for(const k in RGO.T)if(RGO.dn(+k)&&!RG.sk.has(RGO.T[k])){RG.skAdd(RGO.T[k],BD[k].n);return;}},
  // on the small map: passages to the masters, the rift, the sage, the place of the challenge
  marks(g,pt,dot){if(MND.open){for(const v of OWVT)if(v.q===MND.zi&&!RGO.dn(RGO.bk(MAPS[OWZ[v.to].i].id))){const[x,z]=MND.vat(v);dot(pt(x,z,true),4.5,'#c08aff',1);}for(const v of OWGT)if(v.q===MND.zi)dot(pt(v.at[0]-MND.z.cx*OWCL,v.at[1]-MND.z.cz*OWCL,true),4.5,'#c08aff',1);}
-  if(M.st&&RGO.sf&&RGO.sf.alive)dot(pt(RGO.sf.x,RGO.sf.z,true),5,'#ff7a5a',1);const s=RGO.sgD;if(s)dot(pt(s.x,s.z,true),4,'#e8f4ff',1);}};
+  if(RCT.bm)dot(pt(RCT.bm.position.x,RCT.bm.position.z,true),5,'#ffe08a',1);if(M.st&&RGO.sf&&RGO.sf.alive)dot(pt(RGO.sf.x,RGO.sf.z,true),5,'#ff7a5a',1);const s=RGO.sgD;if(s)dot(pt(s.x,s.z,true),4,'#e8f4ff',1);}};
 {const c=foClear;foClear=function(){RGO.lost();c();};const s=MND.shift;MND.shift=function(dx,dz){s.call(MND,dx,dz);if(RG.on){RG.lx+=dx;RG.lz+=dz;RG.dx=(RG.dx||0)+dx;RG.dz=(RG.dz||0)+dz;}};
  // the chapters of the story do not close the lands of a run
  const u=MND.shut;MND.shut=q=>!RG.on&&u.call(MND,q);
  // no journeys from the great map while a wave is on
- const g=OWM.go;OWM.go=function(p){if(RG.on&&(RG.ph==='wave'&&RGO.lf()>0||RGO.held())){sfx('tick');say('Finisci prima l\'ondata: poi potrai viaggiare.',3);return;}g.call(OWM,p);};
+ const g=OWM.go;OWM.go=function(p){if(RG.on&&(RG.ph==='wave'&&RGO.lf()>0||RGO.held()||RCT.on())){sfx('tick');say((RCT.on()?'Finisci prima l\'arena':'Finisci prima l\'ondata')+': poi potrai viaggiare.',3);return;}g.call(OWM,p);};
  const k=RG.key;RG.key=function(q){return q==='KeyT'&&RG.on&&MND.on&&!BF.on?false:k.call(RG,q);};}
+/* ================= RCT: the courts before a master =================
+   In a run the home of a story master asks what its chapter asks: five courts, one after the other, then the guardian. Only then the stone of the challenge appears.
+   Places, foes and words are those of the chapter (CHP[].st, P). Each court has its first and its last wave: a run has nine such homes.
+   RGO.L[id].c: courts done (6: the guardian too), it only grows and the room shares it. Who runs the land deals the foes and tells the others in RG.pack [court, waves out, foes left] */
+const RCT={id:'',C:null,k:0,ph:'',t:0,w:0,lf:0,pu:1,in:0,hd:0,bm:null,
+ ch:id=>CHP.find(c=>c.map===id),
+ n:id=>RGO.l(id).c|0,
+ ok(id){const m=RGO.mp(id);return!m||!m.st||!RCT.ch(id)||RGO.dn(RGO.bk(id))||RCT.n(id)>5;},
+ why(id){if(RCT.ok(id))return'';const k=RCT.n(id);return k>4?'Prima batti il guardiano: '+RCT.ch(id).st[5].mn:'Prima supera le arene: '+k+' di 5';},
+ on:()=>RCT.ph==='w'&&RCT.id===M.id,
+ at(){const s=RCT.C.st[RCT.k],p=RCT.C.P()[s.p];return{x:p[0],z:p[1],h:p[3],r:s.r,g:s.g,s};},
+ ws:s=>[s.b[0],s.b[s.b.length-1]],
+ // progress of every home, and the fight of the land I run
+ pack:()=>[CHP.map(c=>c.map?RCT.n(c.map):0),RCT.on()&&!foPup()?[RCT.k,RCT.w,RCT.lf]:0],
+ hear(a){if(!Array.isArray(a)||!Array.isArray(a[0]))return;CHP.forEach((c,i)=>{if(c.map){const l=RGO.l(c.map);l.c=Math.max(l.c|0,int(a[0][i],0,6,0));}});},
+ // what is left to do, for the line at the top
+ txt(){if(RCT.ok(M.id)||RCT.id!==M.id)return'';const s=RCT.C.st[RCT.k];return RCT.on()?(s.mini?s.mn:'Arena '+(RCT.k+1)+' di 5 · '+s.n+' · Nemici '+RCT.lf):s.mini?RCT.C.mg+': '+s.mn:'Raggiungi: '+s.n+' (arena '+(RCT.k+1)+' di 5)';},
+ // ---- one frame, in the home of a master ----
+ tick(dt){const id=M.id;if(RCT.ok(id)){if(RCT.id===id&&RCT.k===5&&RCT.n(id)>5)RCT.next(5);RCT.off();return;}
+  const k=RCT.n(id);if(RCT.id!==id||RCT.k!==k){const b=RCT.id===id?RCT.k:-1;if(b>=0)RCT.next(b);RCT.off();Object.assign(RCT,{id,C:RCT.ch(id),k,ph:'go',t:b<0?0:3.6,pu:1});RCT.beam();if(b<0){const s=RCT.C.st[k];STO.ban(RCT.C.m,s.mini?RCT.C.mw:'Cinque arene e un guardiano prima della sfida',s.c);}}
+  const a=RCT.at(),pup=foPup();
+  if(pup){const o=NDO.from(MND.zi),q=o&&o.rg&&o.rg[15]&&o.rg[15][9],f=Array.isArray(q)&&Array.isArray(q[1])&&q[1][0]===k?q[1]:null;if(f){RCT.w=int(f[1],0,2,0);RCT.lf=int(f[2],0,99,0);if(RCT.ph!=='w')RCT.start(a);}else if(o&&RCT.ph==='w')RCT.rest();RCT.pu=1;}
+  else{if(RCT.pu){RCT.pu=0;RCT.hd=RCT.ph==='w'?1.5:0;}RCT.run(dt,a);}
+  if(RCT.ph!=='w'||inDomain)return;
+  // the ring holds whoever has come in; who falls below the ground is out of it until they come back
+  STO.ring(a.x,a.z,a.r,a.s.c);if(lvOf(P.y)||EXP.dead)RCT.in=0;else if(Math.hypot(P.x-a.x,P.z-a.z)<a.r-1&&Math.abs(P.y-a.h)<12)RCT.in=1;if(RCT.in&&!STO.fl&&STO.keep(P,a.x,a.z,a.r-.7))P.vx=P.vz=0;
+  if(!pup)for(const f of FO)if(f.ct){if(STO.keep(f,a.x,a.z,a.r-.8))f.kb.set(0,0,0);if(!f.t.fly&&f.y<a.h-5){f.y=a.h;f.vy=0;}}},
+ free:f=>f.hp>0&&!f.wv&&!f.post&&!f.rb&&f.gq===undefined,
+ // who runs the land: the fight begins when anybody steps into the court, and starts over if everybody leaves it
+ run(dt,a){const s=a.s,pl=foPl().map(foPos),D=p=>Math.hypot(p.x-a.x,p.z-a.z);RCT.t+=RCT.ph==='go'?-dt:dt;
+  if(RCT.ph==='go'){if(RCT.t<=0&&!RGO.held()&&pl.some(p=>D(p)<a.g&&Math.abs(p.y-a.h)<8)){RCT.w=0;RCT.lf=1;RCT.start(a);}return;}
+  if(!pl.some(p=>D(p)<a.r+60)){RCT.sweep(true);RCT.rest();return;}
+  let n=0,m=0;for(const f of FO){if(!f.ct&&RCT.free(f)&&D(f)<a.r+4)f.ct=1;if(f.ct&&f.hp>0){n++;if(f.mini)m++;}}
+  // who has just taken the land over waits for the foes of the one before: if none comes, that wave is dealt again
+  if(RCT.hd>0){RCT.t=0;if(n)RCT.hd=0;else if((RCT.hd-=dt)<=0&&RCT.lf)RCT.w=Math.max(0,RCT.w-1);return;}
+  if(s.mini){RCT.lf=1;if(!RCT.w){if(RCT.t>1.1){const f=RCT.put(M.foes.mini,true);if(f){RCT.w=1;RCT.t=0;foMini=f;STO.boom(f,2.2);tone_('roar');sfx('boom',1.1);shake(.8);}}}else if(!m&&RCT.t>1.5){RCT.sweep();RGO.l(M.id).c=6;}return;}
+  const l=RCT.ws(s);RCT.lf=n+l.slice(RCT.w).reduce((c,b)=>c+b.reduce((c,q)=>c+q[1],0),0);
+  if(RCT.w<l.length){if(RCT.t>1.3&&(n<=1||RCT.t>24)){RCT.t=0;sfx('whoosh',.8);for(const[i,c]of l[RCT.w++])for(let j=0;j<c;j++)RCT.put(M.foes.types[i]);}}else if(!n&&RCT.t>1)RGO.l(M.id).c=RCT.k+1;},
+ // a foe enters the court, never on top of a player
+ put(t,mini){const a=RCT.at(),pl=foPl().map(foPos);let X=a.x,Z=a.z;for(let i=0;i<40;i++){const q=R(0,6.283),d=a.r*(mini?R(0,.3):R(.35,.86)),x=a.x+Math.cos(q)*d,z=a.z+Math.sin(q)*d,g=i<20?10:6;if(pl.some(p=>Math.hypot(x-p.x,z-p.z)<g)||Math.abs(worldH(x,z)-a.h)>2.4||hitAt(V3(x,worldH(x,z)+.8,z),null,.7))continue;X=x;Z=z;break;}
+  UW.sy=a.h+1;foOw=null;const f=foSpawn(t,X,Z,1,mini)[0];if(!f)return null;f.ct=1;if(mini)f.rk=2;RG.boost(f);STO.boom(f,1);return f;},
+ sweep(q){for(let i=FO.length-1;i>=0;i--)if(FO[i].ct){foKill(FO[i],q);FO.splice(i,1);}},
+ start(a){RCT.ph='w';RCT.t=0;RCT.in=0;RCT.beam(1);sfx('gust',1);STO.ban(a.s.mini?a.s.mn:'Arena '+(RCT.k+1)+' di 5',a.s.mini?RCT.C.mw:a.s.n,a.s.c);},
+ rest(){RCT.ph='go';RCT.t=2;RCT.in=0;STO.ring(null);RCT.beam();},
+ // the foes were swept away (a border, a curtain): the court starts over
+ lost(){if(RCT.ph==='w'&&!RCT.pu)RCT.rest();},
+ // court k is done, for everybody in the land
+ next(k){const s=RCT.C.st[k];sfx('exFull');RG.heal(EXP.max*(s.mini?.5:.25));RG.coins+=s.mini?8:3;for(let i=0;i<4;i++)burst([DU,WA,FI,AI][i],V3(P.x,P.y+.4,P.z),7,1.1,6,5,.8,.3,.9,i<2?-7:1);
+  STO.ban(s.mini?'Guardiano sconfitto':'Arena superata',s.mini?'La pietra della sfida è comparsa':(k+1)+' di 5',s.c);say(RCT.C.m+': «'+s.v+'»',6);
+  if(s.mini){const p=RCT.C.P()[s.p];LT.chest(p[0],p[1],0,2);RGO.sigil();}RG.ui();},
+ off(){if(!RCT.id)return;if(RCT.ph==='w')STO.ring(null);RCT.beam(1);RCT.id=RCT.ph='';RCT.in=0;},
+ // the column of light over the next court
+ beam(x){const o=RCT.bm;if(o){if(o.parent)o.parent.remove(o);RCT.bm=null;}if(x)return;const a=RCT.at(),g=new THREE.Group(),s=sprite(texGlow,a.s.c,true,g);s.position.y=1.5;s.scale.setScalar(5);s.raycast=()=>{};for(const[w,q]of[[.9,.22],[.3,.4]]){const b=new THREE.Mesh(cylG,addMat(a.s.c,q));b.scale.set(w,90,w);b.position.y=45;b.material.fog=false;b.raycast=()=>{};g.add(b);}g.position.set(a.x,worldH(a.x,a.z),a.z);bGroup.add(g);RCT.bm=g;}};
+RG.hook('boss',RCT.off);RG.hook('stop',RCT.off);
 // waves and choices across the room: the host leads, everyone says when they have chosen
 
 // ---- the schools a fight is fought with: up to four (and one weapon) against a boss, two for a roguelike run and two more won on the way. Free play keeps them all ----
@@ -27341,7 +27395,7 @@ const LVG={src:{},mul:{},def:{},sp:{},crt:{},cdr:{},
  gH(){const d=RG.dp();return 1+.75*d+.05*d*d;},gD(){return 1+1.3*Math.pow(RG.dp(),.68);},
  // for every other player: a foe has half its life more, a boss one and a half; all of them hit a tenth harder
  mk(){return 1+.5*foMates().length;},mB(){return 1+1.5*foMates().length;},mD(){return 1+.1*foMates().length;},
- boost(f){if(f.rb)return;const w=Math.max(0,RG.wave-1),r=LVG.r(f),k=[2.6,3.2,2.2,1,1][r]*(1+.1*w)*LVG.gH()*LVG.mk();f.hp*=k;f.max*=k;f.dmg*=[1.35,1.45,1.3,1,1][r]*(1+.06*w)*LVG.gD()*LVG.mD();},
+ boost(f){if(f.rb)return;const w=M.st?RCT.k:Math.max(0,RG.wave-1),r=LVG.r(f),k=[2.6,3.2,2.2,1,1][r]*(1+.1*w)*LVG.gH()*LVG.mk();f.hp*=k;f.max*=k;f.dmg*=[1.35,1.45,1.3,1,1][r]*(1+.06*w)*LVG.gD()*LVG.mD();},
  bossUp(b){if(!RG.on)return;const n=(CO.hpK()-1)/.7,k=4*LVG.gH()*(1+1.5*n)/CO.hpK();b.max*=k;b.hp=b.lagHp=b.max;},
  // outside a run and outside the story: foes a little tougher, because the spells are stronger
  oH(){return RG.on||STO.on?1:1.35;},oD(){return RG.on||STO.on?1:1.25;},
@@ -27372,7 +27426,7 @@ const LVG={src:{},mul:{},def:{},sp:{},crt:{},cdr:{},
  // what the others are told: this player is not ready for the wave while the tree is open (for a minute at most)
  sent(){return Math.max(0,(RG.chosen||0)-(LVG.wt&&NOW()-LVG.wt<60?1:0));},
  // a good moment to stop and choose
- calm(){return RG.on&&(RG.ph==='pre'||RG.ph==='wait'||RG.ph==='lobby'||RG.ph==='done')&&!BF.on&&!going&&!EXP.dead&&!LO.o&&!cast&&!act&&!inDomain&&$('rgI').hidden&&!padTop();},
+ calm(){return RG.on&&(RG.ph==='pre'||RG.ph==='wait'||RG.ph==='lobby'||RG.ph==='done')&&!BF.on&&!going&&!EXP.dead&&!LO.o&&!cast&&!act&&!inDomain&&!RCT.on()&&$('rgI').hidden&&!padTop();},
  open(){if(!RG.on||LVG.op)return;LVG.op=true;LVG.t0=NOW();LVG.ask=LVG.pts+'/'+LVG.lv;for(const k in keys)keys[k]=false;if(document.exitPointerLock&&locked)document.exitPointerLock();LVG.sel=0;LVG.pause('lv',1);$('lvM').hidden=false;LVG.draw();$('lvM').scrollTop=0;const b=$('lvL').querySelector('.lvc.can')||$('lvG');if(b)b.focus({preventScroll:true});},
  close(quiet){if(!LVG.op)return;LVG.op=false;LVG.ask=LVG.pts+'/'+LVG.lv;$('lvM').hidden=true;LVG.pause('lv',0);if(quiet)return;LVG.ready();if(!isTouch)tryLock();},
  key(k){if(k==='Escape'||k==='KeyY')LVG.close();},
@@ -27399,7 +27453,7 @@ const LVG={src:{},mul:{},def:{},sp:{},crt:{},cdr:{},
   if(RG.st.reg>0&&!EXP.dead&&dt>0)RG.heal(RG.st.reg*dt);
   for(const f of FO){const r=LVG.r(f);if(r>=3){f.stun=r>3?0:Math.min(f.stun,.25);if(r>3)f.kb.set(0,0,0);}}
   if(LVG.op){if(BF.on||going||EXP.dead||RG.ph==='wave'&&CO.on&&NOW()-LVG.t0>60)LVG.close();return;}
-  if(LVG.pts>0&&LVG.ask!==LVG.pts+'/'+LVG.lv&&RG.ph!=='done'&&LVG.calm()&&LVG.any()){if((LVG.cT=(LVG.cT||0)+dt)>1.2){LVG.cT=0;LVG.open();}}else LVG.cT=0;}};
+  if(LVG.pts>0&&LVG.ask!==LVG.pts+'/'+LVG.lv&&(RG.ph!=='done'||M.st)&&LVG.calm()&&LVG.any()){if((LVG.cT=(LVG.cT||0)+dt)>1.2){LVG.cT=0;LVG.open();}}else LVG.cT=0;}};
 // the names the roaming bosses ask for
 RG.bossHp=(kind,b)=>b*(kind==='roam'?3.2:1.7)*LVG.gH()*LVG.mB();
 RG.bossDmg=(kind,n)=>n*LVG.gD()*LVG.mD();
@@ -27409,7 +27463,7 @@ RG.xpBoss=kind=>LVG.boss(kind);
 {const L=$('lvL');L.addEventListener('click',e=>{const b=e.target.closest('.lvc');if(!b)return;const s=+b.dataset.s;if(LVG.sel===s&&!isTouch){LVG.up(s);}else{LVG.sel=s;sfx('tick');LVG.draw();}const q=L.querySelector(`[data-s="${s}"]`);if(q)q.focus({preventScroll:true});});
  L.addEventListener('pointerover',e=>{const b=e.target.closest('.lvc');if(b&&e.pointerType==='mouse')$('lvD').innerHTML=LVG.info(+b.dataset.s);});L.addEventListener('pointerleave',()=>{$('lvD').innerHTML=LVG.info(LVG.sel);});
  $('lvU').addEventListener('click',()=>LVG.up(LVG.sel));$('lvG').addEventListener('click',()=>LVG.close());$('lvH').addEventListener('click',()=>{if(RG.on&&!BF.on&&!going&&!EXP.dead)LVG.open();});}
-const VER=29969390,EVN=14;$('verT').textContent='Versione '+VER;
+const VER=29969391,EVN=14;$('verT').textContent='Versione '+VER;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x+OWC.ox()),r2(q.y),r2(q.z+OWC.oz())];if(a){const w=k==='r'&&s===8&&!a.s?0:1;e.push(r2(a.x+OWC.ox()*w),r2(a.y),r2(a.z+OWC.oz()*w),a.b?1:0);if(a.s)e.push(a.s);}if(k==='b')SM.began('io',s||0,e);CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CX)BRK.began(s);if(!CX)MT.began(s,CO.on?CO.seq+1:undefined);if(!CO.on||CX)return;if(!ride||![131,132,134,135,14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60,122,123,129,133].includes(s)){if(s===98){const q=cvAim();CO.emit('b',98,0,{x:q.p.x,y:q.p.y,z:q.p.z,b:!!q.boss,s:q.m});}else CO.emit('b',s);}};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;if(s>129&&s<136&&OWC.is()){P.yaw=r2(P.yaw);P.pitch=r2(P.pitch);c.t=r2(c.t);}let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss,s:s===3?SM.orbOut():0};}else if(s===8){const q=cutStr();a=q?{x:q[0].x,y:q[0].y,z:q[0].z,s:q[1]}:{x:cut.y||ME.y+1.6,y:0,z:0};}else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};if(s===133&&OWC.is())RVLND.aim(a,t.foe||t.boss);}CO.emit('r',s,c.t,a);};
@@ -27491,6 +27545,11 @@ function mateTick(r,dt){if(MND.on)OWVC.mate(r,dt);const n=r.N,S=r.S,p=r.P;if(r.w
 document.addEventListener('visibilitychange',()=>{CO.hid=true;});
 // the seals found by one are found by all
 CO.seals=r=>{const l=r.pr&&r.pr.sl;if(!Array.isArray(l))return;REALMS.forEach((k,j)=>{if(RG.on?!r.rg||r.rg[14]!==RG.ds||r.rg[6]!==RG.loop:r.rg)return;const v=int(l[j],0,31,0),o=SEALS[k]||(SEALS[k]=new Set()),n=[0,1,2,3,4].filter(i=>v>>i&1&&!o.has(i));if(!n.length)return;if(M.id===k){if(BF.on||!CA||inDomain)return;for(const i of n)CA.seals[i].lit(n.length>1);if(n.length>1)say('I sigilli trovati dai compagni rialzano il castello',4);}else for(const i of n)o.add(i);});};
+// how long who leads may stay silent before somebody else takes over. Who leads a run may just be sending the invitation from another tab:
+// a guest who is not in the run yet cannot carry it on, and waits; one who is in it gives him twenty seconds from when he came in
+CO.wait_=r=>r.rg&&!CO.hs?RG.on?20:180:r.w&&r.w.kind===2&&!r.ow?60:9;CO.since=r=>r.rg&&!CO.hs&&RG.on?Math.max(r.seen,RG.t1||0):r.seen;
+// a page left outside the common world goes back in: a run whose room does not say it is in the open world, a guest whose world was not built
+CO.heal=dt=>{if(!started||going||BF.on||OWB.s||OWB.k||CO.w.b>=0){CO.hlT=0;return;}if(MND.on&&MND.ready){CO.hlT=CO.hlN=0;if(CO.host&&RG.on&&CO.w.kind!==2)CO.bump(0,-1,2);return;}if(CO.host||CO.w.kind!==2||(CO.hlN||0)>1)return;if((CO.hlT=(CO.hlT||0)+dt)>3){CO.hlT=0;CO.hlN=(CO.hlN||0)+1;OWC.make();}};
 CO.tick=dt=>{if(!CO.on)return;const now=NOW();CO.gap=now-(CO.lt||now);CO.lt=now;if(CO.w.kind===2&&CO.gap>1.5)for(const r of CO.rs)r.seen=Math.min(now,r.seen+CO.gap);const T_=CO.T;
  const ps=T_.peers(),have=new Set();for(const q of ps){if(q.me){CO.id=q.id;continue;}have.add(q.id);let r=CO.rs.find(m=>m.id===q.id);if(!r){if(CO.rs.length>=3||!q.pr.i)continue;r=mkMate(q.id);CO.rs.push(r);r.pr=q.pr;hear(r);if(r.ver===VER){if(MND.on)OWP.tell('stanza',r);else say('C\'è anche '+r.nick);}sfx('chest');CO.uiT=0;}r.pr=q.pr;}
  for(const r of CO.rs.slice())if(!have.has(r.id)){if(now-r.seen<3&&!T_.local){continue;}if(MND.on)OWP.tell('via',r);else say(r.nick+' non è più nella stanza');dropMate(r);CO.uiT=0;}
@@ -27498,13 +27557,15 @@ CO.tick=dt=>{if(!CO.on)return;const now=NOW();CO.gap=now-(CO.lt||now);CO.lt=now;
  if(now-(CO.cT||0)>1.5&&!going&&!act&&!cast&&!inDomain&&CO.rs.some(r=>r.col===CO.col&&r.id<CO.id)){CO.cT=now;const u=CO.rs.map(r=>r.col),c=[0,1,2,3].find(c=>!u.includes(c));if(c!==undefined){CO.col=c;wearMe();CO.uiT=0;}}
  CO.hid=document.hidden;
  // who leads: the highest claim; if that player is gone or asleep the first of those left takes over
- let h=CO.hs?{me:true,hs:CO.hs,id:CO.id}:null;for(const r of CO.rs)if(r.hs&&now-r.seen<(r.w&&r.w.kind===2&&!r.ow?60:9)&&(!h||r.hs>h.hs||r.hs===h.hs&&r.id<h.id))h={r,hs:r.hs,id:r.id};
+ let h=CO.hs?{me:true,hs:CO.hs,id:CO.id}:null;for(const r of CO.rs)if(r.hs&&now-CO.since(r)<CO.wait_(r)&&(!h||r.hs>h.hs||r.hs===h.hs&&r.id<h.id))h={r,hs:r.hs,id:r.id};
+ // I lead a run, somebody without one has taken the lead while I was away: I take it back, or the run would end for everybody
+ if(h&&!h.me&&CO.hs&&RG.on&&!RG.guest&&!h.r.rg){CO.hs=h.hs+1;h={me:true,hs:CO.hs};}
  if(!h&&now-CO.t0>2.5){const all=[CO.id,...CO.rs.filter(r=>now-r.seen<4).map(r=>r.id)].filter(SN.can).sort();if(all[0]===CO.id){CO.hs=1+Math.max(0,...CO.rs.map(r=>r.hs),CO.hsMax||0);h={me:true,hs:CO.hs};if(CO.rs.length)say('Ora guidi tu la stanza');}}
  if(h){CO.hsMax=Math.max(CO.hsMax||0,h.hs);const w=CO.host;CO.host=!!h.me;CO.hostR=h.r||null;if(!CO.host)CO.hs=0;if(w!==CO.host){CO.uiT=0;CO.last={};if(w)T_.set({gd:null,ci:null,sh:null,bs:null,bc:null,f:null});resUi();}}
  // the world: the newest one wins
  if(!started&&!going&&CO.hostR&&CO.hostR.w&&CO.hostR.w.kind===2&&CO.hostR.w.ep>CO.w.ep)adopt(CO.hostR.w);if(!going&&started){let b=null;for(const r of CO.rs)if(r.w&&(r.w.ep>CO.w.ep||r.w.ep===CO.w.ep&&r===CO.hostR&&(r.w.map!==CO.w.map||r.w.b!==CO.w.b))&&(!b||r.w.ep>b.ep))b=r.w;if(b)adopt(b);}
  OWC.tick(dt);for(const r of CO.rs)mateTick(r,dt);
- CO.slT=(CO.slT||0)-dt;if(CO.slT<=0&&!going&&started){CO.slT=.4;for(const r of CO.rs)CO.seals(r);}
+ CO.heal(dt);CO.slT=(CO.slT||0)-dt;if(CO.slT<=0&&!going&&started){CO.slT=.4;for(const r of CO.rs)CO.seals(r);}
  SN.tick(dt);sendNet(dt);CO.uiT=(CO.uiT||0)-dt;if(CO.uiT<=0){CO.uiT=.25;matesUi();}
  if(CO.host){CO.lbT=(CO.lbT||0)-dt;if(CO.lbT<=0){CO.lbT=1.5;lobbySay();}}else if(CO.lbOn)lobbySay(true);};
 function lobbySay(off){const v=off||!CO.on?null:[CO.code,CO.nick,CO.rs.length+1,mapI,BF.on?BF.k:-1,...(MND.on?[1]:[])],s=JSON.stringify(v);if(s===CO.lbS)return;CO.lbS=s;CO.lbOn=!!v;if(CO.link)CO.link.lobby.set({lb:v});}
