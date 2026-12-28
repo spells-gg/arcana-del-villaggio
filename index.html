@@ -162,7 +162,7 @@ button.pill{cursor:pointer;min-height:40px;font-family:inherit}button.pill:hover
 #coopM h2{font:800 clamp(26px,4.4vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0}#coopM h3{font:800 17px Nunito,sans-serif;margin:18px 0 8px}#coopM p{margin:0;line-height:1.5;font-size:16px}#cpOut,#cpIn{width:100%}#cpIn{display:grid;justify-items:center;gap:12px}
 #coopM label{display:block;margin:16px 0 6px;font-weight:700}#coopM input{font:700 17px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.28);border-radius:12px;padding:0 14px;min-height:46px;text-align:center}#coopM input::placeholder{color:rgba(255,255,255,.62)}#cpN{width:min(280px,100%)}#cpK{width:120px;text-transform:uppercase}#cpK::placeholder{text-transform:none}
 .cpTwo{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:16px}.cpJoin{display:flex;gap:8px}#cpR{display:grid;gap:8px}.cpRow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:50px;padding:8px 16px;border-radius:14px;border:1px solid rgba(255,255,255,.2);background:var(--panel);color:var(--ink);font:inherit;cursor:pointer;text-align:left}.cpRow:hover{border-color:var(--gold)}.cpRow:disabled,#coopM button:disabled{opacity:.5;cursor:default}.cpRow span{font-size:14px}
-#coopM .sm{font-size:14px;margin-top:18px;opacity:.85}#cpC{font:800 clamp(44px,9vw,72px)/1 Cinzel,serif;letter-spacing:.14em;margin-right:-.14em;color:var(--gold)}#cpL{list-style:none;margin:0;padding:0;font-weight:700;line-height:1.7}#cpS{min-height:1.5em;color:#ffcf9a}
+#coopM .sm{font-size:14px;margin-top:18px;opacity:.85}#cpC{font:800 clamp(44px,9vw,72px)/1 Cinzel,serif;letter-spacing:.14em;margin-right:-.14em;color:var(--gold)}#cpL{list-style:none;margin:0;padding:0;font-weight:700;line-height:1.7}#coopM .pill{min-height:44px;min-width:44px}#cpS{min-height:1.5em;color:#ffcf9a;max-width:100%;overflow-wrap:anywhere;scroll-margin-bottom:76px}#coopM.w #cpOut{display:none}#coopM.w #cpS{padding:14px 0;font-size:18px;animation:cpw 1.8s ease-in-out infinite alternate}@keyframes cpw{to{opacity:.62}}@media(prefers-reduced-motion:reduce){#coopM.w #cpS{animation:none}}@media(max-height:480px){#coopM .sheet:has(#cpIn:not([hidden]))>h2{order:-2}#coopM .sheet:has(#cpIn:not([hidden]))>#cpS{order:-1}#coopM #cpIn:not([hidden])~#cpS:empty{display:none}#coopM #cpC{font-size:40px}}
 #mates{position:absolute;left:14px;top:112px;display:grid;gap:6px;width:150px;pointer-events:none}#mates div{font-size:14px;font-weight:800;text-shadow:0 1px 3px #000,0 0 6px rgba(0,0,0,.7)}#mates b{color:var(--c);font-size:14px;display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#mates i{display:none;height:5px;border-radius:3px;background:rgba(0,0,0,.55);overflow:hidden}.boss #mates i,.realm #mates i{display:block}#mates u{display:block;height:100%;background:var(--c)}
 #padM{position:absolute;inset:0;display:grid;place-items:center;padding:16px;background:rgba(9,8,24,.94);overflow-y:auto}#padM .sheet{width:min(900px,100%);display:grid;gap:18px;text-align:center}#padM h2{font:800 clamp(26px,4.4vw,40px)/1.1 Cinzel,serif;color:var(--gold);margin:0}
 #padL{display:grid;grid-template-columns:1fr 1fr;gap:9px 34px;margin:0;padding:0;list-style:none;text-align:left;font-size:15px;line-height:1.3}#padL li{display:grid;grid-template-columns:142px 1fr;gap:12px;align-items:center}#padL kbd{justify-self:end;font:800 14px Nunito,sans-serif;color:#1a1530;background:var(--gold);border-radius:8px;padding:4px 10px;min-width:34px;text-align:center}
@@ -396,8 +396,8 @@ body:not(.touch) #trB,body:not(.touch) #padTu{display:none}#trB{margin-top:12px}
   <div id="coopM" hidden><div class="sheet"><h2>Gioca in coop</h2>
     <div id="cpOut"><p id="snI">Fino a quattro maghi nello stesso mondo: esplorate, distruggete e affrontate i boss insieme.</p>
       <label for="cpN">Il tuo nome</label><input id="cpN" type="text" maxlength="14" autocomplete="off" spellcheck="false" placeholder="Mago">
-      <div class="cpTwo"><button class="cta" id="cpG" type="button">Crea una stanza</button><div class="cpJoin"><input id="cpK" type="text" maxlength="8" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Codice" aria-label="Codice della stanza"><button class="cta alt" id="cpE" type="button">Entra</button></div></div>
-      <div id="cpR" hidden></div><p class="sm">I giocatori si collegano direttamente tra loro: chi è nella stanza può risalire al tuo indirizzo IP.</p></div>
+      <div class="cpTwo"><button class="cta" id="cpG" type="button">Crea una stanza</button><div class="cpJoin"><input id="cpK" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Codice" aria-label="Codice della stanza"><button class="cta alt" id="cpE" type="button">Entra</button></div></div>
+      <div id="cpR" hidden></div><p class="sm">I giocatori si collegano direttamente tra loro: chi è nella stanza può risalire al tuo indirizzo IP. Se non ci riescono, i dati passano cifrati da un server pubblico.</p></div>
     <div id="cpIn" hidden><p>Codice della stanza</p><div id="cpC"></div><button class="cta" id="cpY" type="button">Copia il link di invito</button><p id="snJ">Manda il link ai tuoi amici, oppure fai scrivere il codice in «Gioca in coop». Chi guida la stanza sceglie mappe e boss.</p><ul id="cpL"></ul><div id="cpW" hidden><p></p><button class="cta" id="cpWb" type="button"></button><div id="cpJ" role="group" aria-label="Raggiungi un compagno"></div></div><button class="pill" id="cpQ" type="button">Esci dalla stanza</button></div>
     <p id="cpS" role="status"></p><button class="pill" id="cpX" type="button">Chiudi (Esc)</button></div></div>
   <div id="lvM" role="dialog" aria-labelledby="lvT" hidden><div class="sheet"><h2 id="lvT"></h2><p id="lvS" class="sm"></p><p id="lvC" aria-live="polite"></p><div id="lvL"></div><p id="lvD"></p><div class="row"><button class="cta" id="lvU" type="button" hidden></button><button class="pill" id="lvG" type="button">Continua</button></div></div></div>
@@ -418,7 +418,7 @@ body:not(.touch) #trB,body:not(.touch) #padTu{display:none}#trB{margin-top:12px}
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29969400?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29969401?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -28972,7 +28972,7 @@ RG.xpBoss=kind=>LVG.boss(kind);
 {const L=$('lvL');L.addEventListener('click',e=>{const b=e.target.closest('.lvc');if(!b)return;const s=+b.dataset.s;if(LVG.sel===s&&!isTouch){LVG.up(s);}else{LVG.sel=s;sfx('tick');LVG.draw();}const q=L.querySelector(`[data-s="${s}"]`);if(q)q.focus({preventScroll:true});});
  L.addEventListener('pointerover',e=>{const b=e.target.closest('.lvc');if(b&&e.pointerType==='mouse')$('lvD').innerHTML=LVG.info(+b.dataset.s);});L.addEventListener('pointerleave',()=>{$('lvD').innerHTML=LVG.info(LVG.sel);});
  $('lvU').addEventListener('click',()=>LVG.up(LVG.sel));$('lvG').addEventListener('click',()=>LVG.close());$('lvH').addEventListener('click',()=>{if(RG.on&&!BF.on&&!going&&!EXP.dead)LVG.open();});}
-const VER=29969400,EVN=14;$('verT').textContent='Versione '+VER;
+const VER=29969401,EVN=14;$('verT').textContent='Versione '+VER;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x+OWC.ox()),r2(q.y),r2(q.z+OWC.oz())];if(a){const w=k==='r'&&s===8&&!a.s?0:1;e.push(r2(a.x+OWC.ox()*w),r2(a.y),r2(a.z+OWC.oz()*w),a.b?1:0);if(a.s)e.push(a.s);}if(k==='b')SM.began('io',s||0,e);CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CX&&CO.on){dgK.send();/* what is still to be told of the move before goes first */if(s>135&&s<146)dgK.fix();}if(!CX)BRK.began(s);if(!CX)MT.began(s,CO.on?CO.seq+1:undefined);if(!CO.on||CX)return;if(!ride||![131,132,134,135,14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60,122,123,129,133,140,144,145].includes(s)){if(s===98){const q=cvAim();CO.emit('b',98,0,{x:q.p.x,y:q.p.y,z:q.p.z,b:!!q.boss,s:q.m});}else if(s===145)CO.emit('b',s,0,dgK.aim());else CO.emit('b',s);}};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;if(s>129&&s<136&&OWC.is()){P.yaw=r2(P.yaw);P.pitch=r2(P.pitch);c.t=r2(c.t);}let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss,s:s===3?SM.orbOut():0};}else if(s===8){const q=cutStr();a=q?{x:q[0].x,y:q[0].y,z:q[0].z,s:q[1]}:{x:cut.y||ME.y+1.6,y:0,z:0};}else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};if(s===133&&OWC.is())RVLND.aim(a,t.foe||t.boss);}CO.emit('r',s,c.t,a);};
@@ -29139,47 +29139,186 @@ function bus(name){const id='l'+Math.random().toString(36).slice(2,12),ch=new Br
  ch.onmessage=e=>{const d=e.data;if(d.bye)m.delete(d.id);else if(d.hi)post_();else m.set(d.id,{id:d.id,me:false,pr:d.pr,at:Date.now()});list=null;};ch.postMessage({hi:1});const iv=setInterval(()=>{hb++;if(dirty||hb%30===0)post_();if(hb%30===0)for(const [k,v] of m)if(Date.now()-v.at>15000){m.delete(k);list=null;}},33);
  return{local:true,set(p){const n=Object.assign({},mine,p);for(const k in n)if(n[k]===null)delete n[k];if(JSON.stringify(n).length>4096){console.error('presence too big');return;}mine=n;dirty=true;list=null;},peers(){return list||(list=[me_(),...m.values()]);},leave(){ch.postMessage({id,bye:1});clearInterval(iv);ch.close();}};}
 function wrapR(r,lost){const w=new WeakMap();r.onPeers(()=>{},e=>lost&&lost(e));return{set(p){r.presence(p).catch(e=>{if(e&&e.code==='invalid_argument')console.warn('coop',e.message);});},peers(){return r.peers().filter(q=>q.kind!=='agent').map(q=>{let o=w.get(q);if(!o)w.set(q,o={id:q.peer,me:q.sameTab,pr:q.presence||{}});return o;});},leave(){if(r.leave)r.leave().catch(()=>{});}};}
-const PRE='arcana-villaggio-9k3-';
-function openPeer(id){return new Promise((ok,no)=>{let done=false;const p=new Peer(id),end=e=>{if(done)return;done=true;clearTimeout(to);if(e){try{p.destroy();}catch(_){}no(e);}else ok(p);};const to=setTimeout(()=>end({code:'net'}),12000);p.on('open',()=>end());p.on('error',e=>end({code:e&&e.type==='unavailable-id'?'taken':'net'}));});}
-async function joinPeer(n){let p=null,slot=0;for(;slot<4;slot++){try{p=await openPeer(PRE+n+'-'+slot);break;}catch(e){if(e.code!=='taken')throw e;}}
- if(!p)throw{msg:'La stanza è piena: si gioca al massimo in quattro'};
- const id='w'+Math.random().toString(36).slice(2,12),links=new Set(),m=new Map();let mine={},list=null,miss=0,over=false;
- const drop=c=>{if(!links.delete(c))return;if(c.rid&&![...links].some(q=>q.rid===c.rid)){m.delete(c.rid);list=null;}};
- const put=(c,d)=>{try{c.conn.send(d);return true;}catch(e){return false;}};
- const take=conn=>{if(over||links.size>7){conn.close();return;}const c={conn,rid:'',open:false,q:{}};links.add(c);const go_=()=>{if(c.open)return;c.open=true;put(c,{hi:id,s:mine});c.q={};};
-  conn.on('open',go_);if(conn.open)go_();conn.on('close',()=>drop(c));conn.on('error',()=>drop(c));
-  conn.on('data',d=>{if(!d||typeof d!=='object'||Array.isArray(d))return;if(d.bye){drop(c);return;}if(typeof d.hi==='string'&&/^w[a-z0-9]{4,12}$/.test(d.hi)&&!c.rid){if(d.hi===id)return;c.rid=d.hi;}
-   if(!c.rid||!d.s||typeof d.s!=='object'||Array.isArray(d.s))return;const o=Object.assign({},m.has(c.rid)?m.get(c.rid).pr:{});let k=0;for(const x of Object.keys(d.s)){if(x.length>4||++k>40)continue;if(d.s[x]===null)delete o[x];else o[x]=d.s[x];}if(Object.keys(o).length>40)return;m.set(c.rid,{id:c.rid,me:false,pr:o});list=null;});};
- p.on('connection',take);p.on('error',e=>{if(e&&e.type==='peer-unavailable')miss++;});
- const call=()=>{for(let i=0;i<4;i++)if(i!==slot){const c=p.connect(PRE+n+'-'+i,{serialization:'json',reliable:true});if(c)take(c);else miss++;}};call();
- const iv=setInterval(()=>{for(const c of links)if(c.open){let any=false;for(const _ in c.q){any=true;break;}const b=c.conn.dataChannel;if(any&&!(b&&b.bufferedAmount>60000)&&put(c,{s:c.q}))c.q={};}},33);
- // the meeting point may drop the line: ask for the same place again, so that friends can still arrive
- const re=setInterval(()=>{if(!over&&p.disconnected&&!p.destroyed)try{p.reconnect();}catch(e){}},6000);
- const T_={slot,none:()=>miss>2,set(q){const o=Object.assign({},mine,q);for(const k in o)if(o[k]===null)delete o[k];mine=o;for(const c of links)if(c.open)Object.assign(c.q,q);list=null;},peers(){return list||(list=[{id,me:true,pr:mine},...m.values()]);},
-  leave(){if(over)return;over=true;clearInterval(iv);clearInterval(re);removeEventListener('pagehide',T_.leave);for(const c of links)if(c.open)put(c,{bye:1});setTimeout(()=>p.destroy(),120);}};
- addEventListener('pagehide',T_.leave);return T_;}
+const PRE=BETA?'arcana-beta-9k3-':'arcana-villaggio-9k3-',ICES={iceServers:[{urls:['stun:stun.l.google.com:19302','stun:stun1.l.google.com:19302','stun:stun.cloudflare.com:3478']}],sdpSemantics:'unified-plan'};
+function openPeer(id){return new Promise((ok,no)=>{let done=false;const p=new Peer(id,{config:ICES}),end=e=>{if(done)return;done=true;clearTimeout(to);if(e){try{p.destroy();}catch(_){}no(e);}else ok(p);};const to=setTimeout(()=>end({code:'net'}),12000);p.on('open',()=>end());p.on('error',e=>end({code:e&&e.type==='unavailable-id'?'taken':'net'}));});}
+// the relay: two public MQTT servers at once, one is enough. What passes is ciphered with a key drawn from the code of the room, the topic is a digest of it.
+// MQTT 5, because a kept message expires by itself after KEEP seconds on the server: rooms that ended badly vanish, and what is left of the time tells the age without trusting anybody's clock
+const PONTE={U:['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'],KEEP:1200,K:new Map(),
+ // announcements that a closing page may not have managed to take away [topic, id, ciphered goodbye, when, servers already done]: the next time a room is opened they are taken away
+ litter(a){let l=[];try{l=JSON.parse(localStorage.getItem('arcana-ponte')||'[]');}catch(e){}l=(Array.isArray(l)?l:[]).filter(e=>PONTE.fine(e)&&Math.abs(Date.now()-e[3])<PONTE.KEEP*1000);if(a){l=a(l)||l;try{if(l.length)localStorage.setItem('arcana-ponte',JSON.stringify(l.slice(-12)));else localStorage.removeItem('arcana-ponte');}catch(e){}}return l;},
+ fine:e=>Array.isArray(e)&&/^arcv\/[0-9a-f]{32}\/$/.test(e[0])&&/^w[a-z0-9]{4,12}$/.test(e[1])&&/^[\w+/=]{20,200}$/.test(e[2])&&typeof e[3]==='number',
+ key(n){let k=PONTE.K.get(n);if(!k)PONTE.K.set(n,k=(async()=>{const S=crypto.subtle,b=new Uint8Array(await S.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:new TextEncoder().encode('arcana del villaggio, ponte 1'),iterations:200000},await S.importKey('raw',new TextEncoder().encode(n),'PBKDF2',false,['deriveBits']),384));
+  return{base:'arcv/'+[...b.slice(0,16)].map(x=>x.toString(16).padStart(2,'0')).join('')+'/',key:await S.importKey('raw',b.slice(16),'AES-GCM',false,['encrypt','decrypt'])};})());return k;},
+ // hear(message,live,age in seconds or -1), up(): one of the servers is ready
+ open(n,id,hear,up){const E=new TextEncoder,D=new TextDecoder,now=()=>Date.now(),L=PONTE.U.map(u=>({u,ws:null,n:0,next:0,done:0}));let K=null,over=false,dead=false,kept=null,keptAt=0,bye=null,rdy=false,none0=new Uint8Array(0);
+  const num=v=>{const o=[];do{const b=v&127;v>>>=7;o.push(v?b|128:b);}while(v);return o;},str=s=>{const b=E.encode(s);return[b.length>>8,b.length&255,...b];};
+  const pack=(h,...p)=>{let k=0;for(const q of p)k+=q.length;const l=num(k),o=new Uint8Array(1+l.length+k);o[0]=h;o.set(l,1);let i=1+l.length;for(const q of p){o.set(q,i);i+=q.length;}return o;};
+  const put=(c,b)=>{try{c.ws.send(b);}catch(e){}},pub=(t,b,keep)=>pack(keep?49:48,str(K.base+t),keep&&b.length?[5,2,0,0,PONTE.KEEP>>8,PONTE.KEEP&255]:[0],b);
+  const seal=async o=>{const iv=crypto.getRandomValues(new Uint8Array(12)),x=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},K.key,E.encode(JSON.stringify(o)))),b=new Uint8Array(12+x.length);b.set(iv);b.set(x,12);return b;};
+  // a server that does not answer is tried again more and more rarely, but never beyond some seconds while the other one is down too
+  const hang=(c,w)=>{if(c.ws!==w)return;c.ws=null;try{w.close();}catch(e){}c.n=c.sub&&now()-c.at>10000?0:Math.min(c.n+1,6);c.sub=false;c.done=0;c.bad=true;const t=now(),z=L.some(q=>q.sub)?30000:4000;c.next=t+(c.n?Math.min(z,1000*2**(c.n-1))*(.8+.4*Math.random()):250);if(z<9000)for(const q of L)if(!q.ws)q.next=Math.min(q.next,t+z);if(!c.n)setTimeout(tick,300);};
+  const wipe=(c,e)=>{put(c,pack(48,str(e[0]+'m'),[0],Uint8Array.from(atob(e[2]),x=>x.charCodeAt(0))));put(c,pack(49,str(e[0]+'v/'+e[1]),[0]));},
+   sweep=c=>{const i=1<<L.indexOf(c);if(PONTE.litter().length)PONTE.litter(l=>l.filter(e=>{if(e[1]===id)return true;if(!(e[4]&i))wipe(c,e);e[4]=e[4]|i;return e[4]!==3;}));};
+  const ask=(c,lim)=>{c.ask=now();c.lim=lim;put(c,new Uint8Array([192,0]));};
+  const dial=c=>{if(!K||c.ws||over&&!c.kept)return;let w;try{w=new WebSocket(c.u,'mqtt');}catch(e){c.bad=true;c.next=now()+60000;return;}Object.assign(c,{ws:w,at:now(),rx:now(),ask:0,sub:false,open:false,done:0,b:none0});w.binaryType='arraybuffer';
+   // all at once, without waiting for the answers: who creates a room may leave for another app within a second, and the announcement must be out by then
+   w.onopen=()=>{if(c.ws!==w)return;put(c,pack(16,str('MQTT'),[5,2,0,240,5,39,0,0,128,0],str('a'+Math.random().toString(36).slice(2,14))));if(over)return;c.open=true;
+    // a kept message of my own goes first: only if it comes back does this server really keep them, and what it says about who is asleep can be trusted
+    put(c,pack(49,str(K.base+'t/'+id),[5,2,0,0,0,60],[1]));put(c,pack(130,[0,1,0],str(K.base+'#'),[4]));if(kept)hold(kept,c);sweep(c);};w.onclose=()=>hang(c,w);
+   w.onmessage=e=>{if(c.ws!==w||!(e.data instanceof ArrayBuffer))return;c.rx=now();let b=new Uint8Array(e.data);if(c.b.length){const j=new Uint8Array(c.b.length+b.length);j.set(c.b);j.set(b,c.b.length);b=j;}
+    for(;;){let i=1,v=0,k=0;for(;i<b.length&&i<5;i++){v|=(b[i]&127)<<k;k+=7;if(b[i]<128)break;}if(i>=b.length)break;if(b[i]>127||v>70000)return hang(c,w);i++;if(b.length<i+v)break;try{got(c,w,b[0],b.subarray(i,i+v));}catch(x){}if(c.ws!==w)return;b=b.subarray(i+v);}c.b=b.slice();};};
+  const got=(c,w,h,d)=>{const t=h>>4;
+   if(t===2){if(d[1])return hang(c,w);if(over){if(bye)put(c,pub('m',bye));put(c,pub('v/'+id,none0,true));put(c,new Uint8Array([224,0]));c.kept=false;hang(c,w);}}
+   else if(t===9){if(d[d.length-1]>127)return hang(c,w);c.sub=true;ask(c,8000);up();}
+   else if(t===13){c.ask=0;if(!c.done)c.done=now()+900;}
+   else if(t===14)hang(c,w);
+   else if(t===3){let i=2+(d[0]<<8|d[1]);const T=D.decode(d.subarray(2,i));if(h&6)i+=2;let pl=0,k=0,left=-1;for(;;i++){pl|=(d[i]&127)<<k;k+=7;if(d[i]<128)break;}i++;const e=i+pl;
+    while(i<e){const q=d[i++];if(q===2){left=(d[i]<<24|d[i+1]<<16|d[i+2]<<8|d[i+3])>>>0;i+=4;}else if(q===1)i++;else if(q===35)i+=2;else if(q===11){while(d[i++]>127);}else if(q===38){i+=2+(d[i]<<8|d[i+1]);i+=2+(d[i]<<8|d[i+1]);}else i+=2+(d[i]<<8|d[i+1]);}
+    if(!T.startsWith(K.base))return;const s=T.slice(K.base.length),v=s.slice(0,2)==='v/'?s.slice(2):'',old=!!(h&1);if(old&&s==='t/'+id&&e<d.length){c.keeps=true;put(c,pub('t/'+id,none0,true));return;}
+    // an emptied announcement is not believed: anybody can empty it, who really leaves says goodbye with the key
+    if(!v&&(s!=='m'||old)||e>=d.length)return;
+    const b=d.slice(e);crypto.subtle.decrypt({name:'AES-GCM',iv:b.subarray(0,12)},K.key,b.subarray(12)).then(x=>{const o=JSON.parse(D.decode(x));if(over||!o||typeof o!=='object'||typeof o.i!=='string'||!/^w[a-z0-9]{4,12}$/.test(o.i)||o.i===id||(o.k==='v')!==!!v||v&&v!==o.i)return;hear(o,!old,old&&left>=0&&left<PONTE.KEEP?PONTE.KEEP-left:-1);}).catch(()=>{});}};
+  const hold=(o,c0)=>{kept=o;const o_=Object.assign({},o,{o:now()});return seal(o_).then(b=>{if(over)return;for(const c of c0?[c0]:L)if(c.ws&&c.open){put(c,pub('v/'+id,b,true));c.kept=true;}});};
+  const tick=()=>{const t=now();for(const c of L){if(!c.ws){if(t>=c.next)dial(c);}else if(!c.sub){if(t-c.at>10000)hang(c,c.ws);}else if(c.ask){if(t-c.ask>c.lim)hang(c,c.ws);}else if(t-c.rx>25000)ask(c,8000);}if(!over&&kept&&t-keptAt>55000){keptAt=t;hold(kept);}};
+  const ok=()=>L.some(c=>c.done&&now()>c.done),free=c=>c.sub&&c.ws.bufferedAmount<1500,B={ok,calm:()=>L.some(c=>c.done&&now()>c.done+1200),
+   // who sleeps can only be told by a server that keeps the announcements
+   sure:()=>{const t=now(),z=k=>L.some(c=>c.done&&t>c.done+k);return L.some(c=>c.keeps&&c.done&&t>c.done+1200)&&(z(3500)||L.every(c=>c.done?t>c.done+1200:c.bad));},up:()=>L.some(c=>c.sub),me:()=>K&&bye?[K.base,id,btoa(String.fromCharCode(...bye)),now()]:null,
+   drop(e){for(const c of L)if(c.ws&&c.open)wipe(c,e);PONTE.litter(l=>[...l,e]);},
+   ready(){if(rdy||dead)return true;const t=now(),d=L.filter(c=>c.done&&t>c.done);return rdy=d.length?L.every(c=>d.includes(c)||c.bad)||d.some(c=>t>c.done+2000):L.every(c=>c.bad);},
+   can:()=>L.some(free),
+   send(o){return seal(o).then(b=>{if(over)return;const m=pub('m',b);for(const c of L)if(free(c))put(c,m);}).catch(()=>{});},
+   hold(o){keptAt=now();if(K)hold(o);else kept=o;},tick,
+   wake(){for(const c of L){c.next=0;if(c.sub)ask(c,3000);else if(c.ws&&now()-c.at>4000)hang(c,c.ws),c.next=0;}tick();},
+   stop(){if(over)return;over=true;const e=kept&&B.me();if(e)PONTE.litter(l=>[...l,e]);for(const c of L){const w=c.ws;if(K&&w&&c.open&&w.readyState===1){if(bye)put(c,pub('m',bye));if(c.kept)put(c,pub('v/'+id,none0,true));if(c.sub)c.kept=false;put(c,new Uint8Array([224,0]));}c.ws=null;try{if(w)w.close();}catch(e){}
+     // a server that is down right now still keeps the announcement: one more try to take it away
+     if(c.kept){c.n=0;setTimeout(()=>{dial(c);setTimeout(()=>{c.kept=false;const q=c.ws;c.ws=null;if(q)try{q.close();}catch(e){}},9000);},1500);}}}};
+  if(!(window.crypto&&crypto.subtle&&window.WebSocket))dead=true;else PONTE.key(n).then(async k=>{K=k;bye=await seal({i:id,k:'b'});if(!over)tick();}).catch(()=>{dead=true;PONTE.K.delete(n);});return B;}};
+// a room. Every player numbers the changes of his own state (n): a piece says from which number to which it goes, so what comes twice, late, directly or by the relay never covers something newer
+async function joinPeer(n){const id='w'+Math.random().toString(36).slice(2,12),t0=Date.now(),links=new Set(),R=new Map(),gone=new Set(),FL=new Map(),pres=new Map(),miss=new Set(),sat=new Set(),old=[],kv={};
+ let p=null,slot=0,tried=false,over=false,mine={},ver=1,list=null,nick=null,busy=false,taken=false,rt=0,rn=0,openAt=0,callT=0,lastT=t0,upAt=t0,bsent=0,full=false,talk=false,bT=0,bLast=0,hLast=0,rLast=0,fLast=0,seekT=0,sending=false,past=null;
+ const now=()=>Date.now(),obj=o=>!!o&&typeof o==='object'&&!Array.isArray(o),part=f=>{if(!f)return{s:mine,n:ver,f:0};const s={};for(const k in kv)if(kv[k]>f)s[k]=k in mine?mine[k]:null;return{s,n:ver,f};};
+ const who=rid=>{let r=R.get(rid);if(!r){if(R.size>9){const z=[...R.values()].find(q=>!q.pr&&!link(q.id));if(!z)return null;R.delete(z.id);}R.set(rid,r={id:rid,t0:now(),V:0,kv:{},pr:null,dh:0,bh:0,fh:0,lost:0,need:0,slot:-1,ct:0,cn:0,at:0,has:null,ff:0,ft:0,F:FL.get(rid)||0});}return r;},
+  // who is forgotten and comes back does not start again from old values
+  forget=rid=>{const r=R.get(rid);if(!r)return;if(r.V>1){if(FL.size>20)FL.delete(FL.keys().next().value);FL.set(rid,Math.max(r.F,r.V-1));}R.delete(rid);list=null;};
+ const link=rid=>{for(const c of links)if(c.open&&c.rid===rid)return c;return null;},fresh=(r,t)=>t-r.dh<6000&&!!link(r.id);
+ const learn=(r,d,fw)=>{const s=d.s;if(!obj(s))return;let n=d.n,f=d.f;if(!(Number.isInteger(n)&&n>0&&n<1e12&&Number.isInteger(f)&&f>=0&&f<=n)){n=r.V+1;f=r.V;}// (an old version: only direct, always in order)
+  const o=Object.assign({},r.pr),w=Object.assign({},r.kv);let k=0,ch=!r.pr;for(const x of Object.keys(s)){if(x.length>4||++k>40)continue;if(n<=Math.max(w[x]||0,r.F))continue;w[x]=n;ch=true;if(s[x]===null)delete o[x];else o[x]=s[x];}
+  if(!f)for(const x of Object.keys(o))if(!(x in s)&&(w[x]||0)<n){delete o[x];ch=true;}if(Object.keys(o).length>40||Object.keys(w).length>90)return;
+  // F: the last whole state. A piece older than that says nothing any more, not even about what has been taken away since
+  if(!f)r.F=Math.max(r.F,n);r.kv=w;if(ch){r.pr=o;list=null;}if(f<=r.V)r.V=Math.max(r.V,n);else if(!fw)want(r);};
+ // a piece went missing: the whole state is asked again
+ const want=r=>{const t=now();if(t-r.at<700)return;r.at=t;const c=link(r.id);if(c&&t-r.dh<6000)put(c,{ask:1});else B.send({i:id,k:'p',q:p?slot:-1,a:[r.id]});};
+ const byeOf=rid=>{if(gone.has(rid))return;gone.add(rid);const x=R.get(rid);if(x&&x.pr)pass({b:rid},q=>q.has&&!q.has.includes(rid));pres.delete(rid);forget(rid);for(const c of [...links])if(c.rid===rid)drop(c);};
+ const put=(c,d)=>{try{c.conn.send(d);return true;}catch(e){return false;}},hi=(c,x)=>{const q=part(0);if(put(c,Object.assign(x,q)))c.sent=q.n;};
+ // two who can hear me but not each other (one shut out of the relay, the other out of the direct way): I pass on to each what the other says
+ const pass=(o,f)=>{let br=false;for(const x of R.values()){if(!f(x))continue;const c=link(x.id);if(c)put(c,{fw:o});else if(now()-x.bh<45000)br=true;}if(br)B.send({i:id,k:'w',fw:o});};
+ const passed=o=>{if(!obj(o))return;if(typeof o.b==='string'){const x=R.get(o.b);if(x&&now()-Math.max(x.bh,x.dh)>9000)byeOf(o.b);return;}if(typeof o.y!=='string'||!/^w[a-z0-9]{4,12}$/.test(o.y)||o.y===id||gone.has(o.y))return;const x=who(o.y);if(x){x.fh=now();learn(x,o,true);}};
+ const forward=t=>{if(t-rLast>4000){rLast=t;const l=heard(t);for(const c of links)if(c.open&&c.rid)put(c,{r:l});}if(t-fLast<400)return;fLast=t;
+  for(const y of R.values()){if(!y.pr||!y.pr.i||t-Math.max(y.bh,y.dh)>9000)continue;const f=x=>x!==y&&x.has&&!x.has.includes(y.id)&&t-Math.max(x.bh,x.dh)<9000;if(![...R.values()].some(f)){y.ft=0;continue;}
+   if(t-y.ft>4000){y.ft=t;y.ff=y.V;pass({y:y.id,s:y.pr,n:y.V||1,f:0},f);}else if(y.V>y.ff&&y.V!==y.fv){y.fv=y.V;const s={};for(const k in y.kv)if(y.kv[k]>y.ff)s[k]=k in y.pr?y.pr[k]:null;pass({y:y.id,s,n:y.V,f:y.ff},f);}}};
+ const heard=t=>[...R.values()].filter(r=>r.pr&&t-Math.max(r.bh,r.dh)<9000).map(r=>r.id),lists=(r,l)=>{if(Array.isArray(l)&&l.length<12)r.has=l;};
+ /* ---- by the relay ---- */
+ const B=PONTE.open(PRE+n,id,(o,live,age)=>{if(over||gone.has(o.i))return;const t=now();
+  if(o.k==='v'){const e=pres.get(o.i),w=+o.o||0,ex=live||age>=0;if(!e&&pres.size>11)return;if(e&&!live&&(w<e.w||w===e.w&&(e.ex||!ex)))return;pres.set(o.i,{nick:String(o.nick||'').slice(0,24),w,ex,at:live?t:t-(age>=0?age*1000:Math.min(6e5,Math.max(0,t-w))),h:live?t:e?e.h:0});return;}
+  if(!live)return;if(o.k==='b')return byeOf(o.i);const r=who(o.i);if(!r)return;const was=r.bh;r.bh=t;if([0,1,2,3].includes(o.q))r.slot=o.q;if(t-was>45000&&!link(r.id))full=true;
+  if(o.k==='p'){if(!Array.isArray(o.a)||o.a.includes(id)){r.need=t;full=true;if(t-bLast>90)relay(t);}}
+  else if(o.k==='w')passed(o.fw);
+  else if(o.k==='h'){lists(r,o.r);const me=Array.isArray(o.w)&&o.w.includes(id);if(me){if(t-r.need>9000)full=true;r.need=t;}else r.need=0;if(o.n>r.V&&!fresh(r,t))want(r);if(me&&t-hLast>2500)beat(t);}
+  else if(o.k==='s')learn(r,o);},()=>{full=true;const t=now();seekT=t;if(R.size||nick===null||pres.size)B.send({i:id,k:'p',q:p?slot:-1});});
+ const beat=t=>{bLast=hLast=t;const w=[];for(const r of R.values())if(!fresh(r,t)&&(t-r.bh<45000||r.lost||link(r.id)))w.push(r.id);B.send({i:id,k:'h',q:p?slot:-1,n:bsent,w,r:heard(t)});};
+ const relay=t=>{if(!B.up())return;talk=false;let need=false;for(const r of R.values()){const l=link(r.id);if(l?t-r.need<10000:t-r.bh<45000)need=true;if(!fresh(r,t)&&(l||t-r.bh<45000))talk=true;}
+  // nobody yet: who is looking for the room keeps knocking, so that a page just awake answers at once
+  if(nick===null&&t-seekT>2500){seekT=t;B.send({i:id,k:'p',q:p?slot:-1});}
+  if(need&&!sending&&B.can()&&(full||bsent<ver)){const q=part(full?0:bsent);full=false;bsent=q.n;bLast=t;sending=true;const e=()=>{sending=false;};B.send(Object.assign({i:id,k:'s',q:p?slot:-1},q)).then(e,e);}
+  if((need||talk)&&t-hLast>4000)beat(t);if(!need)full=true;};
+ /* ---- directly ---- */
+ const drop=c=>{if(!links.delete(c))return;try{c.conn.close();}catch(e){}const r=c.rid&&R.get(c.rid);if(!r||link(c.rid))return;if(!B.up())return forget(c.rid);r.lost=now();r.need=0;full=true;B.send({i:id,k:'p',q:p?slot:-1,a:[c.rid]});};
+ const take=(conn,to)=>{if(over||links.size>7){conn.close();return;}const c={conn,rid:'',open:false,sent:0,t:now(),to:to===undefined?+String(conn.peer).slice(-1):to};links.add(c);const go_=()=>{if(c.open||!links.has(c))return;c.open=true;sat.delete(c.to);hi(c,{hi:id,q:slot});};
+  conn.on('open',go_);if(conn.open)go_();conn.on('close',()=>drop(c));conn.on('error',()=>{if(!conn.open)drop(c);});
+  conn.on('data',d=>{if(over||!obj(d))return;if(d.bye){if(c.rid)byeOf(c.rid);else drop(c);return;}if(typeof d.hi==='string'&&/^w[a-z0-9]{4,12}$/.test(d.hi)&&!c.rid){if(d.hi===id||gone.has(d.hi))return;c.rid=d.hi;hLast=rLast=0;}
+   if(!c.rid||!links.has(c))return;const r=who(c.rid);if(!r)return;r.dh=now();r.lost=0;r.cn=0;if([0,1,2,3].includes(d.q))r.slot=d.q;if(d.ask){hi(c,{});return;}if(d.r){lists(r,d.r);return;}if(d.fw){passed(d.fw);return;}learn(r,d);});};
+ const callTo=i=>{if(!p||!p.open||i===slot)return;for(const c of links)if(c.to===i&&(c.open||now()-c.t<9000))return;const c=p.connect(PRE+n+'-'+i,{serialization:'json',reliable:true});if(c)take(c,i);},call=()=>{callT=now();for(let i=0;i<4;i++)callTo(i);};
+ const hook=q=>{q.on('connection',take);q.on('open',()=>{if(q!==p)return;openAt=now();call();});q.on('error',e=>{const t=e&&e.type;if(q!==p)return;if(t==='peer-unavailable'){const i=+String(e.message).slice(-1);miss.add(i);sat.delete(i);for(const c of [...links])if(!c.open&&c.to===i&&c.conn.peer===PRE+n+'-'+i)drop(c);}else if(t==='unavailable-id')taken=true;});
+  // the meeting point dropped the line: the same place is asked again at once (a sleeping page answers late, and the friends who call find nobody)
+  q.on('disconnected',()=>{if(q!==p||over)return;const quick=now()-openAt>8000&&!taken;openAt=now();rn=quick?0:Math.min(rn+1,5);rt=now()+(quick||taken?0:1000*2**rn);if(quick)Promise.resolve().then(meet);});};
+ // a place at the meeting point. Someone may have sat in ours while we slept: then another one, keeping the links already open
+ const sit=async()=>{for(let i=0;i<4;i++){try{const q=await openPeer(PRE+n+'-'+i);if(over){q.destroy();return 'net';}if(p)old.push(p);p=q;slot=i;taken=false;rn=0;openAt=now();miss.clear();hook(q);call();return 'ok';}catch(e){if(over||e.code!=='taken')return 'net';}}return 'full';};
+ const meet=()=>{if(over||busy)return;if(p&&p.disconnected&&!p.destroyed&&!taken){rt=now()+15000;try{p.reconnect();return;}catch(e){}}if(p&&!p.disconnected&&!p.destroyed)return;busy=true;sit().then(r=>{busy=false;rn=Math.min(rn+1,5);rt=now()+(r==='ok'?0:4000*2**rn);});};
+ const wake=force=>{const t=now(),long=t-lastT>15000;lastT=t;if(over)return;if(long)upAt=t;full=true;seekT=0;bT=0;callT=0;if(!(p&&!p.open&&!p.disconnected&&!p.destroyed))rt=0;rn=0;B.wake();if(B.up())B.send({i:id,k:'p',q:p?slot:-1});if(p&&p.open&&(long||force===true)){openAt=0;p.disconnect();}else if(tried&&!(p&&p.open))meet();for(const r of R.values())r.ct=r.cn=0;};
+ const seen=()=>{const t=now(),l=[];for(const[k,e]of pres){if(past&&k===past[1]&&silent(k))continue;const r=R.get(k),h=Math.max(e.h,r?Math.max(r.bh,r.dh):0),age=Math.round((t-Math.max(e.at,h))/1000);if(age<=PONTE.KEEP)l.push({id:k,nick:e.nick,age,awake:t-h<9000});}return l;},silent=k=>{const r=R.get(k),e=pres.get(k);return!(r&&(r.bh||r.dh||r.fh))&&!(e&&e.h);};
+ const tick=()=>{const t=now();if(t-lastT>(document.hidden?90000:15000))wake();lastT=t;
+  const had=new Set();for(const c of links)if(c.open){if(c.rid){if(had.has(c.rid))continue;had.add(c.rid);}if(c.sent<ver){const b=c.conn.dataChannel;if(!(b&&b.bufferedAmount>60000)){const q=part(c.sent);if(put(c,q))c.sent=q.n;}}}
+  if(t-bT<100)return;bT=t;B.tick();relay(t);forward(t);
+  for(const c of [...links])if(!c.open){if(t-c.t>6500&&p&&p.open&&c.to>=0&&c.to<4&&!miss.has(c.to))sat.add(c.to);if(t-c.t>20000)drop(c);}
+  for(const r of [...R.values()]){const l=link(r.id),q=Math.max(r.bh,r.dh,r.fh,upAt-30000,r.t0);
+   // a page that died without a word can leave its direct way open for minutes: if it is silent on the relay too, it is gone
+   if(l){const k=l.conn.peerConnection;// (a way that still answers belongs to a page asleep, not dead: the game waits longer for it)
+    if(t-q>(k&&k.connectionState!=='connected'?45000:190000)&&B.up()&&(r.bh||pres.has(r.id))){forget(r.id);for(const c of [...links])if(c.rid===r.id)drop(c);}continue;}if(r.lost>Math.max(r.bh,r.fh)?t-Math.max(r.lost,upAt-3000)>8000:t-q>45000){forget(r.id);continue;}
+   // heard by the relay: the direct way is tried too, now and then, by one of the two
+   if(id<r.id&&r.slot>=0&&t-r.bh<10000&&t>r.ct){r.ct=t+[6000,15000,30000,60000][Math.min(3,r.cn++)];callTo(r.slot);}}
+  if(tried){if(!p||p.disconnected||p.destroyed){if(t>rt)meet();}else if(!p.open){if(rt&&t>rt)p.disconnect();}else if(nick===null&&t-callT>6000&&![...R.values()].some(r=>r.pr&&r.pr.i))call();}};
+ const iv=setInterval(tick,33),net=()=>wake(true);addEventListener('online',net);
+ const T_={get slot(){return p?slot:Math.min(3,new Set([...pres.keys(),...[...R.values()].filter(r=>r.pr&&r.pr.i).map(r=>r.id)]).size);},seen,ready:B.ready,sure:B.sure,wake:()=>wake(),
+  // somebody sits in the room at the meeting point, but the two nets do not reach each other
+  far:()=>sat.size>0,
+  // me: what is needed to take my announcement away if this page dies. mine(e): the same, of a page of mine that died: false if that one is alive
+  me:B.me,mine(e){if(!PONTE.fine(e)||e[1]===id||!silent(e[1]))return false;past=e;return true;},
+  here(k){nick=String(k||'').slice(0,24);if(past&&silent(past[1])){gone.add(past[1]);pres.delete(past[1]);B.drop(past);}past=null;B.hold({i:id,k:'v',nick});},
+  none(){const t=now(),far=miss.size>2;for(const r of R.values())if(r.pr&&(r.pr.i||t-r.t0<4000))return false;if(!B.ok())return B.ready()&&far;return B.sure()&&!seen().length&&(far||tried&&!(p&&p.open));},
+  set(q){const o=Object.assign({},mine,q);ver++;for(const k in q)kv[k]=ver;for(const k in o)if(o[k]===null)delete o[k];mine=o;list=null;},
+  peers(){return list||(list=[{id,me:true,pr:mine},...[...R.values()].filter(r=>r.pr).map(r=>({id:r.id,me:false,pr:r.pr}))]);},
+  leave(){if(over)return;for(const c of links)if(c.open)put(c,{bye:1});over=true;clearInterval(iv);removeEventListener('online',net);removeEventListener('pagehide',T_.leave);B.stop();// (the place is given back at once: a page put away for the Back button would keep it)
+   for(const q of [p,...old])if(q)try{q.disconnect();}catch(e){}setTimeout(()=>{for(const q of [p,...old])if(q)q.destroy();},120);}};
+ addEventListener('pagehide',T_.leave);
+ // the meeting point first; if it does not answer the relay is enough
+ let r='';const first=sit().then(x=>{tried=true;return r=x;}),by=(async()=>{await new Promise(q=>setTimeout(q,5000));while(!r&&!over&&!B.calm())await new Promise(q=>setTimeout(q,150));return 'relay';})(),x=await Promise.race([first,by]);
+ if(x==='full'){T_.leave();throw{msg:'La stanza è piena: si gioca al massimo in quattro'};}
+ if(x==='net'){while(!B.ready()&&!over)await new Promise(q=>setTimeout(q,150));if(!B.ok()){T_.leave();throw{code:'net'};}while(!B.calm()&&B.ok())await new Promise(q=>setTimeout(q,150));}
+ return T_;}
 async function getLink(){if(window.Peer)return CO.link||(CO.link={web:true,lobby:{set(){},peers:()=>[]},join:joinPeer});if(CO.link)return CO.link;if(CO.lkP)return CO.lkP;return CO.lkP=(async()=>{const C=window.claude;if(C&&typeof C.use==='function'){const r=await C.use('room');if(!r)return null;CO.link={lobby:wrapR(r,e=>{CO.link=null;CO.dead=true;}),join:async n=>wrapR(await r.join(n),lostRoom)};}
   else if('BroadcastChannel'in window)CO.link={local:true,lobby:bus('lobby'),join:async n=>bus(n)};return CO.link||null;})().catch(()=>null).then(l=>{if(!l)CO.lkP=null;return l;});}
 function lostRoom(){if(CO.on){leaveRoom();say('Collegamento con la stanza perso');}}
 const stat=t=>{CO.st=t;coopUi();};
-async function enterRoom(code,create){if(CO.wait||CO.on)return;code=String(code||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,8);if(code.length<3)return stat('Scrivi il codice della stanza');const nk=nick_($('cpN').value)||'Mago';CO.nick=nk;try{localStorage.setItem('arcana-nick',nk);}catch(e){}
- CO.wait=true;stat(create?'Creo la stanza…':'Entro nella stanza…');let T_=null;if(VGO(await VNEW(),create?'':(SNU.st()?'#storia=':'#stanza=')+code))return;
- try{const L=await getLink();if(!L)throw{code:'none'};T_=await L.join('arcana-'+code);const t0=Date.now();let ps=[];while(Date.now()-t0<(T_.slot!==undefined?create?0:15000:create?1200:6000)){if(T_.none&&T_.none()&&!T_.peers().some(q=>!q.me))break;await new Promise(q=>setTimeout(q,120));ps=T_.peers().filter(q=>!q.me&&q.pr.i);if(ps.length&&Date.now()-t0>1000)break;}
-  if(!create&&!ps.length)throw{msg:'Nella stanza '+code.toUpperCase()+' non c\'è nessuno'};if(ps.length>3)throw{msg:'La stanza è piena: si gioca al massimo in quattro'};if(create&&(ps.length||T_.slot>0)){T_.leave();CO.wait=false;return enterRoom(newCode(),true);}
+// every attempt has its own mark (CO.tk): who calls it off takes the mark away, and what was under way stops by itself and leaves the room
+const halt=t=>{const T_=CO.tw;CO.tk=CO.tw=null;CO.wait=false;if(T_)try{T_.leave();}catch(e){}stat(t||'');tellSt();};
+const tellSt=()=>{if(!$('coopM').hidden&&CO.st)$('cpS').scrollIntoView({block:'nearest'});};
+// who is in the room according to the relay, even if silent now
+const roomOf=T_=>{let l=null;try{l=T_.seen&&T_.seen();}catch(e){}return Array.isArray(l)?l.filter(q=>q).map(q=>({n:nick_(q.nick)||'Chi guida la stanza',w:!!q.awake,id:q.id,age:q.age})):[];};
+// the room this tab was in. If the page dies (a phone does it to make room) who comes back with the same code opens it again, and does not wait for himself
+const ownSet=o=>{try{if(o)sessionStorage.setItem('arcana-stanza',JSON.stringify(o));else sessionStorage.removeItem('arcana-stanza');}catch(e){}},ownRoom=()=>{let o=null;try{o=JSON.parse(sessionStorage.getItem('arcana-stanza'));}catch(e){}return o&&typeof o.c==='string'&&/^[a-z0-9]{3,8}$/.test(o.c)&&Array.isArray(o.e)?o:null;};
+const namesOf=z=>{const l=[...new Set(z.map(q=>q.n))].slice(0,3);return l.length>1?l.slice(0,-1).join(', ')+' e '+l[l.length-1]:l[0];};
+// a kept announcement says who is there, not whether he answers: a few seconds are given before saying that the game is in the background
+const manyOf=z=>new Set(z.map(q=>q.n)).size>1;
+const waitTxt=(z,s)=>{const a=z.filter(q=>q.w),l=a.length?a:z,n=namesOf(l),p=manyOf(l),in_=n+(p?' sono':' è')+' nella stanza: ';return s<4||a.length&&s<10?in_+'mi collego…':a.length?in_+'il collegamento è lento, aspetto ancora…':n+(p?' hanno':' ha')+' il gioco in secondo piano: entri appena '+(p?'uno di loro ':'')+'lo riapre.'+(s<30?'':' Se '+(p?"l'hanno":"l'ha")+' chiuso, chiedi un nuovo invito.');};
+async function enterRoom(code,create){if(CO.wait||CO.on)return;code=String(code||'').trim();{const m=/#(?:stanza|storia)=([a-z0-9]{3,8})(?![a-z0-9])/i.exec(code);code=(m?m[1]:code).toLowerCase().replace(/[^a-z0-9]/g,'');if(m)$('cpK').value=code.toUpperCase();}if(code.length<3)return stat('Scrivi il codice della stanza');if(code.length>8)return stat('Questo non è un codice: scrivi solo le lettere e i numeri della stanza.');const nk=nick_($('cpN').value)||'Mago';CO.nick=nk;try{localStorage.setItem('arcana-nick',nk);}catch(e){}
+ const tk=CO.tk={},off=()=>CO.tk!==tk;CO.tw=null;CO.wait=true;CO.wt=Date.now();stat(create?'Creo la stanza…':'Entro nella stanza…');let T_=null;const nv=await VNEW();if(off()||VGO(nv,create?'':(SNU.st()?'#storia=':'#stanza=')+code))return;
+ try{const L=await getLink();if(off())return;if(!L)throw{code:'none'};let O=ownRoom();if(O&&O.c!==code){const e=O.e.slice(0,4);e[4]=0;e[5]=1;PONTE.litter(l=>[...l,e]);ownSet(O=null);}T_=await L.join('arcana-'+code);if(off()){T_.leave();return;}CO.tw=T_;
+  // el: time really spent waiting (a page put to sleep does not use it up) · zz: who is there but silent, zt: when last seen
+  const web=T_.slot!==undefined;let el=0,l0=Date.now(),ps=[],zz=[],zt=-1e9,sure=false;const mio=!create&&O&&!O.s===!SNU.st()&&!!T_.mine&&T_.mine(O.e);for(;;){ps=T_.peers().filter(q=>!q.me&&q.pr.i);if(ps.length&&el>1000&&(ps.length<3||!T_.ready||T_.ready()||el>5000))break;
+   if(web&&!create){const z=roomOf(T_);if(z.length){zz=z;zt=el;if(!ps.length){const t=waitTxt(z,el/1000);if(CO.st!==t)stat(t);}}}const held=el-zt<3000;
+   if(el>=(web?create?0:held?180000:15000:create?1200:6000))break;if(!held&&T_.none&&T_.none()&&!T_.peers().some(q=>!q.me)){sure=!T_.sure||T_.sure();break;}if(mio&&el>=4500&&!held&&T_.ready())break;
+   await new Promise(q=>setTimeout(q,120));if(off())return;const t=Date.now();el+=Math.min(t-l0,1500);l0=t;}
+  const back=mio&&!ps.length&&el-zt>=3000&&T_.mine(O.e);if(back)create=true;
+  if(!create&&!ps.length){const N=code.toUpperCase(),w=zz.length&&namesOf(zz);throw{msg:w?el-zt<3000?zz.some(q=>q.w)?'Non riesco a collegarmi con '+w+'. Aspetta un momento e premi di nuovo Entra.':w+(manyOf(zz)?' non hanno':' non ha')+' ancora riaperto il gioco. Avvisa chi ti ha invitato e premi di nuovo Entra, oppure chiedi un nuovo invito.':'La stanza '+N+' si è chiusa. Chiedi un nuovo invito.':sure||!web?'Nella stanza '+N+' non c\'è nessuno. Controlla il codice e chiedi a chi ti ha invitato di tenere il gioco aperto.':T_.far&&T_.far()?'Nella stanza '+N+' c\'è qualcuno, ma le vostre reti non riescono a collegarsi. Prova a cambiare rete (Wi-Fi o dati del telefono) e premi di nuovo Entra. Se non basta, chiedi un nuovo invito.':'La stanza '+N+' non risponde. Forse chi l\'ha creata ha il gioco in secondo piano: chiedi di riaprirlo, poi premi di nuovo Entra.'};}if(ps.length&&ps.length+roomOf(T_).filter(q=>q.id&&q.age<180&&!ps.some(p=>p.id===q.id)).length>3)throw{msg:'La stanza è piena: si gioca al massimo in quattro'};if(create&&!back&&(ps.length||T_.slot>0)){T_.leave();CO.wait=false;return enterRoom(newCode(),true);}
   const used=new Set(ps.map(q=>Array.isArray(q.pr.i)?q.pr.i[1]:0));let c=T_.slot||0;while(used.has(c)&&c<3)c++;
   abortActs();if(!create)RG.quit(RG.on?'La partita roguelike da solo si chiude: ora segui la stanza':'');RG.hold=0;Object.assign(CO,{T:T_,on:true,code:code.toUpperCase(),hs:create?1:0,host:!!create,hostR:null,col:c,ev:[],seq:0,bseq:0,last:{},tx:{},t0:NOW(),lt:NOW(),evD:false,w:create?MND.on?{ep:1,map:0,b:-1,kind:2}:{ep:1,map:mapI,b:BF.on?BF.k:-1,kind:0}:{ep:0,map:mapI,b:-1,kind:0},td:create?[1,BF.on?BF.tod:tod]:[0,tod],hsMax:0,id:(T_.peers().find(q=>q.me)||{}).id||''});CO.freshW();
-  if(BF.down===undefined)BF.down=0;wearMe();applyView();CO.st='';CO.uiT=0;matesUi();if(!create)showCoop(false,true);
- }catch(e){if(T_)try{T_.leave();}catch(_){}CO.st=e&&e.msg||(e&&e.code==='none'||e&&e.code==='not_permitted'?NOLINK:e&&e.code==='limit_reached'?'Il servizio è pieno in questo momento, riprova tra poco':'Collegamento non riuscito, riprova');if(e&&!e.msg&&!e.code)console.warn('coop',e);}
- CO.wait=false;coopUi();}
+  if(BF.down===undefined)BF.down=0;wearMe();applyView();CO.st='';CO.uiT=0;CO.wait=false;CO.tk=CO.tw=null;if(T_.here)try{T_.here(nk);const e=T_.me&&T_.me();ownSet(e?{c:code,s:SNU.st()?1:0,e}:null);}catch(e){}matesUi();if(!create)showCoop(false,true);
+ }catch(e){if(CO.on&&CO.T===T_){console.warn('coop',e);coopUi();return;}if(T_)try{T_.leave();}catch(_){}if(off())return;CO.tk=CO.tw=null;CO.st=e&&e.msg||(e&&e.code==='none'||e&&e.code==='not_permitted'?NOLINK:e&&e.code==='limit_reached'?'Il servizio è pieno in questo momento, riprova tra poco':'Collegamento non riuscito: controlla internet o prova un\'altra rete, poi riprova.');if(e&&!e.msg&&!e.code)console.warn('coop',e);}
+ CO.wait=false;coopUi();tellSt();}
+// back in front, or the network is back: what has fallen is opened again at once
+{const wk=()=>{const T_=CO.on?CO.T:CO.tw;if(!document.hidden&&T_&&T_.wake)try{T_.wake();}catch(e){}};document.addEventListener('visibilitychange',wk);document.addEventListener('resume',wk);addEventListener('online',wk);
+ // a page taken back from the history had already left the room when it was put away
+ addEventListener('pageshow',e=>{if(!e.persisted)return wk();if(CO.on){const o=ownRoom();lostRoom();ownSet(o);}else if(CO.wait)halt('Ingresso interrotto: premi di nuovo Entra.');});}
 const NOLINK='Qui il collegamento tra giocatori non è disponibile. Ricarica la pagina e riprova.';
-function leaveRoom(){if(!CO.on)return;const sn=!CO.host;abortActs();LO.cf.clear();lobbySay(true);const T_=CO.T;OWC.end();CO.on=false;CO.host=false;CO.hostR=null;CO.hs=0;BT=null;try{T_.leave();}catch(e){}for(const r of CO.rs.slice())dropMate(r);CO.T=null;if(BF.down>0){BF.down=0;BF.lock=false;heroFalls();}if(RG.on&&RG.guest)RG.quit('Sei uscito dalla stanza: la partita roguelike si chiude',true);RG.hold=0;SN.lone(sn);resUi();matesUi();coopUi();if(MND.on&&!started&&!going)goMap(0);}
+function leaveRoom(){if(!CO.on)return;const sn=!CO.host;abortActs();LO.cf.clear();lobbySay(true);const T_=CO.T;OWC.end();CO.on=false;CO.host=false;CO.hostR=null;CO.hs=0;BT=null;ownSet(null);try{T_.leave();}catch(e){}for(const r of CO.rs.slice())dropMate(r);CO.T=null;if(BF.down>0){BF.down=0;BF.lock=false;heroFalls();}if(RG.on&&RG.guest)RG.quit('Sei uscito dalla stanza: la partita roguelike si chiude',true);RG.hold=0;SN.lone(sn);resUi();matesUi();coopUi();if(MND.on&&!started&&!going)goMap(0);}
 const newCode=()=>{let s='';for(let i=0;i<6;i++)s+='ABCDEFGHJKLMNPRSTUVWXYZ23456789'[crypto.getRandomValues(new Uint32Array(1))[0]%31];return s;};
 // back to the first page: a run in progress ends, a boss fight is left (by who leads), the world waits behind the card
 function goHome(){if(!started)return;abortActs();RG.quit('',!BF.on);const sn=SN.bye();if((BF.on||MND.on&&!OWC.is()||sn)&&!(CO.on&&!CO.host)){goMap(mapI);CO.bump(mapI,-1,0);}for(const k in keys)keys[k]=false;if(document.exitPointerLock&&locked)document.exitPointerLock();started=false;$('hud').hidden=true;$('start').hidden=false;$('tc').classList.add('off');STO.home();}
 function enterGame(){if(started)return;started=true;$('start').hidden=true;$('tc').classList.remove('off');$('hud').hidden=false;const a=ac();if(a&&a.resume)a.resume();}
-function showCoop(on,play){const m=$('coopM');if(on&&!SNU.may()&&STO.no('coop'))return;if(on&&!started&&$('go').disabled)return;m.hidden=!on;if(on){SNU.sheet(true);for(const k in keys)keys[k]=false;if(document.exitPointerLock&&locked)document.exitPointerLock();CO.st='';CO.seek=!CO.link;coopUi();getLink().then(l=>{CO.seek=false;if(!l&&!CO.on)CO.st=NOLINK;coopUi();});($('cpN').value?$('cpG'):$('cpN')).focus();clearInterval(CO.iv);CO.iv=setInterval(coopUi,700);}
+function showCoop(on,play){const m=$('coopM');if(!on&&!play&&CO.wait&&!CO.on)return halt('Annullato.');if(on&&!SNU.may()&&STO.no('coop'))return;if(on&&!started&&$('go').disabled)return;m.hidden=!on;if(on){SNU.sheet(true);for(const k in keys)keys[k]=false;if(document.exitPointerLock&&locked)document.exitPointerLock();CO.st='';{const o=CO.on?null:ownRoom();if(o&&!o.s===!SNU.st()&&!$('cpK').value){$('cpK').value=o.c.toUpperCase();CO.st='Eri nella stanza '+o.c.toUpperCase()+': premi Entra per tornarci.';}}CO.seek=!CO.link;coopUi();getLink().then(l=>{CO.seek=false;if(!l&&!CO.on)CO.st=NOLINK;coopUi();});($('cpN').value?$('cpG'):$('cpN')).focus();clearInterval(CO.iv);CO.iv=setInterval(coopUi,700);}
  else{clearInterval(CO.iv);if(!SNU.sheet(false)&&(CO.on||play))enterGame();if(started&&!isTouch)tryLock();}}
-function coopUi(){if($('coopM').hidden)return;const on=CO.on;$('cpOut').hidden=on;$('cpIn').hidden=!on;$('cpX').textContent=on?(started?'Torna a giocare '+ESCP():SNU.sh?'Torna ai capitoli':'Gioca'):'Chiudi '+ESCP();const st=CO.st||(on?'':CO.seek?'Cerco il collegamento con gli altri giocatori…':CO.link&&CO.link.local?'Prova locale: apri il gioco in un\'altra finestra di questo browser.':'');if($('cpS').textContent!==st)$('cpS').textContent=st;
+const KEEP='Tieni il gioco aperto finché gli amici non entrano. Se passi a un\'altra app, poi torna qui.',COPIED='Link copiato: mandalo ai tuoi amici, poi torna qui e tieni il gioco aperto finché non entrano.';
+function coopUi(){if($('coopM').hidden)return;const on=CO.on;$('coopM').classList.toggle('w',!!CO.wait&&!on&&Date.now()-CO.wt>1500);if(on&&CO.rs.length&&CO.st===COPIED)CO.st='';$('cpOut').hidden=on;$('cpIn').hidden=!on;$('cpX').textContent=on?(started?'Torna a giocare '+ESCP():SNU.sh?'Torna ai capitoli':'Gioca'):(CO.wait?'Annulla ':'Chiudi ')+ESCP();const st=CO.st||(on?CO.host&&!CO.rs.length?KEEP:'':CO.seek?'Cerco il collegamento con gli altri giocatori…':CO.link&&CO.link.local?'Prova locale: apri il gioco in un\'altra finestra di questo browser.':'');if($('cpS').textContent!==st)$('cpS').textContent=st;
  OWP.page();
  for(const b of[$('cpG'),$('cpE')])b.disabled=!!CO.wait||!CO.link;
  if(on){$('cpC').textContent=CO.code;const l=[[CO.nick+' (tu)',CO.col,CO.host],...CO.rs.map(r=>[r.nick,r.col,r===CO.hostR])];const u=$('cpL');u.textContent='';for(const [n,c,h] of l){const i=document.createElement('li');i.textContent=n+(h?' · guida la stanza':'');i.style.color=CCOL[c];u.append(i);}return;}
@@ -29187,10 +29326,11 @@ function coopUi(){if($('coopM').hidden)return;const on=CO.on;$('cpOut').hidden=o
  const key=JSON.stringify(rs)+CO.wait;if(u.dataset.k===key)return;u.dataset.k=key;u.textContent='';for(const [c,n,k,m,b,ow] of rs){const e=document.createElement('button');e.type='button';e.className='cpRow';e.disabled=k>3||!!CO.wait;const a=document.createElement('b'),s=document.createElement('span');a.textContent='Stanza di '+n;s.textContent=c+' · '+k+' su 4 · '+(b>=0?'contro '+BD[b].n:ow?'Esplorazione':MAPS[m].n)+(k>3?' · piena':'');e.append(a,s);e.addEventListener('click',()=>enterRoom(c,false));u.append(e);}
  if(!rs.length){const p=document.createElement('p');p.textContent=CO.link?'Nessuna stanza aperta in questo momento.':'';u.append(p);}}
 $('coopB').addEventListener('click',()=>showCoop($('coopM').hidden));$('coopS').addEventListener('click',()=>showCoop(true));$('cpX').addEventListener('click',()=>showCoop(false));$('cpG').addEventListener('click',()=>enterRoom(newCode(),true));$('cpE').addEventListener('click',()=>enterRoom($('cpK').value,false));$('cpQ').addEventListener('click',()=>{leaveRoom();});
-const invite=()=>location.href.split(/[?#]/)[0]+'?v='+VER+(SNU.st()?'#storia=':'#stanza=')+CO.code;
-$('cpY').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(invite());ok=true;}catch(e){}CO.st=ok?'Link copiato: mandalo ai tuoi amici':invite();coopUi();});
+// from a file of the computer the invitation leads to the public site
+const invite=()=>(location.protocol==='file:'?'https://spells-gg.github.io/arcana-del-villaggio'+(BETA?'-beta/':'/'):location.href.split(/[?#]/)[0])+'?v='+VER+(SNU.st()?'#storia=':'#stanza=')+CO.code;
+$('cpY').addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText(invite());ok=true;}catch(e){}CO.st=ok?COPIED:invite();coopUi();tellSt();});
 // who opens an invitation finds the code already written
-function invited(){const m=/^#(stanza|storia)=([a-z0-9]{3,8})$/i.exec(location.hash);if(!m||CO.on)return;m[1]=m.pop();history.replaceState(null,'',location.href.split('#')[0]);if(/storia/i.test(m[0])||STO.G.coop&&!STO.has('coop')){if(!BETA&&!STO.sm)STO.sec(true);SNU.nx=true;}showCoop(true);SNU.nx=false;$('cpK').value=m[1].toUpperCase();($('cpN').value?$('cpE'):$('cpN')).focus();CO.st='Invito alla stanza '+m[1].toUpperCase()+': scrivi il tuo nome e premi Entra';coopUi();}
+function invited(){const m=/^#(stanza|storia)=([a-z0-9]{3,8})$/i.exec(location.hash);if(!m||CO.on)return;m[1]=m.pop();history.replaceState(null,'',location.href.split('#')[0]);if(/storia/i.test(m[0])||STO.G.coop&&!STO.has('coop')){if(!BETA&&!STO.sm)STO.sec(true);SNU.nx=true;}if(CO.wait)halt();showCoop(true);SNU.nx=false;$('cpK').value=m[1].toUpperCase();($('cpN').value?$('cpE'):$('cpN')).focus();CO.st='Invito alla stanza '+m[1].toUpperCase()+': scrivi il tuo nome e premi Entra';coopUi();}
 addEventListener('hashchange',()=>{if(!$('coopS').disabled)invited();});
 $('cpN').addEventListener('keydown',e=>{if(e.key==='Enter'&&$('cpK').value)enterRoom($('cpK').value,false);});
 $('cpK').addEventListener('keydown',e=>{if(e.key==='Enter')enterRoom($('cpK').value,false);});
