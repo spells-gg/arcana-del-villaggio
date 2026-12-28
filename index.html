@@ -418,7 +418,7 @@ body:not(.touch) #trB,body:not(.touch) #padTu{display:none}#trB{margin-top:12px}
   <div id="veil"><b></b></div>
 </div>
 <script>
-window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29969371?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
+window.VNEW=()=>Promise.race([fetch('versione.txt?'+Date.now(),{cache:'no-store'}).then(r=>r.ok?r.text():'').then(t=>{const n=+t.trim();return Number.isInteger(n)&&n>29969372?n:0;}),new Promise(r=>setTimeout(r,4000,0))]).catch(()=>0);
 window.VGO=(n,h)=>{if(!n||new URLSearchParams(location.search).get('v')===String(n))return false;location.replace(location.pathname+'?v='+n+(h===undefined?location.hash:h));return true;};
 {const h=location.hash;VNEW().then(n=>{const e=document.getElementById('start');if(n&&!(e&&e.hidden))VGO(n,h);});}
 </script>
@@ -1044,7 +1044,7 @@ function GB(){
    Il pezzo entra in dest con d.mt: topAt, floorH, walls, hitAt, blast, destroy, sliceDest, cutThing (Taglio), cvDice (Dissezione) lo conoscono.
    Coordinate: d.group.position è l'origine; d.mt.g è la griglia delle altezze (per casella fino a due fasce piene [alto,basso]); d.mt.B i triangoli per i tagli. */
 const MT=(()=>{
-const MX=isTouch?26:56,TX=isTouch?26000:80000,NO=-1e9;let ep=0,n0=0,tT=0,trash=false,mats=null,busy_=0,oT=0,oI=0;
+const MX=isTouch?40:72,/* 26 e 56 fino alla 29969371: provato, il tempo di un fotogramma non cambia */TX=isTouch?26000:80000,NO=-1e9;let ep=0,n0=0,tT=0,trash=false,mats=null,busy_=0,oT=0,oI=0;
 const names=new Map(),got=new Map(),gone=new Map(),dd=[],tk=new Map(),seen=new Map(),zk=new Map(),forme={};
 // hp: colpi che regge; c: colori del corpo; t: colore del taglio; f: spigoli vivi; am: quanto è irregolare
 const KM={legno:{hp:1,c:[0x6b5a3a,0x7c8a3a,0x4a3a26],t:0xd9b27c},roccia:{hp:2,c:[0x8f8b84,0x716c67,0xa8a297],t:0xa9a49a,f:1,am:.16},lava:{hp:2,c:[0x38302e,0x4c3e3c,0x5e3a2c],t:0x6a4236,f:1,am:.2},ghiaccio:{hp:1,c:[0xb4e2f4,0x86c6e6,0xe4f8ff],t:0xe8faff,f:1,am:.07},metallo:{hp:3,c:[0x7d8896,0x5b6470,0xa7b2bf],t:0xc9d2dc,f:1,am:.02},cristallo:{hp:1,c:[0x9ad2ff,0x6fa8f0,0xdcf2ff],t:0xeefaff,f:1,am:.04},ossa:{hp:1,c:[0xe4d9bc,0xc9ba96,0xf2ead6],t:0xf6efdc,am:.05}},KN=Object.keys(KM);
@@ -1248,7 +1248,7 @@ const chiave=()=>{const h=CO.on&&!CO.host&&CO.hostR&&CO.hostR.rg;return CO.w.ep+
 const okS=/^[\w\-.*]{3,24}$/;
 function out(){if(!CO.on)return 0;const N=NOW(),L=[],vv=[];for(const[n,d]of names){const m=d.mt||d;if(m.own){vv.push(n);if(m.def)L.push([n,m]);}}for(const[n,m]of zk)if(m.own&&m.def){vv.push(n);L.push([n,m]);}const vi=vv.join();let us=0;for(const k in CO.last)if(k!=='mt')us+=k.length+4+String(CO.last[k]).length;while(dd.length&&N-dd[0][1]>14)dd.shift();const de=dd.slice(-60).map(e=>e[0]).join(),bv=brevi(Math.min(800,3700-us-de.length-vi.length)),sp=clamp(3700-us-de.length-vi.length-bv.length,0,1100);let s='';const S_=([n,m])=>n+':'+(m.z>=0?m.z+(m.v?'.'+m.v:''):'')+':'+m.def+m.ops.map(o=>'!'+o).join('');
  const nw=L.filter(e=>!(e[1].sent>0)).sort((a,b)=>a[1].born-b[1].born),ro=[];for(let i=0;i<L.length;i++)ro.push(L[(oI+i)%L.length]);let k=0;for(const e of nw.concat(ro)){const q=S_(e);if(q.length>1000){e[1].sent=1;continue;}if(s.length+q.length+1>sp)continue;if(s.includes(e[0]+':'))continue;s+=(s?'~':'')+q;e[1].sent=1;k++;}if(L.length)oI=(oI+Math.max(1,ro.findIndex(e=>!s.includes(e[0]+':'))))%L.length;
- return[chiave(),s,us+de.length>3900?'':de,us+de.length+vi.length>3900||vi.length>1500?0:vi].concat(bv||[]);}
+ return[chiave(),s,us+de.length>3900?'':de,us+de.length+vi.length>3900||vi.length>1500?0:vi,bv,MX];}
 /* le metà di un taglio in poche lettere: nome, terra, impronta della forma, mosse. Partono appena il taglio comincia, prima che la metà si posi: chi ha un terreno un po' diverso la posa dove la posa il padrone.
    La forma intera (centinaia di lettere, due o tre pezzi per volta) arriva dopo, come prima. bre: da dire · bar: sentite */
 const bre=new Map(),bar=new Map(),imp=s=>{let a=7;for(let i=0;i<s.length;i++)a=a*31+s.charCodeAt(i)|0;return(a>>>0).toString(36);};
@@ -1257,14 +1257,17 @@ function breve(r,s){if(typeof s!=='string'||!s)return;for(const e of s.slice(0,1
   // diverso solo di quanto si è mosso il suolo sotto di lui: ci pensa tick, che aspetta
   if(!m||m.own||m.col!==r.col||m.z!==z||(m.gi&&m.ops[m.ops.length-1]===m.gi?m.ops.slice(0,-1):m.ops).join('!')===ops.join('!')||inDomain||!d.alive||imp(m.def)!==h)continue;const hp=m.hp;rm(d);const w=fromNet(n,{def:m.def,ops,z,v},r,1,m.tk);if(w)w.mt.hp=hp;}
  if(bar.size>60)for(const[n,e]of bar)if(T-e.t>12||T<e.t)bar.delete(n);}
-function hear(r,a){if(going||!Array.isArray(a)||a[0]!==chiave()||typeof a[1]!=='string'||typeof a[2]!=='string')return;const s=a.join('|');if(s!==r.mtS){r.mtS=s;read(r,a);}breve(r,a[4]);
+function hear(r,a){if(going||!Array.isArray(a)||a[0]!==chiave()||typeof a[1]!=='string'||typeof a[2]!=='string')return;r.mtX=int(a[5],0,99,0);const s=a.join('|');if(s!==r.mtS){r.mtS=s;read(r,a);}breve(r,a[4]);
  // chi era in secondo piano ha perso i nomi dei caduti: ciò che il padrone non ha più se ne va
  if(typeof a[3]==='string'&&a[3].length<=1500&&!(T-r.mtV<2&&T>=r.mtV)){r.mtV=T;const v=new Set(a[3].split(','));for(const n of v){const d=names.get(n);if(d&&d.mt&&d.mt.prov&&T-d.mt.prov>3)d.mt.prov=T-3;}for(const[n,d]of names)if(d.mt&&!d.mt.own&&!d.mt.prov&&d.mt.col===r.col&&!CO.rs.some(q=>q!==r&&q.col===r.col)&&!v.has(n)){/* tagliato da me mentre il padrone era in un'altra terra: le metà le tengo io */if(d.mt.mia&&T-d.mt.born>3){d.mt.own=true;d.mt.col=CO.col;}else if(T-d.mt.born>8){if(MND.on&&RG.on)laTorna(d);rm(d);}}}}
 const okN=/^[\w\-.*]{3,64}$/;function read(r,a){
  for(const n of a[2].slice(0,3900).split(',')){if(!okN.test(n))continue;if(n[0]==='-'){/* di troppo: le lastre tornano nella rovina */const m=n.slice(1),d=names.get(m);zk.delete(m);got.delete(m);if(!gone.has(m)){gone.set(m,T);if(d&&d.mt){laTorna(d);rm(d);}}continue;}const c=n[0]==='*',m=c?n.slice(1):n;if(gone.has(m))continue;const d=names.get(m);zk.delete(m);got.delete(m);if(c){later(1.6,()=>{const d=names.get(m);if(d&&d.mt)rm(d);gone.set(m,T);});continue;}gone.set(m,T);if(d&&d.mt){if(!inDomain&&d.mt.z===(MND.on?MND.zi:-1)&&Math.hypot(d.x-ME.x,d.z-ME.z)<130)brk(d,V3(d.x,d.group.position.y-2,d.z),8,1);else rm(d);}}
- for(const e of a[1].slice(0,3000).split('~')){const i=e.indexOf(':'),j=e.indexOf(':',i+1),n=e.slice(0,i);if(i<3||j<0||!okN.test(n)||gone.has(n))continue;const q=e.slice(j+1).split('!'),Z=e.slice(i+1,j).split('.'),g={def:q[0],ops:q.slice(1,10),z:Z[0]===''?-1:int(+Z[0],0,99,-1),v:int(+(Z[1]||0),0,1e6,0),t:T},h=names.get(n);if(g.v<ver(g.z)||g.z>=0&&(!MND.on||!OWZ[g.z]))continue;if(h&&h.mt){if(!h.mt.own&&!h.mt.mia)h.mt.col=r.col;if(h.mt.prov||h.mt.raw&&!h.mt.own&&h.mt.z!==g.z||h.mt.laF&&!h.mt.own&&h.mt.col===r.col&&h.mt.z===g.z&&h.mt.def!==g.def){const same=h.mt.def===g.def&&h.mt.z===g.z;if(same)h.mt.prov=0;else{const tk=h.mt.tk;rm(h);fromNet(n,g,r,1,tk);}}else if(!h.mt.own&&h.mt.col===r.col&&h.mt.z===g.z&&h.mt.def===g.def&&g.ops.length){/* tagliato qui e dal padrone: vale il posto del padrone (chi è entrato tardi ha un altro terreno) */const k=g.ops.join('!');if(k===h.mt.ops.join('!'))h.mt.di=null;else if(!h.mt.di||h.mt.di.k!==k)h.mt.di={k,g,r,t:T};}continue;}if(zk.has(n)||got.has(n))continue;const t=n.split('.')[0],w=seen.get(t);if(w!==undefined&&T-w<14&&!g.ops.length){got.set(n,Object.assign(g,{r}));continue;}fromNet(n,g,r);}}
+ for(const e of a[1].slice(0,3000).split('~')){const i=e.indexOf(':'),j=e.indexOf(':',i+1),n=e.slice(0,i);if(i<3||j<0||!okN.test(n)||gone.has(n))continue;const q=e.slice(j+1).split('!'),Z=e.slice(i+1,j).split('.'),g={def:q[0],ops:q.slice(1,10),z:Z[0]===''?-1:int(+Z[0],0,99,-1),v:int(+(Z[1]||0),0,1e6,0),t:T},h=names.get(n);if(g.v<ver(g.z)||g.z>=0&&(!MND.on||!OWZ[g.z]))continue;if(h&&h.mt){if(!h.mt.own&&!h.mt.mia)h.mt.col=r.col;if(h.mt.prov||h.mt.raw&&!h.mt.own&&h.mt.z!==g.z||h.mt.laF&&!h.mt.own&&h.mt.col===r.col&&h.mt.z===g.z&&h.mt.def!==g.def){const same=h.mt.def===g.def&&h.mt.z===g.z;if(same)h.mt.prov=0;else{const tk=h.mt.tk;rm(h);fromNet(n,g,r,1,tk);}}else if(!h.mt.own&&h.mt.col===r.col&&h.mt.z===g.z&&h.mt.def===g.def&&g.ops.length){/* tagliato qui e dal padrone: vale il posto del padrone (chi è entrato tardi ha un altro terreno) */const k=g.ops.join('!');if(k===h.mt.ops.join('!'))h.mt.di=null;else if(!h.mt.di||h.mt.di.k!==k)h.mt.di={k,g,r,t:T};else h.mt.di.u=T;/* detta di nuovo */}continue;}if(zk.has(n)||got.has(n))continue;const t=n.split('.')[0],w=seen.get(t);if(w!==undefined&&T-w<14&&!g.ops.length){got.set(n,Object.assign(g,{r}));continue;}fromNet(n,g,r);}}
 function fromNet(n,g,r,quiet,t){try{for(const c of['a','b'])if(n.endsWith(c)){const p=names.get(n.slice(0,-1));if(p&&p.mt)rm(p);}if(!g.ops.length)for(let q=n;/\..a+$/.test(q);){q=q.slice(0,-1);const p=names.get(q);if(p&&p.mt)rm(p);}const b=doOps(build(g.def,n),g.ops);return mk(n,g.def,g.ops,b,{own:false,col:r?r.col:-1,z:g.z,v:g.v,tk:t,quiet:g.ops.length?1:0});}catch(e){console.warn('materia',e.message);gone.set(n,T);return null;}}
 /* ---- ogni fotogramma, e la pulizia ---- */
+/* quanti pezzi (e triangoli) può tenere chi ha il colore c: la sua parte, più i posti che gli altri non stanno usando. Il totale su ogni pagina resta quello di chi gioca da solo.
+   La pagina più piccola della stanza decide; finché non si sa quanto regge (r.mtX), vale solo la parte di prima */
+function posti(c){const q=1+(CO.on?CO.rs.length:0),o=isTouch?26:56,a=[o/q,TX/q];if(q<2)return[MX,TX];let m=MX,t=TX;for(const r of CO.rs){if(!(r.mtX>0)){/* appena entrato: dirà fra poco quanto regge */if(!(T>=r.mtT))r.mtT=T;if(T-r.mtT<12)continue;return a;}if(r.mtX<m){m=r.mtX;t=26000;}}a[0]=Math.max(a[0],m/q);for(const d of names.values())if(d.mt&&(c===undefined?!d.mt.own:d.mt.col!==c)){m--;t-=d.mt.n;}return[Math.max(a[0],m),Math.max(a[1],t)];}
 function sweep(){trash=false;for(let i=dest.length-1;i>=0&&dest[i].mt;i--)if(!dest[i].alive)dest.splice(i,1);}
 // un compagno ci sta sopra (d può essere di una terra accanto)
 function sopra(d){if(!CO.on)return false;const q=seen_(d);if(q===d&&d.mt.z!==(MND.on?MND.zi:-1))return false;return CO.rs.some(r=>r.S&&r.P&&active(r)&&sameW(r)&&nearB(q,r.P.x,r.P.z,.6)&&r.P.y-floor(q,r.P.x,r.P.z,r.P.y)<5);}
@@ -1273,11 +1276,11 @@ function tick(dt){MT.cur=null;if(trash)sweep();if(!names.size&&!got.size&&!zk.si
  if(!inDomain&&ME.vy>0)for(const d of nearD)if(d.mt&&d.alive&&isIn(d,ME.x,ME.y+1.75-d.group.position.y,ME.z)&&!isIn(d,ME.x,ME.y+.9-d.group.position.y,ME.z))ME.vy=0;
  tT-=dt;if(tT>0)return;tT=.4;
  for(const[n,g]of got)if(T-g.t>(T-(seen.get(n.split('.')[0])??-99)<12?6:1)||T<g.t){got.delete(n);if(!names.has(n)&&!gone.has(n)&&(g.v||0)>=ver(g.z))fromNet(n,g,g.r);}
- if(!inDomain)for(const d of names.values()){const m=d.mt,q=m&&m.di;if(!q||!d.alive||T-q.t<1.5||m.gt!==undefined&&q.t<m.gt+3&&T-m.gt<15)continue;m.di=null;if(m.own||q.k===m.ops.join('!'))continue;const h=m.hp,n=m.name;rm(d);const e=fromNet(n,q.g,q.r,1,m.tk);if(e)e.mt.hp=h;break;}
+ if(!inDomain)for(const d of names.values()){const m=d.mt,q=m&&m.di;if(!q||!d.alive||T-q.t<1.5||m.gt!==undefined&&(q.u||q.t)<m.gt+3&&T-m.gt<15)continue;m.di=null;if(m.own||q.k===m.ops.join('!'))continue;const h=m.hp,n=m.name;rm(d);const e=fromNet(n,q.g,q.r,1,m.tk);if(e)e.mt.hp=h;break;}
  if(MND.on&&!MND.bu)for(const[n,m]of zk)if(m.z===MND.zi||OWZ[m.z]&&OWZ[m.z].r){zk.delete(n);if(!names.has(n)&&!gone.has(n)&&(m.v||0)>=ver(m.z))try{mk(n,m.def,m.ops,doOps(build(m.def,n),m.ops),{own:m.own,col:m.col,born:m.born,v:m.v,z:m.z,mio:1,mia:m.mia,quiet:1});}catch(e){console.warn('materia',e.message);}break;}
  let k=0,tr=0;const W_=[];for(const d of names.values()){const m=d.mt;if(!m)continue;if(!d.alive){tell(m.name);rm(d);continue;}if(m.prov&&(T-m.prov>7||T<m.prov)){m.prov=0;if(CO.on){if(laTorna(d)){const i=m.name.split('.')[0]+'.';rm(d);for(const[n,e]of names)if(e.mt&&e.mt.laF&&n.startsWith(i)){laAccordo(e);break;}}else brk(d,V3(d.x,d.group.position.y-2,d.z),4,1);continue;}}
-  if(!m.own&&CO.host&&!CO.rs.some(r=>r.col===m.col))m.own=true;if(!CO.on)m.own=true;if(!m.own)continue;k++;tr+=m.n;const s=(T-m.born)+(m.z===(MND.on?MND.zi:-1)?Math.hypot(d.x-ME.x,d.z-ME.z)*1.2:400);if(!(floorD&&floorD.mt===m)&&!sopra(d))W_.push([s,d]);}
- const q=1+(CO.on?CO.rs.length:0);if(W_.length&&(k>MX/q||tr>TX/q)){tT=k>MX/q+4?.02:.12;W_.sort((a,b)=>b[0]-a[0]);/* molti di troppo: fino a sei per volta, e chi affonda uno solo */for(let i=0,f=0;i<W_.length&&i<6&&(i<1||k-i>MX/q);i++){const w=W_[i][1];if(laTorna(w)){tell('-'+w.mt.name);rm(w);}else if(w.mt.z!==(MND.on?MND.zi:-1)){tell(w.mt.name);rm(w);}else if(!f++)fade(w);else break;}}}
+  if(!m.own&&CO.host&&!CO.rs.some(r=>r.col===m.col))m.own=true;if(!CO.on)m.own=true;if(!m.own)continue;k++;tr+=m.n;const s=(T-m.born)+(m.z===(MND.on?MND.zi:-1)?Math.hypot(d.x-ME.x,d.z-ME.z)*1.2:400);if(!(floorD&&floorD.mt===m)&&!sopra(d))W_.push([s+(m.laF&&laIntero(m)&&Math.hypot(d.x-ME.x,d.z-ME.z)>45?300:0),d]);}
+ const[mx,tx]=posti();if(W_.length&&(k>mx||tr>tx)){tT=k>mx+4?.02:.12;W_.sort((a,b)=>b[0]-a[0]);/* molti di troppo: fino a sei per volta, e chi affonda uno solo */for(let i=0,f=0;i<W_.length&&i<6&&(i<1||k-i>mx);i++){const w=W_[i][1];if(laTorna(w)){tell('-'+w.mt.name);rm(w);}else if(w.mt.z!==(MND.on?MND.zi:-1)){tell(w.mt.name);rm(w);}else if(!f++)fade(w);else break;}}}
 /* tutto nelle mappe normali e all'ingresso nel mondo aperto; dentro il mondo solo la terra dove si è. max: solo i pezzi nati prima che quella terra fosse rimessa a nuovo per la max-esima volta (coop) */
 let wOn=false;function clear(max){const onda=max===undefined&&!!MND.on&&!MND.bu&&RG.on,all=!MND.on||!wOn,zi=MND.on?MND.zi:-1,bye=MND.on&&MND.bu;wOn=!!MND.on;if(all||!bye)ep++;if(max===undefined&&!all&&typeof OWSEG!=='undefined'&&OWSEG.nb)max=ver(zi);const V=max===undefined?1e9:max,old=m=>(m.v||0)<V;
  for(const[n,d]of names)if(d.mt&&(all||d.mt.z===zi&&old(d.mt))){if(!all&&bye&&d.mt.def)save(n,d);else if(all||onda)laTorna(d);/* un'ondata lascia la rovina dov'è: le sue lastre tornano lì */d.alive=false;if(d.group.parent)d.group.parent.remove(d.group);d.group.geometry.dispose();names.delete(n);if(floorD===d)floorD=null;}
@@ -1299,7 +1302,7 @@ const MT={cur:null,lama:blade,giu,off,ver,
  // un premio appena comparso non resta chiuso dentro un pezzo
  libera(d){const p=d.group.position,r=1.6+Math.min(3,d.r),q=V3(p.x,p.y+1,p.z);for(const e of[...names.values()])if(e.mt&&e.alive&&e.mt.z===(MND.on?MND.zi:-1)&&(e.lv||0)===(d.lv||0)&&nearB(e,p.x,p.z,r)&&dist(e,q)<r)brk(e,V3(p.x,p.y-2,p.z),6);},
  // quante cose della terra ci sono in una lista, senza i pezzi in fondo · un punto tocca un pezzo della terra accanto o? Torna il pezzo visto da qui
- edifici:D=>{let i=D.length;while(i&&D[i-1].mt)i--;return i;},tocca(d,o,p,pad){const X=p.x-o.x,Z=p.z-o.zz;if(Math.abs(d.x-X)>d.mt.X+1||Math.abs(d.z-Z)>d.mt.Z+1)return null;const q=OWC.px(d,o);return inP(q,p.x,p.y,p.z,pad||.4)?q:null;},solid,forme,santi:()=>holy(),testo:enc,centro:s=>dec(s).O,began,now,tick,clear,ins,out,hear,kept,hit,sotto,cut:cutM,slice,dice,floor,top:topH,push,inP,near:(d,p,r)=>{if(!nearB(d,p.x,p.z,r)||dist(d,p)>=r)return false;near_=[d.mt,r,T];return true;},dist,KM,MX,names,rnd,col:(d,x,z)=>body(d,x,z,ME.y-d.group.position.y,.3),
+ edifici:D=>{let i=D.length;while(i&&D[i-1].mt)i--;return i;},tocca(d,o,p,pad){const X=p.x-o.x,Z=p.z-o.zz;if(Math.abs(d.x-X)>d.mt.X+1||Math.abs(d.z-Z)>d.mt.Z+1)return null;const q=OWC.px(d,o);return inP(q,p.x,p.y,p.z,pad||.4)?q:null;},solid,forme,santi:()=>holy(),testo:enc,centro:s=>dec(s).O,began,now,tick,clear,ins,out,hear,kept,hit,sotto,cut:cutM,slice,dice,floor,top:topH,push,inP,near:(d,p,r)=>{if(!nearB(d,p.x,p.z,r)||dist(d,p)>=r)return false;near_=[d.mt,r,T];return true;},dist,KM,MX,posti,names,rnd,col:(d,x,z)=>body(d,x,z,ME.y-d.group.position.y,.3),
  // il caso uguale per tutte le pagine dentro un lancio: const r=MT.caso(k); r() fra 0 e 1
  caso:k=>rnd((now()||{id:'x'}).id+'/'+(k||0)),
  test:{lista:()=>[...names.values()].filter(d=>d.mt).map(d=>({nome:d.mt.name,mat:d.mt.mat,x:+d.x.toFixed(2),y:+d.group.position.y.toFixed(2),z:+d.z.toFixed(2),h:+d.h.toFixed(2),r:+d.r.toFixed(2),R:+d.mt.R.toFixed(2),hp:d.mt.hp,tri:d.mt.n,vol:+d.mt.vol.toFixed(2),lettere:(d.mt.def||'').length,mio:d.mt.own,terra:d.mt.z,vivo:d.alive})),
@@ -4042,7 +4045,7 @@ const rockG=new THREE.DodecahedronGeometry(.62,0);
 function pitIn(x,z){if(dropAt(x,z)>.3)return true;for(const p of pits)if(Math.hypot(x-p.x,z-p.z)<p.r*1.6)return true;return false;}
 function pitAt(x,z){for(const p of pits)if(Math.hypot(x-p.x,z-p.z)<p.r*1.05)return p;return null;}
 function dropPit(p){pits.splice(pits.indexOf(p),1);scene.remove(p.g);p.g.traverse(o=>{if(o.geometry&&o.geometry!==rockG)o.geometry.dispose();});}
-const qHash=(x,z,i)=>Math.abs(Math.sin(Math.round(x/9)*1.7+Math.round(z/9)*2.3+i*12.9)*437.5)%1;
+let pitO=null;const qHash=(x,z,i)=>{if(pitO){x-=pitO[0];z-=pitO[1];}return Math.abs(Math.sin(Math.round(x/9)*1.7+Math.round(z/9)*2.3+i*12.9)*437.5)%1;};
 function makePit(cx,cz,r,fX,fZ){return SM.dice(1,()=>makePit_(cx,cz,r,fX,fZ));}
 function makePit_(cx,cz,r,fX,fZ){
  if(UW.on&&lvOf(P.y)===1){BRK.hit(cx,cz,r,12);return;}
@@ -4053,7 +4056,7 @@ function makePit_(cx,cz,r,fX,fZ){
  const RM=r*1.7,i0=Math.max(0,Math.floor((cx-RM+S/2)/ST)),i1=Math.min(N,Math.ceil((cx+RM+S/2)/ST)),j0=Math.max(0,Math.floor((cz-RM+S/2)/ST)),j1=Math.min(N,Math.ceil((cz+RM+S/2)/ST));
  const Pa=gGeo.attributes.position,C=gGeo.attributes.color,set=standing(cx-RM,cx+RM,cz-RM,cz+RM);
  for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*(N+1)+i,x=-S/2+i*ST,z=-S/2+j*ST,dx=x-cx,dz=z-cz,d=Math.hypot(dx,dz),a=Math.atan2(dz,dx),q=d/rn(a);if(q>1.55||gDeep[k]<=0)continue;
-  const rnd=Math.abs(Math.sin(i*12.9+j*78.2)*437.5)%1;let mixT=0;
+  const rnd=Math.abs(Math.sin((pitO?i-pitO[2]:i)*12.9+(pitO?j-pitO[3]:j)*78.2)*437.5)%1;let mixT=0;
   if(q<1){const g0=Math.max(0,gDrop[k]),dd=Math.min(digMax(k,x,z),Math.max(gDrop[k]+Math.max(0,gBase[k]-gDrop[k]-lowR+dep)*sm(1,.76,q)+rnd*.7,BF.on||g0<2?0:g0+dep*.55*sm(1,.5,q)));if(dd>gDrop[k])gDrop[k]=dd;mixT=1;}
   else{const da=Math.abs(Math.atan2(Math.sin(a-aw),Math.cos(a-aw))),far=((dx*fX+dz*fZ)/d+1)/2,up=(1.5+rnd*1.7)*sm(1.55,1.1,q)*sm(.12,.34,da)*lerp(.12,1,far);if(gDrop[k]<=.2)gDrop[k]=Math.min(gDrop[k],-up);mixT=sm(1.55,1.22,q)*(.55+rnd*.45);}
   Pa.array[k*3+1]=gBase[k]-gDrop[k];
@@ -4127,7 +4130,7 @@ const QS={
   v.nz(N,'lowpass',62,50,.8,e(.62*k),4.35);v.nz(N,'bandpass',92,76,1,e(.85*k),4.35,.83);v.nz(N,'bandpass',190,150,.7,e(.82*k),4.35,1.13);v.nz(N,'bandpass',420,300,.6,e(.3*k,.3),4.35,.91);v.nz(N,'bandpass',1500,900,.4,e(.17*k,.4),4.35);v.nz(N,'bandpass',4200,2400,.9,[[0,0],[.3,.12*k],[1.2,.14*k],[2.2,.07*k],[4,0]],4.1,1.21);return v;}};
 function qSay(n,k){if(muted||!ac()||!MG)return null;return QS[n](AC,MG,NBUF,AC.currentTime+.005,k);}
 function startQuake(){
- Q.ph='pull';Q.t=0;Q.k=0;Q.go=false;if(OWC.is()){Q.x=r2(P.x+OWC.ox())-OWC.ox();Q.z=r2(P.z+OWC.oz())-OWC.oz();Q.yaw=r2(P.yaw);}else{Q.x=P.x;Q.z=P.z;Q.yaw=P.yaw;}Q.f.set(-Math.sin(Q.yaw),0,-Math.cos(Q.yaw));Q.fp=fp;Q.fl=0;if(fp){fp=false;applyView();}
+ Q.ph='pull';Q.t=0;Q.k=0;Q.kr=0;Q.go=false;if(OWC.is()){Q.x=r2(P.x+OWC.ox())-OWC.ox();Q.z=r2(P.z+OWC.oz())-OWC.oz();Q.yaw=r2(P.yaw);}else{Q.x=P.x;Q.z=P.z;Q.yaw=P.yaw;}Q.f.set(-Math.sin(Q.yaw),0,-Math.cos(Q.yaw));Q.fp=fp;Q.fl=0;if(fp){fp=false;applyView();}
  qU.uQ.value.set(P.x,P.z,Q.f.x,Q.f.z);buildCracks();crk.visible=true;crk.rotation.y=P.yaw;
  const d=62,b=baseH(P.x,P.z);rift.position.set(P.x+Q.f.x*d,b+43,P.z+Q.f.z*d);rift.rotation.y=P.yaw;rift.visible=true;riftU.uR.value=riftU.uW.value=0;
  Q.st=0;Q.sp=0;Q.snd=qSay('hold');
@@ -4144,7 +4147,7 @@ function updateQuake(dt){
   Q.fl+=dt*(10+28*Q.k);while(Q.fl>1){Q.fl--;const f=R(3,64),l=R(-42,42),x=Q.x+Q.f.x*f-Q.f.z*l,z=Q.z+Q.f.z*f+Q.f.x*l,y=worldH(x,z)+qRise(x,z);chunk(V3(x,y,z),Math.random()<.6?0x6b4a2f:0x5c9a35,R(.12,.6),V3(R(-.6,.6),R(1.5,6),R(-.6,.6)),{rock:true,hov:99});}
   if(Q.go&&Q.t>.9){Q.ph='snap';Q.t=0;Q.amp=qU.uQA.value;Q.w=riftU.uW.value;Q.hit=false;if(Q.snd)Q.snd.stop(.2);Q.snd=null;sfx('whoosh');}
  }else{
-  qU.uQA.value=Q.amp*(1-sm(0,.16,Q.t));if(Q.t>=.16&&!Q.hit){Q.hit=true;qU.uQA.value=0;bendThings();const v=RVLND.vi;RVLND.vi=1;try{quakeHit();}finally{RVLND.vi=v;}}
+  qU.uQA.value=Q.amp*(1-sm(0,.16,Q.t));if(Q.t>=.16&&!Q.hit){Q.hit=true;qU.uQA.value=0;bendThings();if(Q.kr)Q.k=Q.kr;const v=RVLND.vi;RVLND.vi=1;try{quakeHit();}finally{RVLND.vi=v;}}
   riftU.uW.value=Q.w*(1-sm(.5,3,Q.t));
   if(Q.t>.75&&Q.fp){fp=true;Q.fp=false;applyView();}
   if(Q.t>3){Q.ph='';rift.visible=false;crk.visible=false;riftU.uW.value=0;cd[4]=CDMAX[4];return;}
@@ -13161,7 +13164,7 @@ const abLit=(d,g,mt)=>{const m=new THREE.Mesh(g.done(),mt||abGl());m.userData.ns
 function abLand(x,z,r,f){const V=gGeo.attributes.pv.array,C=gGeo.attributes.color.array,L=[],n=Math.ceil(r/ST),i0=Math.round((x+S/2)/ST),j0=Math.round((z+S/2)/ST),a=[Math.max(1,i0-n),Math.min(N-1,i0+n),Math.max(1,j0-n),Math.min(N-1,j0+n)],D=dest.filter(d=>!d.fixed&&!d.deck&&Math.hypot(d.x-x,d.z-z)<r).map(d=>[d,landH(d.x,d.z)]);
  for(let j=a[2];j<=a[3];j++)for(let i=a[0];i<=a[1];i++){const k=j*(N+1)+i,X=i*ST-S/2,Z=j*ST-S/2;if(Math.hypot(X-x,Z-z)>r)continue;const h=gBase[k]-gDrop[k],q=f(X,Z,h);if(q){if(q.y!==undefined){let b=gBase[k];if(q.lo)for(let e=0;e<49;e++)b=Math.max(b,baseH(X+(e%7-3)*.6,Z+((e/7|0)-3)*.6)+2);gDrop[k]=b-q.y;gPos[k*3+1]=q.v??q.y;if(q.v===undefined&&Math.abs(q.y-h)>.4)gGrass[k]=0;}else if(q.v!==undefined)gPos[k*3+1]=q.v;if(q.no){gPave[k]=gP0[k]=V[k]=2;gGrass[k]=0;}if(q.c)for(let e=0;e<3;e++)C[k*3+e]=gColB[k*3+e]=gC0[k*3+e]=q.c[e];gDeep[k]=0;}L.push([k,i,j,gDrop[k],gPos[k*3+1],V[k],q&&1]);}
  touch(a[0],a[1],a[2],a[3]);for(const[d,h]of D){const e=landH(d.x,d.z)-h;if(Math.abs(e)>.02){d.y0+=e;d.group.position.y+=e;d.home.y+=e;}}
- let t=0;anims.push(()=>{if(++t%15)return;const V=gGeo.attributes.pv.array;for(const q of L){const k=q[0];if(!q[6]||Math.abs(gDrop[k]-q[3])<.02&&Math.abs(gPos[k*3+1]-q[4])<.02&&(V[k]===q[5]||V[k]===2))continue;gDrop[k]=q[3];gPos[k*3+1]=q[4];if(V[k]!==2)V[k]=q[5];touch(q[1],q[1],q[2],q[2]);}});return L;}
+ let t=0;anims.push(Object.assign((dt,ora)=>{if(!ora&&++t%15)return;const V=gGeo.attributes.pv.array;for(const q of L){const k=q[0];if(!q[6]||Math.abs(gDrop[k]-q[3])<.02&&Math.abs(gPos[k*3+1]-q[4])<.02&&(V[k]===q[5]||V[k]===2))continue;gDrop[k]=q[3];gPos[k*3+1]=q[4];if(V[k]!==2)V[k]=q[5];touch(q[1],q[1],q[2],q[2]);}},{rit:1}));return L;}
 // on foot: y0 and by stand 5.5 m under the floor, because the core takes whoever is within 9 m of them. So who walks on the street or on the hill above is left alone
 // from the place of a way to its own measures: Z goes in, X to the side
 const abFr=(x,z,ry)=>{const s=Math.sin(ry),c=Math.cos(ry);return{s,c,W:(a,b)=>[x+a*c+b*s,z-a*s+b*c],L:(X,Z)=>[(X-x)*c-(Z-z)*s,(X-x)*s+(Z-z)*c]};};
@@ -15045,7 +15048,8 @@ const RVLND={W:[],L:[],F:[],K:{},R:{},v:{},e:-1,tw:0,g:null,IX:null,gT:null,gS:n
   let n=0;const C=gGeo.attributes.color.array,V=gGeo.attributes.pv.array;for(let j=j0;j<=j1&&!n;j++)for(let i=i0;i<=i1;i++){const k=j*(N+1)+i;if(gDrop[k]||gBase[k]!==gB0[k]){n=1;break;}}if(!n)return;
   for(const q of pits.slice())if(Math.max(Math.abs(q.x-X0),Math.abs(q.z-Z0))-OWHF<W)dropPit(q);const set=standing(Y(i0),Y(i1),Y(j0),Y(j1));
   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*(N+1)+i,d=Math.max(Math.abs(Y(i)-X0),Math.abs(Y(j)-Z0))-OWHF;if(d>=W||!gDrop[k]&&gBase[k]===gB0[k])continue;const w=sm(0,1,Math.max(0,d)/W);gDrop[k]*=w;gBase[k]=gB0[k]+(gBase[k]-gB0[k])*w;gPos[k*3+1]=gBase[k]-gDrop[k];for(let v=0;v<3;v++){const t=k*3+v;C[t]=lerp(gC0[t],C[t],w);gColB[t]=lerp(gC0[t],gColB[t],w);}if(w<.5){V[k]=gPave[k]=gP0[k];}if(gWet[k]&&gB0[k]>=-.9&&gPos[k*3+1]>-.9)gWet[k]=0;}
-  touch(i0,i1,j0,j1);set();},
+  touch(i0,i1,j0,j1);set();RVLND.rit();},
+ rit(){if(MND.open)for(const f of anims)if(f.rit)f(0,1);},
  clean(q){delete RVLND.dg[q];RVLND.gt[q]=T;for(const e of rvK.slice())if(e.q!==undefined)RVLND.part(e);for(let i=rvK.length;i--;)if(rvK[i].q===q)rvDrop(rvK.splice(i,1)[0]);RVLND.v[q]=(RVLND.v[q]||0)+1;for(const g of RVLND.K[q]||[])rvDrop({g});delete RVLND.K[q];delete RVLND.R[q];RVLND.F=RVLND.F.filter(e=>e[1]!==q);
   const z=OWZ[q],e=OWHF/ST;for(const b of OWZ)if(b.r&&!b.solo&&b!==z&&Math.abs(b.cx-z.cx)<2&&Math.abs(b.cz-z.cz)<2){MND.copy(b,z,N/2-e+1,N/2+e-1,N/2-e+1,N/2+e-1);MND.copy(z,b,N/2-e,N/2+e,N/2-e,N/2+e);}
   RVLND.old(q);},
@@ -15059,8 +15063,8 @@ const RVLND={W:[],L:[],F:[],K:{},R:{},v:{},e:-1,tw:0,g:null,IX:null,gT:null,gS:n
  // the point 133 turns to: rounded as the net sends it, kept in the coordinates of the world
  am:null,aim(a,on){RVLND.am=null;if(!on)return;a.s='f';RVLND.am=[r2(a.x+OWC.ox()),r2(a.y),r2(a.z+OWC.oz())];},
  mira(q){if(!OWC.is())return q.foe||q.boss?liveP(q):null;if(CX){const a=CX.aimP;return a&&a.f?V3(a.x,a.y,a.z):null;}const m=RVLND.am;return m?V3(m[0]-OWC.ox(),m[1],m[2]-OWC.oz()):null;},
- edge(q){const n=OWZ[q],W=N+1,K=OWCL/ST,E=OWHF/ST;for(const b of OWZ){const s=b.r;if(!s||b.solo||b===n||Math.abs(b.cx-n.cx)>1||Math.abs(b.cz-n.cz)>1||s.gDrop===mnS.d)continue;const si=(n.cx-b.cx)*K,sj=(n.cz-b.cz)*K,i0=Math.max(N/2-E,si+1),i1=Math.min(N/2+E,N+si-1),j0=Math.max(N/2-E,sj+1),j1=Math.min(N/2+E,N+sj-1);let d=null,L;
-   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*W+i;if(Math.abs(s.gDrop[k])<1e-4)continue;if(!d){if(n.r.gDrop===mnS.d||!n.tch)MND.mine(n);n.tch=n.dug=1;d=n.r;const A=s.gGeo.attributes,B=d.gGeo.attributes;L=[[s.gBase,d.gBase,1],[s.gDrop,d.gDrop,1],[s.gPave,d.gPave,1],[s.gGrass,d.gGrass,1],[A.pv.array,B.pv.array,1],[s.gColB,d.gColB,3],[A.normal.array,B.normal.array,3],[A.color.array,B.color.array,3]];}
+ edge(q){const n=OWZ[q],W=N+1,K=OWCL/ST,E=OWHF/ST;for(const b of OWZ){const s=b.r;if(!s||b.solo||b===n||Math.abs(b.cx-n.cx)>1||Math.abs(b.cz-n.cz)>1||s.gDrop===mnS.d&&s.gB0===s.gBase)continue;const si=(n.cx-b.cx)*K,sj=(n.cz-b.cz)*K,i0=Math.max(N/2-E,si+1),i1=Math.min(N/2+E,N+si-1),j0=Math.max(N/2-E,sj+1),j1=Math.min(N/2+E,N+sj-1);let d=null,L;
+   for(let j=j0;j<=j1;j++)for(let i=i0;i<=i1;i++){const k=j*W+i;/* a hill that was cut has a new base and no hole */if(Math.abs(s.gDrop[k])<1e-4&&s.gBase[k]===s.gB0[k])continue;if(!d){if(n.r.gDrop===mnS.d||!n.tch)MND.mine(n);n.tch=n.dug=1;d=n.r;const c=(k,a)=>{const v=mnF(k);v.set(a);return v;};if(d.gB0===d.gBase)d.gB0=c(1,d.gBase);if(d.gC0===d.gColB)d.gC0=c(3,d.gColB);if(d.gP0===d.gPave)d.gP0=c(1,d.gPave);const A=s.gGeo.attributes,B=d.gGeo.attributes;L=[[s.gBase,d.gBase,1],[s.gDrop,d.gDrop,1],[s.gPave,d.gPave,1],[s.gGrass,d.gGrass,1],[A.pv.array,B.pv.array,1],[s.gColB,d.gColB,3],[A.normal.array,B.normal.array,3],[A.color.array,B.color.array,3]];}
     const t=(j-sj)*W+i-si;for(const[x,y,c]of L)for(let e=0;e<c;e++)y[t*c+e]=x[k*c+e];d.gPos[t*3+1]=s.gPos[k*3+1];}}},
  born(q){const o=OWZ[q],R=RVLND.R[q],K=RVLND.K[q];if(R&&R.length){const c=CX;RVLND.as(q,()=>{for(let i=0;i<R.length;){const g=[];for(const t=R[i].t;i<R.length&&R[i].t===t;i++)g.push(RVLND.cells(RVLND.g0,R[i]));for(const e of g)e.step(1);}});CX=c;}if(K){delete RVLND.K[q];for(const g of K)RVLND.give(q,g);}},
  stop(){RVLND.W=[];RVLND.L=[];RVLND.F=[];RVLND.R={};for(const q in RVLND.K)for(const g of RVLND.K[q])rvDrop({g});RVLND.K={};RVLND.v={};RVLND.dg={};RVLND.gt={};for(let i=rvK.length;i--;)if(rvK[i].q!==undefined)rvDrop(rvK.splice(i,1)[0]);},
@@ -15089,17 +15093,20 @@ const CUTW={Q:[],R:{},o:null,ms:0,on:()=>MND.open&&MND.ready&&!MND.bu&&!BF.on&&!
  land(B,ray,fh){if(!MND.open){cutLand(B,ray,fh);return;}if(B.zi!==MND.zi){const a=OWZ[B.zi],x=(a.cx-MND.z.cx)*OWCL,z=(a.cz-MND.z.cz)*OWCL;B=Object.assign({},B,{E:V3(B.E.x+x,B.E.y,B.E.z+z),P:{x:B.P.x+x,y:B.P.y,z:B.P.z+z}});}CUTW.o=B.P;CUTW.F=[];try{cutLand(B,ray,fh);CUTW.dig();}finally{CUTW.o=CUTW.F=null;}},
  // a piece of furrow, dug by the land it lies in. The pieces do not add up where they overlap (gS = 0): two pages may dig them in a different order; and they wait for the whole line to be read, so that a piece already dug does not move the next one
  dig(){const F=CUTW.F;CUTW.F=null;for(const f of F||[])CUTW.furrow(...f);},
- furrow(a,b,c,d){if(CUTW.F){CUTW.F.push([a,b,c,d]);return;}const q=MND.open&&MND.ready&&!BF.on?RVLND.at((a+c)/2,(b+d)/2):-1,o=OWZ[q];if(!o||!o.r){carve(a,b,c,d,.9,.55);return;}const me=q===MND.zi,X=me?0:o.x,Z=me?0:o.zz,g=(v,e)=>clamp(Math.round((v+e+S/2)/ST),0,N),f=()=>{for(let j=g(Math.min(b,d)-Z,-4);j<=g(Math.max(b,d)-Z,4);j++)for(let i=g(Math.min(a,c)-X,-4);i<=g(Math.max(a,c)-X,4);i++){const k=j*(N+1)+i;gT[k]=T;gS[k]=0;}carve(a-X,b-Z,c-X,d-Z,.9,.55);};if(me)f();else RVLND.put(q,f);},
+ furrow(a,b,c,d){if(CUTW.F){CUTW.F.push([a,b,c,d]);return;}const q=MND.open&&MND.ready&&!BF.on?RVLND.at((a+c)/2,(b+d)/2):-1,o=OWZ[q];if(!o){carve(a,b,c,d,.9,.55);return;}const me=q===MND.zi||!o.r,X=me?0:o.x,Z=me?0:o.zz,f=()=>CUTW.seg(a-X,b-Z,c-X,d-Z);if(me)f();else RVLND.put(q,f);},
+ seg(a,b,c,d){const g=(v,e)=>clamp(Math.round((v+e+S/2)/ST),0,N);for(let j=g(Math.min(b,d),-4);j<=g(Math.max(b,d),4);j++)for(let i=g(Math.min(a,c),-4);i<=g(Math.max(a,c),4);i++){const k=j*(N+1)+i;gT[k]=T;gS[k]=0;}carve(a,b,c,d,.9,.55);},
+ // the furrow of a cut remembered, in a land made only now: before the cut, as where it was seen
+ refu(q,s){const o=OWZ[q],a=OWZ[s.zi],X=(o.cx-a.cx)*OWCL,Z=(o.cz-a.cz)*OWCL,L=(s.fu||[]).filter(f=>Math.abs((f[0]+f[2])/2-X)<=OWHF&&Math.abs((f[1]+f[3])/2-Z)<=OWHF);if(L.length)RVLND.as(q,()=>{for(const f of L)CUTW.seg(f[0]-X,f[1]-Z,f[2]-X,f[3]-Z);});},
  // the points of land q that stand higher than the cut: [place in the grid, height left]. pe: what is waiting to be cut there
  cells(q,s,pe,f){const o=OWZ[q],a=OWZ[s.zi],W=N+1,ox=(o.cx-a.cx)*OWCL-S/2,oz=(o.cz-a.cz)*OWCL-S/2,B=q===MND.zi?gBase:o.r.gBase,G=q===MND.zi?gDrop:o.r.gDrop,K=[],V=[],E=OWHF/ST,e0=N/2-E,e1=N/2+E,
    i0=Math.max(0,Math.floor((s.px-s.D-ox)/ST)),i1=Math.min(N,Math.ceil((s.px+s.D-ox)/ST)),j0=Math.max(0,Math.floor((s.pz-s.D-oz)/ST)),j1=Math.min(N,Math.ceil((s.pz+s.D-oz)/ST)),D2=s.D*s.D,d2=s.d0*s.d0,up=s.y+s.top,far=s.d0>50,
-   nb=[-1,0,1].map(z=>[-1,0,1].map(x=>{const b=(x||z)&&MND.sq(o.cx+x,o.cz+z);return!!(b&&b.r);})),b=[1e9,-1,1e9,-1],C=s.C;
+   nb=[-1,0,1].map(z=>[-1,0,1].map(x=>{const b=(x||z)&&MND.sq(o.cx+x,o.cz+z);return!!(b&&b.r);})),ow=[-1,0,1].map(z=>[-1,0,1].map(x=>(x||z)&&MND.sq(o.cx+x,o.cz+z)?1:0)),b=[1e9,-1,1e9,-1],C=s.C;
   for(let j=j0;j<=j1;j++){const nj=j<e0?0:j>e1?2:1,z=oz+j*ST,dz=z-s.pz;for(let i=i0;i<=i1;i++){const k=j*W+i;let h=B[k]-G[k];if(pe&&pe[k]<h)h=pe[k];if(h<s.lo+.12||h>up||nb[nj][i<e0?0:i>e1?2:1])continue;const x=ox+i*ST,dx=x-s.px,e=dx*dx+dz*dz;if(e<d2||e>D2)continue;const d=Math.sqrt(e);if((dx*s.fX+dz*s.fZ)/d<s.cone)continue;
-    let Y=s.yf?s.yf(x,z):s.y,u=far?1-sm(195,222,Math.hypot(i*ST-S/2,j*ST-S/2)):0;for(const c of C)u=Math.max(u,1-sm(38,50,Math.hypot(x-c[0],z-c[1])));Y=Math.fround(Y+60*u);if(h<Y+.12)continue;K.push(k);V.push(Y);if(i<b[0])b[0]=i;if(i>b[1])b[1]=i;if(j<b[2])b[2]=j;if(j>b[3])b[3]=j;if(f)f(k,x,h,z,Y,Math.round(ox/ST)+i,Math.round(oz/ST)+j);}}
+    let Y=s.yf?s.yf(x,z):s.y,ni=i<e0?0:i>e1?2:1,w_=ow[nj][ni]*OWCL,/* how far from the middle of the land the point belongs to, also when that land is not here */u=far?1-sm(195,222,Math.hypot(i*ST-S/2-(ni-1)*w_,j*ST-S/2-(nj-1)*w_)):0;for(const c of C)u=Math.max(u,1-sm(38,50,Math.hypot(x-c[0],z-c[1])));Y=Math.fround(Y+60*u);if(h<Y+.12)continue;K.push(k);V.push(Y);if(i<b[0])b[0]=i;if(i>b[1])b[1]=i;if(j<b[2])b[2]=j;if(j>b[3])b[3]=j;if(f)f(k,x,h,z,Y,Math.round(ox/ST)+i,Math.round(oz/ST)+j);}}
   return K.length?{K,V,b}:null;},
- go(y,fX,fZ,sx,sz,d0,D,top,go,cone,yf){const t0=performance.now(),p=CUTW.o||{x:r2(P.x+OWC.ox())-OWC.ox(),z:r2(P.z+OWC.oz())-OWC.oz()},a=MND.z;CUTW.dig();if(RVLND.W.length)RVLND.run();if(!yf){const w=r2(P.yaw);fX=-Math.sin(w);fZ=-Math.cos(w);y=r2(y);}
+ go(y,fX,fZ,sx,sz,d0,D,top,go,cone,yf){const t0=performance.now(),p=CUTW.o||{x:r2(P.x+OWC.ox())-OWC.ox(),z:r2(P.z+OWC.oz())-OWC.oz()},a=MND.z,fu=CUTW.F;CUTW.dig();if(RVLND.W.length)RVLND.run();if(!yf){const w=r2(P.yaw);fX=-Math.sin(w);fZ=-Math.cos(w);y=r2(y);}
   const s={y,fX,fZ,d0,D,top,cone,yf,px:p.x,pz:p.z,zi:MND.zi,lo:yf?d0>50?7.5:-1e9:y,z:[],C:OWZ.filter(o=>!o.solo&&o.m0&&o.m0.castle).map(o=>[(o.cx-a.cx)*OWCL+o.m0.castle.x,(o.cz-a.cz)*OWCL+o.m0.castle.z]).filter(c=>Math.hypot(c[0]-p.x,c[1]-p.z)<D+52)};
-  const pos=[],col=[],id=new Map(),L=[];let n=0,lw=1e9;for(const q of CUTW.near(s)){const o=OWZ[q];if(MND.keep<9){const R=CUTW.R[q]=CUTW.R[q]||[];R.push(Object.assign({},s,{z:[]}));if(R.length>12)R.shift();}if(!o.r)continue;
+  const pos=[],col=[],id=new Map(),L=[];let n=0,lw=1e9;for(const q of CUTW.near(s)){const o=OWZ[q];if(MND.keep<9){const R=CUTW.R[q]=CUTW.R[q]||[];R.push(Object.assign({},s,{z:[],fu}));if(R.length>12)R.shift();}if(!o.r)continue;
    let pe=null;for(const e of CUTW.Q)if(e.q===q){pe=pe||new Float32Array(NV).fill(1e9);e.l.K.forEach((k,i)=>{pe[k]=Math.min(pe[k],e.l.V[i]);});}const A=(q===MND.zi?gGeo:o.r.gGeo).attributes.color.array;
    const l=CUTW.cells(q,s,pe,(k,x,h,z,Y,gi,gj)=>{const w=(gj+4096)*8192+gi+4096;if(id.has(w))return;id.set(w,pos.length/3);pos.push(x,h,z);col.push(A[k*3],A[k*3+1],A[k*3+2]);if(Y<lw)lw=Y;});if(l){n+=l.K.length;L.push({q,l,v:RVLND.v[q]||0,z:[]});}}
   if(n<20)return 0;const ix=[];for(const[w,A]of id){const b=id.get(w+1),c=id.get(w+8192),d=id.get(w+8193);if(b!==undefined&&c!==undefined&&d!==undefined)ix.push(A,c,b,b,c,d);}
@@ -15121,7 +15128,10 @@ const CUTW={Q:[],R:{},o:null,ms:0,on:()=>MND.open&&MND.ready&&!MND.bu&&!BF.on&&!
  RVLND.held=q=>CUTW.Q.some(e=>e.q===q)||h(q);
  // a land made new forgets its cuts; those of the lands beside come up to it with a slope, as its holes do
  RVLND.old=function(p,no){delete CUTW.R[p];CUTW.Q=CUTW.Q.filter(e=>e.q!==p);for(const e of CUTW.Q)e.z.push(p);for(const q in CUTW.R)for(const s of CUTW.R[q])if(!s.z.includes(p))s.z.push(p);o.call(RVLND,p,no);};
- RVLND.born=function(q){b.call(RVLND,q);for(const s of CUTW.R[q]||[]){const l=CUTW.cells(q,s);if(l)CUTW.cut(q,[{q,l,z:[]}]);for(const p of s.z)if(Math.abs(OWZ[p].cx-OWZ[q].cx)<2&&Math.abs(OWZ[p].cz-OWZ[q].cz)<2)RVLND.as(q,()=>RVLND.sew(p));}};}
+ RVLND.born=function(q){b.call(RVLND,q);for(const s of CUTW.R[q]||[]){CUTW.refu(q,s);const l=CUTW.cells(q,s);if(l)CUTW.cut(q,[{q,l,z:[]}]);for(const p of s.z)if(Math.abs(OWZ[p].cx-OWZ[q].cx)<2&&Math.abs(OWZ[p].cz-OWZ[q].cz)<2)RVLND.as(q,()=>RVLND.sew(p));}};}
+{const S_=OWSEG,f=S_.fall,o=S_.off,b=OWC.bar;OWC.bar=function(d,q){d.bo=T;b.call(OWC,d,q);};
+ const cr=(q,d)=>{if(!d.boom||!d.alive||d.bo===T||!CO.on||!MND.on||!MND.ready||MND.bu||going||T<=S_.q0||d.lv||lvOf(ME.y)||OWZ[q].solo&&q!==MND.zi)return;d.bo=T;const x=d.x,z=d.z,y=d.group.position.y+.3,g=OWC.tr&&OWC.tr.got[q],w=()=>{if(g&&dropAt(x,z)>.3)return;const l=landH(x,z);if(y-l>6.6||y<l-5)return;carve(x,z,x,z,5.28,clamp((6.6-1.6)*.3,.35,3));carve(x,z,x,z,3.3,.55);scorch(x,z,5.4);};RVLND.dg[q]=1;if(q===MND.zi)w();else RVLND.put(q,w);};
+ S_.fall=function(q,d){cr(q,d);return f.call(S_,q,d);};S_.off=function(q,d){cr(q,d);return o.call(S_,q,d);};}
 // a chasm (4) is made by the land its middle lies in, with that land's own grid: the same on every page, whoever stands where.
 // the land beyond my own ground, as it is; where nothing is built, as it was drawn
 OWC.land=(x,z)=>{const a=MND.z,h=RVLND.far(x,z,(r,X,Z)=>gridAt(r.gBase,X,Z)-gridAt(r.gDrop,X,Z));return h===undefined?owH(x+a.cx*OWCL,z+a.cz*OWCL):h;};
@@ -15140,9 +15150,9 @@ OWC.land=(x,z)=>{const a=MND.z,h=RVLND.far(x,z,(r,X,Z)=>gridAt(r.gBase,X,Z)-grid
  const cr1=cq1Crater;cq1Crater=function(c,bo,f,k,sd){if(!sd||!MND.open)return cr1(c,bo,f,k);const h=[sd[0]-rvx(c.x),sd[1]-rvz(c.z)],w=g=>(...a)=>{const o=RVLND.sh;RVLND.sh=h;try{return g(...a);}finally{RVLND.sh=o;}},l=w(cr1)(c,bo,f,k);return l&&l.map(w);};
  {const cv=carve,sc=scorch;carve=function(a,b,c,d,w,h){if(!RVLND.dig((a+c)/2,(b+d)/2,Math.max(w*1.15,h*3,2),(X,Z)=>cv(a-X,b-Z,c-X,d-Z,w,h)))cv(a,b,c,d,w,h);};
   scorch=function(x,z,r,c){if(!RVLND.dig(x,z,r,(X,Z)=>sc(x-X,z-Z,r,c)))sc(x,z,r,c);};}
- {const pt=makePit;makePit=function(x,z,r,a,b){const q=MND.open&&MND.ready&&!BF.on&&!lvOf(P.y)?RVLND.at(x,z):-1,o=OWZ[q];if(!o||!o.r){pt(x,z,r,a,b);return;}const X=o.x,Z=o.zz,f=()=>SM.dice(1,()=>makePit_(x-X,z-Z,r,a,b));RVLND.dg[q]=1;if(q===MND.zi){f();return;}RVLND.run();RVLND.as(q,()=>{f();for(const p of pits)if(p.g.parent===scene)bGroup.add(p.g);});if(!RVLND.held(q))MND.cool(o);};}
+ {const pt=makePit;makePit=function(x,z,r,a,b){const q=MND.open&&MND.ready&&!BF.on&&!lvOf(P.y)?RVLND.at(x,z):-1,o=OWZ[q];if(!o){pt(x,z,r,a,b);return;}if(!o.r){const u=(o.cx-MND.z.cx)*OWCL,v=(o.cz-MND.z.cz)*OWCL;pitO=[u,v,Math.round(u/ST),Math.round(v/ST)];try{SM.dice(1,()=>makePit_(x,z,r,a,b));}finally{pitO=null;}return;}const X=o.x,Z=o.zz,f=()=>SM.dice(1,()=>makePit_(x-X,z-Z,r,a,b));RVLND.dg[q]=1;if(q===MND.zi){f();return;}RVLND.run();RVLND.as(q,()=>{f();for(const p of pits)if(p.g.parent===scene)bGroup.add(p.g);});if(!RVLND.held(q))MND.cool(o);};}
  rvClear=function(){if(MND.open)for(const e of rvK.slice())if(e.q!==undefined&&!(MND.bu&&laNata(e.g)))RVLND.part(e);c();};
- resetGround=function(){rg();if(MND.open&&MND.ready&&!MND.bu){const p=MND.zi,a=OWZ[p];RVLND.clean(p);if(!a.solo)OWZ.forEach((o,q)=>{if(q!==p&&o.r&&!o.solo&&Math.abs(o.cx-a.cx)<2&&Math.abs(o.cz-a.cz)<2)RVLND.put(q,()=>RVLND.sew(p));});}};
+ resetGround=function(){rg();if(MND.open&&MND.ready&&!MND.bu){const p=MND.zi,a=OWZ[p];RVLND.clean(p);RVLND.rit();if(!a.solo)OWZ.forEach((o,q)=>{if(q!==p&&o.r&&!o.solo&&Math.abs(o.cx-a.cx)<2&&Math.abs(o.cz-a.cz)<2)RVLND.put(q,()=>RVLND.sew(p));});}};
  // the rough holes a mate tells (gd, ou) are not listened to while the land is breaking here, nor just after it was made new
  const uh=UW.hear;UW.hear=function(q){if(MND.on&&q.length>2&&q[2]!==OWSEG.l(MND.zi).v)return;if(MND.open&&Math.abs(T-(RVLND.gt[MND.zi]??-99))<4)return;uh.call(UW,q);};
  // a land where nothing fell but the ground is broken is not whole: it has to be made new when a mate says so
@@ -15161,7 +15171,7 @@ OWC.land=(x,z)=>{const a=MND.z,h=RVLND.far(x,z,(r,X,Z)=>gridAt(r.gBase,X,Z)-grid
    Who asks says each time from where to go on: whoever gives keeps nothing in mind, and if he leaves another one is asked. The sign counts how many times that land and those beside were made new: a piece of a ground of before is thrown away.
    A piece never fills a hole: a blow that falls while the pieces come stays as it is */
 const OWT={C:{},N:new Map(),got:{},S:{},rq:null,gv:null,no:{},t:0,k:0,n:0,st:{by:0,mx:0,pz:0},
- L:q=>OWSEG.L[q]||{v:0,lv:0},R:q=>q===MND.zi?{gDrop,gColB,gPave,gGeo}:OWSEG.D(q)?OWZ[q].r:null,
+ L:q=>OWSEG.L[q]||{v:0,lv:0},R:q=>q===MND.zi?{gDrop,gColB,gPave,gGeo,gBase,gB0}:OWSEG.D(q)?OWZ[q].r:null,
  sg(q){const a=OWZ[q];let s=OWT.L(q).v;if(!a.solo)OWZ.forEach((b,p)=>{if(p!==q&&!b.solo&&Math.abs(b.cx-a.cx)<2&&Math.abs(b.cz-a.cz)<2)s+=OWT.L(p).v*64;});return s;},
  // nothing is breaking there now, and nobody is making it new
  calm(q){const g=T-(RVLND.gt[q]??-99),l=OWT.L(q),f=T-(l.ft??-99);return l.lv===l.v&&!(g>=0&&g<3)&&!(f>=0&&f<3)&&!RVLND.held(q);},
@@ -15170,19 +15180,22 @@ const OWT={C:{},N:new Map(),got:{},S:{},rq:null,gv:null,no:{},t:0,k:0,n:0,st:{by
  // from point k on, as many as fit in max letters: [next point or -1, piece]. Four letters a point: height by .1 m, bare ground, colour; or how many points to leave out
  enc(r,k,max){const W=N+1,E=OWHF/ST,w=2*E+1,D=r.gDrop,B=r.gColB,A=r.gGeo.attributes,C=A.color.array,V=A.pv.array,G=r.gPave,L=w*w;let o='',sk=0;const same=C===B&&V===G&&mnS&&D===mnS.d;if(same)return[-1,''];
   for(;k<L;k++){const i=(N/2-E+(k/w|0))*W+N/2-E+k%w,c=i*3,d=D[i],b=V[i]<.02&&G[i]>.02;if(Math.abs(d)<.04&&!b&&Math.abs(C[c]-B[c])+Math.abs(C[c+1]-B[c+1])+Math.abs(C[c+2]-B[c+2])<.05){sk++;continue;}
-   if(o.length+12>max)return[k-sk,o];while(sk){const n=Math.min(sk,65535);o+=enc(255*65536+n,4);sk-=n;}const q=v=>clamp(Math.round(v*31),0,31);o+=enc(clamp(Math.round((d+5.2)*10),0,254)*65536+(b?32768:0)+q(C[c])*1024+q(C[c+1])*32+q(C[c+2]),4);}return[-1,o];},
+   if(o.length+12>max)return[k-sk,o];while(sk){const n=Math.min(sk,65535);o+=enc(255*65536+n,4);sk-=n;}const q=v=>clamp(Math.round(v*31),0,31);o+=enc(clamp(Math.round((d+r.gB0[i]-r.gBase[i]+5.2)*10),0,254)*65536+(b?32768:0)+q(C[c])*1024+q(C[c+1])*32+q(C[c+2]),4);}return[-1,o];},
  // a piece goes into the ground of land q, which has taken the place of mine
- put(k,s,ex){const W=N+1,E=OWHF/ST,w=2*E+1,L=w*w,A=gGeo.attributes,C=A.color.array,V=A.pv.array,P_=[];let i0=N,i1=-1,j0=N,j1=-1;
-  for(let n=0;n+4<=s.length&&k<L;n+=4){const v=dec(s,n,4),h=v>>16;if(h===255){k+=v&65535;continue;}const a=N/2-E+k%w,b=N/2-E+(k/w|0),i=b*W+a,d=h/10-5.2,m=gDrop[i],c=i*3;k++;const go=d>.05?d>m+.03:d<-.05&&m<=.3&&(d<m-.03||!!ex&&d>m+.03),cl=go||Math.abs(d-m)<.3&&Math.abs(C[c]-gColB[c])+Math.abs(C[c+1]-gColB[c+1])+Math.abs(C[c+2]-gColB[c+2])<.05;if(!go&&!cl)continue;P_.push(i,go?d:m,v,cl?1:0);i0=Math.min(i0,a);i1=Math.max(i1,a);j0=Math.min(j0,b);j1=Math.max(j1,b);}
-  if(!P_.length)return;const x=i=>-S/2+i*ST,so=dest.filter(d=>d.mt&&!d.held);/* the solid pieces come with their true height: the ground goes under them, they stay */for(const d of so)d.held=true;const set=standing(x(i0)-2,x(i1)+2,x(j0)-2,x(j1)+2);for(const d of so)d.held=false;for(let n=0;n<P_.length;n+=4){const i=P_[n],v=P_[n+2];gDrop[i]=P_[n+1];gPos[i*3+1]=gBase[i]-gDrop[i];if(P_[n+3]){C[i*3]=(v>>10&31)/31;C[i*3+1]=(v>>5&31)/31;C[i*3+2]=(v&31)/31;if(v&32768)V[i]=0;}}
+ // ex: my own ground of before, up to point ex: there every point goes back exactly as it was, height and colour, those left out too. On the border line not where the land beside was dug since (nw)
+ put(k,s,ex,nw){const W=N+1,E=OWHF/ST,w=2*E+1,L=w*w,A=gGeo.attributes,C=A.color.array,V=A.pv.array,P_=[];let i0=N,i1=-1,j0=N,j1=-1;
+  const add=(i,d,v,c,a,b)=>{P_.push(i,d,v,c);i0=Math.min(i0,a);i1=Math.max(i1,a);j0=Math.min(j0,b);j1=Math.max(j1,b);},no=(a,b)=>nw&&(a===N/2-E||a===N/2+E||b===N/2-E||b===N/2+E),
+   gap=e=>{for(e=Math.min(e,L);k<e;k++){const a=N/2-E+k%w,b=N/2-E+(k/w|0),i=b*W+a,c=i*3;if(no(a,b))continue;const m=Math.abs(gDrop[i])>.05;if(m||Math.abs(C[c]-gColB[c])+Math.abs(C[c+1]-gColB[c+1])+Math.abs(C[c+2]-gColB[c+2])>.1)add(i,m?0:gDrop[i],0,2,a,b);}};
+  for(let n=0;n+4<=s.length&&k<L;n+=4){const v=dec(s,n,4),h=v>>16;if(h===255){if(ex)gap(k+(v&65535));else k+=v&65535;continue;}const a=N/2-E+k%w,b=N/2-E+(k/w|0),i=b*W+a,m=gDrop[i],u=gB0[i]-gBase[i],d=h===254&&u>0?m:h/10-5.2-u,c=i*3;k++;if(ex&&!no(a,b)){const e=Math.abs(d-m)>.06;if(e||Math.abs(C[c]-(v>>10&31)/31)+Math.abs(C[c+1]-(v>>5&31)/31)+Math.abs(C[c+2]-(v&31)/31)>.08)add(i,e?d:m,v,1,a,b);continue;}const go=d>.05?d>m+.03:d<-.05&&m<=.3&&(d<m-.03||!!ex&&d>m+.03),cl=go||Math.abs(d-m)<.3&&Math.abs(C[c]-gColB[c])+Math.abs(C[c+1]-gColB[c+1])+Math.abs(C[c+2]-gColB[c+2])<.05;if(!go&&!cl)continue;add(i,go?d:m,v,cl?1:0,a,b);}if(ex)gap(ex);
+  if(!P_.length)return;const x=i=>-S/2+i*ST,so=dest.filter(d=>d.mt&&!d.held);/* the solid pieces come with their true height: the ground goes under them, they stay */for(const d of so)d.held=true;const set=standing(x(i0)-2,x(i1)+2,x(j0)-2,x(j1)+2);for(const d of so)d.held=false;for(let n=0;n<P_.length;n+=4){const i=P_[n],v=P_[n+2];gDrop[i]=P_[n+1];gPos[i*3+1]=gBase[i]-gDrop[i];if(P_[n+3]===2){for(let c=0;c<3;c++)C[i*3+c]=gColB[i*3+c];V[i]=gPave[i];}else if(P_[n+3]){C[i*3]=(v>>10&31)/31;C[i*3+1]=(v>>5&31)/31;C[i*3+2]=(v&31)/31;if(v&32768)V[i]=0;}}
   touch(i0,i1,j0,j1);set();for(const c of chunks){const p=c.m.position;if(p.x>x(i0)-9&&p.x<x(i1)+9&&p.z>x(j0)-9&&p.z<x(j1)+9)c.rest=false;}},
- lay(q,k,s,ex){if(!s)return;if(q===MND.zi)OWT.put(k,s,ex);else OWSEG.as(q,()=>OWT.put(k,s,ex));},
+ lay(q,k,s,ex,nw){if(!s&&!ex)return;if(q===MND.zi)OWT.put(k,s,ex,nw);else OWSEG.as(q,()=>OWT.put(k,s,ex,nw));},
  // a land that goes away (phones): its ground is kept, for me and for who asks
  save(q){const r=OWZ[q].r;if(!r||OWZ[q].solo)return;delete OWT.S[q];const c=OWT.count(q);if(!c.n||!(OWT.L(q).lv===OWT.L(q).v))return;const l=[];for(let k=0;k>=0&&l.length<60;){const e=OWT.enc(r,k,1200);l.push([k,e[0],e[1]]);k=e[0];}if(l[l.length-1][1]<0)OWT.S[q]={n:c.n,s:c.s,l,t:T};},
  // still good: not made new since, and no great blow fell on it while it was away
  old(q){const s=OWT.S[q];if(s&&(s.s!==OWT.sg(q)||(RVLND.gt[q]??-99)>s.t)){delete OWT.S[q];return null;}return s||null;},
  // my own ground of before: where a blow done again (RVLND.born) lifted more than the first time, because a house is no longer there, the true height comes back
- back(q){const s=OWT.old(q);delete OWT.got[q];if(s&&OWT.R(q))for(const e of s.l)OWT.lay(q,e[0],e[2],1);delete OWT.S[q];delete OWT.C[q];},
+ back(q){OWRUI.bt[q]=T;const s=OWT.old(q);delete OWT.got[q];if(s&&OWT.R(q)){const o=OWZ[q],nw=OWZ.some((b,p)=>p!==q&&!b.solo&&Math.abs(b.cx-o.cx)<2&&Math.abs(b.cz-o.cz)<2&&(RVLND.gt[p]??-99)>s.t);for(const e of s.l)OWT.lay(q,e[0],e[2],e[1]<0?1e9:e[1],nw);}delete OWT.S[q];delete OWT.C[q];},
  // the rough points of before (gd, ou) are for who has a page that does not know this
  all:()=>CO.rs.every(r=>!OWC.near(r)||Array.isArray(r.pr&&r.pr.tn)),
  out(put,ev){const id=CO.id;if(ev('tn',1)){const o=[CO.w.ep];for(let q=0;q<OWZ.length&&o.length<40;q++){const c=OWT.C[q],s=OWT.R(q)?c&&OWT.calm(q)&&c.s===OWT.sg(q)?c:null:OWT.old(q),w=s?OWRUI.ready(q).length:0;if(s&&(s.n||w))o.push(q,s.n,s.s,w);}put('tn',o);}
@@ -15195,11 +15208,13 @@ const OWT={C:{},N:new Map(),got:{},S:{},rq:null,gv:null,no:{},t:0,k:0,n:0,st:{by
   OWT.gv={k:key,t:T};put('tg',[CO.w.ep,q,a[2],a[3],a[4],p[0],p[1],m.id,p[2]||0]);},
  hear(r,pr){const a=pr.tn;if(Array.isArray(a)&&a[0]===CO.w.ep)for(let i=1;i+3<a.length&&i<41;i+=4){const[q,n,s,w]=a.slice(i,i+4);if(!OWZ[q]||![n,s,w].every(Number.isInteger))continue;const k=r.id+'/'+q,o=OWT.N.get(k);if(!o||o.n!==n||o.s!==s||o.w!==w)OWT.N.set(k,{q,r,n,s,w,t:T});}
   const g=pr.tg,m=OWT.rq;if(!m||!Array.isArray(g)||g[0]!==CO.w.ep||g[7]!==CO.id||r.id!==m.id||g[1]!==m.q||g[2]!==m.s||g[3]!==m.n||g[4]!==m.k||m.p||typeof g[6]!=='string'||g[6].length>1600||!/^[\w-]*$/.test(g[6])||!Number.isInteger(g[5])||g[5]>=0&&g[5]<=m.k)return;m.p=[g[5],g[6],g[8]];},
+ // somebody has more ground than me of land q, and I have not got it yet
+ due(q){if(!OWT.R(q))return false;const c=OWT.C[q],m=OWT.rq;if(m&&m.q===q&&!m.r)return true;const g=OWT.got[q]||{};for(const[,e]of OWT.N)if(e.q===q&&e.n&&CO.rs.includes(e.r)&&(!c||c.s!==OWT.sg(q)||e.s===c.s&&e.n>c.n+Math.max(8,c.n*.01))&&g[e.r.id]!==e.n+'/'+e.s)return true;return false;},
  tick(){if(going||BF.on||inDomain)return;const m=OWT.rq;
   if(m){const r=CO.rs.find(r=>r.id===m.id),w=OWT.sg(m.q)!==m.s||!OWT.R(m.q)||OWT.L(m.q).lv!==OWT.L(m.q).v;if(w||!r||T-m.t>6||T<m.t){if(!w)OWT.no[m.id+'/'+m.q]=T;OWT.rq=null;return;}
    if(m.p&&T>=m.w&&m.r){const[k,s,v]=m.p;m.p=null;m.t=T;m.w=T+.1;m.pz++;m.by+=s.length;if(m.k&&v!==m.v||m.tx.length>120000){OWT.rq=null;return;}m.v=v;m.tx+=s;m.k=k;if(k<0){OWT.rq=null;const g=OWT.got[m.q]||(OWT.got[m.q]={});(g.r=g.r||{})[m.id]=m.c+'/'+m.s;OWRUI.read(m.q,m.tx,m.s);OWT.sr={q:m.q,by:m.by,pz:m.pz,s:r2(T-m.t0),n:OWRUI.Q.length};}return;}
    if(m.p&&T>=m.w){const[k,s]=m.p;m.p=null;m.by+=s.length;m.pz++;OWT.lay(m.q,m.k,s);m.t=T;m.w=T+.1;if(k<0){OWT.rq=null;OWT.got[m.q]=Object.assign({},OWT.got[m.q],{[m.id]:m.c+'/'+m.s});OWT.count(m.q);OWT.st={q:m.q,by:m.by,pz:m.pz,s:r2(T-m.t0),at:T,tot:(OWT.st.tot||0)+1};}else m.k=k;}return;}
-  if((OWT.t-=1)>0)return;OWT.t=12;const L=[MND.zi];for(let q=0;q<OWZ.length;q++)if(q!==MND.zi&&OWSEG.D(q))L.push(q);OWT.i=((OWT.i||0)+1)%L.length;const z=OWT.i%2?MND.zi:L[OWT.i],f=q=>{const c=OWT.count(q);if(!CO.rs.length||!OWT.calm(q)||T-c.t<1.5)return;let b=null;
+  if((OWT.t-=1)>0)return;OWT.t=12;const L=[MND.zi];for(let q=0;q<OWZ.length;q++)if(q!==MND.zi&&OWSEG.D(q))L.push(q);OWT.i=((OWT.i||0)+1)%L.length;const z=OWT.i%2?MND.zi:L[OWT.i],f=q=>{const c=OWT.count(q);OWRUI.snap(q);if(!CO.rs.length||!OWT.calm(q)||T-c.t<1.5)return;let b=null;
     for(const[k,e]of OWT.N){if(!CO.rs.includes(e.r)){OWT.N.delete(k);continue;}if(e.q!==q||e.s!==c.s||e.n<=c.n+Math.max(8,c.n*.01)||T-e.t<1.5||T-(OWT.no[k]??-99)<4||(OWT.got[q]||{})[e.r.id]===e.n+'/'+e.s)continue;const a=e.r.pr&&e.r.pr.tn;if(!Array.isArray(a)||a[0]!==CO.w.ep||!b||e.n>b.n)if(Array.isArray(a)&&a[0]===CO.w.ep)b=e;}
     if(b)OWT.rq={q,s:c.s,n:++OWT.n,k:0,id:b.r.id,c:b.n,t:T,t0:T,w:0,by:0,pz:0,r:0,tx:''};else if(!OWRUI.Q.length){const w=OWRUI.ready(q).length,g=(OWT.got[q]||{}).r||{};for(const[k,e]of OWT.N)if(CO.rs.includes(e.r)&&e.q===q&&e.s===c.s&&e.w>w&&T-e.t>1.5&&!(T-(OWT.no[k]??-99)<4)&&g[e.r.id]!==e.w+'/'+e.s&&Array.isArray(e.r.pr&&e.r.pr.tn)){OWT.rq={q,s:c.s,n:++OWT.n,k:0,id:e.r.id,c:e.w,t:T,t0:T,w:0,by:0,pz:0,r:1,tx:''};break;}}};f(z);if(!OWT.rq&&L.length>1)f(L[OWT.i]);},
  stop(){OWT.rq=OWT.gv=null;OWT.N.clear();OWT.got={};OWT.no={};}
@@ -15216,52 +15231,72 @@ OWC.on('out',OWT.out);OWC.on('hear',OWT.hear);OWC.on('tick',OWT.tick);OWC.on('st
 /* ---------- the open world in co-op: the ruin for who was not there ----------
    After the ground (OWT) who comes late gets what lies loose on it: slabs, cracks, crystals, the void of the fault. The solid pieces come by themselves (mt).
    Not the shapes but the numbers they are made from: the same functions make them again, still, in the land they are counted from. A slab that has become solid is marked, and here it is left out.
-   A rec: k 0 slabs, 1 cracks, 2 cracks of 132, 3 crystals, 4 void, 5 edges of the fault; d its numbers (hundredths, counted from the middle of land q); g what hangs in the land, m the mesh; b the slabs that are still loose */
-const OWRUI={L:{},C:{},Q:[],on:0,ver:0,t:0,mk:0,
+   A rec: k 0 slabs, 1 cracks, 2 cracks of 132, 3 crystals, 4 void, 5 edges of the fault, 6 what 133 mowed (stumps, trunks with their crowns, beams and stones); d its numbers (hundredths, counted from the middle of land q); g what hangs in the land, m the mesh; n how many slabs, la what the solid pieces know of them, id the name of the blow.
+   A slab is loose, or inside a solid piece that is there now, or gone. The first two are told alike, with the name of the blow: who receives hides by himself those that he has solid, and sees them again if the piece goes away without being broken (its owner left the room) */
+const OWRUI={L:{},C:{},Q:[],A:[],bt:{},sn:{},lp:null,on:0,ver:0,t:0,mk:0,
  ok:e=>!!e.g.parent||(RVLND.K[e.q]||[]).includes(e.g),
  list(q){const l=OWRUI.L[q];if(!l)return[];const a=l.filter(OWRUI.ok);if(a.length!==l.length)OWRUI.L[q]=a;return a;},
- ready:q=>OWRUI.list(q).filter(e=>e.b!==undefined||T-e.t>9||T<e.t),
- // which slabs are loose: one that became solid has all its corners in one point
- bits(e){if(e.b!==undefined)return e.b;if(e.k!==0&&e.k!==3)return e.b='';const a=e.m.geometry.attributes.position.array,w=e.k?135:288,n=a.length/w;let s='';if(n%1)return e.b='';for(let i=0;i<n;i++){const o=i*w;s+=a[o]===a[o+3]&&a[o+2]===a[o+5]&&a[o]===a[o+6]&&a[o+2]===a[o+8]&&a[o]===a[o+9]&&a[o+2]===a[o+11]?0:1;}return s;},
+ ready:q=>OWRUI.list(q).filter(e=>e.rd||T-e.t>9||T<e.t),
+ // slab i of a rec: loose 2, in a solid piece 1, gone 0. While the land is away, or its pieces are still coming back, what was known before
+ state(e){if(e.n===undefined)return null;if(e.st&&(!OWT.R(e.q)||T-(OWRUI.bt[e.q]??-99)<16))return e.st;if(!e.ix&&e.la&&e.la.ok){const w=e.k===0?96:e.k===3?45:624;e.ix=new Map(e.la.L.map(x=>[Math.floor(x.i0/w),x]));}
+  const s=[];for(let i=0;i<e.n;i++){const x=e.ix&&e.ix.get(i),d=x&&x.g&&MT.names.get(x.g);s.push(e.b0&&e.b0[i]==='0'?0:!x||!x.g?2:d&&d.mt&&laIntero(d.mt)?1:0);}return e.st=s;},
+ snap(q){if(!(T-(OWRUI.sn[q]??-99)<1.5&&T>=OWRUI.sn[q])){OWRUI.sn[q]=T;for(const e of OWRUI.list(q))OWRUI.state(e);}},
  org:q=>q===MND.zi?[0,0]:[OWZ[q].x,OWZ[q].zz],
- rec(k,g,m,f){if(OWRUI.on||!g||!MND.open||!MND.ready||!CO.on||lvOf(P.y))return;const q=RVLND.own(),[x,z]=OWRUI.org(q),d=[],h=RVLND.sh,n=v=>d.push(Math.round((v||0)*100)),i=v=>d.push(Math.round(v||0));i(h?1:0);n(h?h[0]:0);n(h?h[1]:0);const p=l=>{i(l.length);for(const e of l){n(e[0]-x);n(e[1]-z);n(e[2]);}};try{f(n,i,p,x,z);}catch(e){return;}if(d.length>9000||d.some(v=>!(Math.abs(v)<131000)))return;(OWRUI.L[q]=OWRUI.L[q]||[]).push({k,q,g,m,d,t:T});},
- // everything loose of land q in one string; the number changes when it does
- txt(q){const l=OWRUI.ready(q);let c=OWRUI.C[q];if(c&&c.l.length===l.length&&c.l.every((e,i)=>e===l[i]))return c;let s='';for(const e of l){const b=OWRUI.bits(e),A=[e.k,e.d.length,b.length,...e.d];if(e.b===undefined)e.b=b;for(let i=0;i<b.length;i+=12)A.push(parseInt((b.slice(i,i+12)).padEnd(12,'0'),2));if(e.k===0)A.push(OWRUI.dye(e));for(const v of A)s+=enc(v+131072,3);}
-  return OWRUI.C[q]={l,s,v:++OWRUI.ver};},
+ rec(k,g,m,f){if(OWRUI.on||!g||!MND.open||!MND.ready||!CO.on||lvOf(P.y))return;const q=RVLND.own(),[x,z]=OWRUI.org(q),d=[],h=RVLND.sh,n=v=>d.push(Math.round((v||0)*100)),i=v=>d.push(Math.round(v||0));i(h?1:0);n(h?h[0]:0);n(h?h[1]:0);const p=l=>{i(l.length);for(const e of l){n(e[0]-x);n(e[1]-z);n(e[2]);}};try{f(n,i,p,x,z);}catch(e){return;}if(d.length>9000||d.some(v=>!(Math.abs(v)<131000)))return;const l=OWRUI.lp,e={k,q,g,m,d,t:T};if(k===0||k===3||k===6){e.n=k===0?(d.length-4)/5:k===3?(d.length-3)/5:d[d.length-3];if(l&&l.q.o===m){e.la=l.q;e.id=l.id;}}(OWRUI.L[q]=OWRUI.L[q]||[]).push(e);},
+ // everything loose of land q in one string; the number changes when it does (while somebody is reading it stays as it is, if only the solid pieces change). First what the pages of before know, then the rest: they stop there
+ txt(q){const l=OWRUI.ready(q).sort((a,b)=>(a.k===6)-(b.k===6)),S_=l.map(e=>OWRUI.state(e)),g=S_.map(s=>s?s.join(''):'').join('/');let c=OWRUI.C[q];if(c&&c.l.length===l.length&&c.l.every((e,i)=>e===l[i])&&(c.g===g||T-c.at<2.5&&T>=c.at)){c.at=T;return c;}
+  let s='';const add=(k,d,b,y)=>{const A=[k,d.length,b.length,...d];for(let i=0;i<b.length;i+=12)A.push(parseInt((b.slice(i,i+12)).padEnd(12,'0'),2));if(y!==undefined)A.push(y);for(const v of A)s+=enc(v+131072,3);};
+  l.forEach((e,i)=>add(e.k,e.d,S_[i]&&e.k!==6?S_[i].map(v=>v>1?1:0).join(''):'',e.k===0?OWRUI.dye(e):undefined));
+  l.forEach((e,i)=>{if(S_[i]&&S_[i].length)add(7,[i,e.n,0,...[...(e.id||'')].map(c=>c.charCodeAt(0))],S_[i].map(v=>v?1:0).join(''));});
+  return OWRUI.C[q]={l,s,g,at:T,v:++OWRUI.ver};},
  dye:e=>e.dy??(e.dy=e.g.userData.rv132||e.m.userData.rv132?1:e.c0!==undefined&&Math.abs(e.m.geometry.attributes.color.array[0]-e.c0)>1e-4?2:0),
  // what came is read with care, and waits its turn
- read(q,s,sg){const N_=s.length/3;let i=0;const I=()=>{if(i>=N_)throw 0;return dec(s,i++*3,3)-131072;},have=OWRUI.list(q).slice(),mid=(k,d)=>{let j=k===4?8:4,x=0;const u=Math.min(d.length-2,j);return[d[u]||0,d[u+1]||0,d.length];};let n=0;
-  try{while(i<N_&&n++<60){const k=I(),L=I(),B=I();if(k<0||k>5||L<3||L>9000||B<0||B>1500)throw 0;const d=[];for(let j=0;j<L;j++)d.push(I());let b='';for(let j=0;j<B;j+=12)b+=(I()&4095).toString(2).padStart(12,'0');b=b.slice(0,B);const dy=k===0?I():0;
-   const a=mid(k,d),j=have.findIndex(e=>{const c=mid(k,e.d);return e.k===k&&Math.hypot(a[0]-c[0],a[1]-c[1])<150&&Math.abs(a[2]-c[2])<=Math.max(30,a[2]*.2);});if(j>=0){have.splice(j,1);continue;}OWRUI.Q.push({q,k,d,b,dy,sg});}}catch(e){}},
+ read(q,s,sg){const N_=s.length/3;let i=0;const I=()=>{if(i>=N_)throw 0;return dec(s,i++*3,3)-131072;},have=OWRUI.list(q).slice(),mid=(k,d)=>{let j=k===4?8:4,x=0;const u=Math.min(d.length-2,j);return[d[u]||0,d[u+1]||0,d.length];},R_=[];let n=0;
+  try{while(i<N_&&n++<200){const k=I(),L=I(),B=I();if(k<0||k>7||L<3||L>9000||B<0||B>1500)throw 0;const d=[];for(let j=0;j<L;j++)d.push(I());let b='';for(let j=0;j<B;j+=12)b+=(I()&4095).toString(2).padStart(12,'0');b=b.slice(0,B);const dy=k===0?I():0;
+   if(k===7){const e=R_[d[0]],w=String.fromCharCode(...d.slice(3,40));if(e&&b.length===d[1]){e.b=b;e.id=/^[\w-]{3,24}$/.test(w)?w:null;}continue;}
+   const a=mid(k,d),j=have.findIndex(e=>{const c=mid(k,e.d);return e.k===k&&Math.hypot(a[0]-c[0],a[1]-c[1])<150&&Math.abs(a[2]-c[2])<=Math.max(30,a[2]*.2);});if(j>=0){have.splice(j,1);R_.push(null);continue;}const e={q,k,d,b,dy,sg};R_.push(e);OWRUI.Q.push(e);}}catch(e){}},
  make(e){const q=e.q,[x,z]=OWRUI.org(q),d=e.d;let i=0;const n=()=>{if(i>=d.length)throw Error('corta');return d[i++]/100;},I=()=>{if(i>=d.length)throw Error('corta');return d[i++];},p=()=>{const l=[];let m=I();if(m<0||m>3000)throw Error('lunga');while(m--)l.push([n()+x,n()+z,n()]);return l;};
   const sh=I()?[n(),n()]:(i+=2,null),f0=RVLND.fix,s0=RVLND.sh,c0=CX;let G=null,m=null;RVLND.fix=q;RVLND.sh=sh;OWRUI.on=1;
   try{if(e.k===0){const up=n(),l=[];while(i<d.length)l.push([n()+x,n()+z,n(),n(),n(),0]);G=m=rvSlabs(l,{D:.01,up});if(m)OWRUI.paint(m,e.dy);}
+   else if(e.k===6){const K=n(),l=[],E=d.length-3,X=()=>{const a=I(),b=I(),c=I(),e=I();return[a/100+c/1e6+x,b/100+e/1e6+z];},co=()=>{const v=I(),c=s=>Math.round((v>>s&31)*255/31);return[c(10)*65536+c(5)*256+c(0)];};for(let t=d[E];t-->0;){const[x,z]=X();l.push([{kind:'tree',x,z,r:1,h:n(),cap:n(),pal:[co()]},0]);}
+    while(i<E){const[x,z]=X(),r=n(),pal=[];let c=I();if(c<0||c>40)throw Error('lunga');while(c-->0)pal.push(co());l.push([{b:1,x,z,r,pal},0]);}G=m=rv133Fell(l,null,V3(d[E+1]/1e5,0,d[E+2]/1e5),null,1e3,.01,K);}
    else if(e.k===1){const w=n(),l=[];let c=I();while(c-->0)l.push(p());G=m=rvScar(l,w,{D:.01});}
    else if(e.k===2){const c=V3(n()+x,0,n()+z),o={k:n(),lim:n(),Z:n()},l=[];let a=I();while(a-->0){const w=n(),ps=[];let b=I();while(b-->0)ps.push(p());l.push([ps,w]);}const a0=rvK.length;rv132Cracks(l,c,o);const r=rvK[rvK.length-1];if(r&&r.g.userData.rv132)G=m=r.g;}
    else{G=new THREE.Group();rvKeep(G);if(e.k===3){const l=[];while(i<d.length)l.push([n()+x,n()+z,n(),n(),n(),0]);rv135Cry(G,l,.01);}
-    else if(e.k===4){const bo=I(),kq=n(),yaw=n(),C=V3(n()+x,0,n()+z);rv135Void(G,p(),C,yaw,.01,!!bo,kq);}
+    else if(e.k===4){const bo=I(),kq=n(),yaw=n(),C=V3(n()+x,0,n()+z);const l=p();rv135Void(G,l,C,yaw,.01,!!bo,kq);OWRUI.lift(G.children[0],l,C,kq);}
     else{const l=[];let a=I();while(a-->0){const w=n(),br=I(),ty=I(),s=n(),ps=p(),u=ty===1?rv135W:rv135w;l.push([ps,w,0,br,ty?v=>u(v)*s:null,.01]);}rv135Lines(G,l,.01);}
     m=G.children[0];if(!m){const j=rvK.findIndex(r=>r.g===G);if(j>=0)rvDrop(rvK.splice(j,1)[0]);G=null;}}
    if(G&&(e.k===0||e.k===3)&&e.b){const a=m.geometry.attributes.position.array,w=e.k?135:288;if(a.length/w!==e.b.length){const j=rvK.findIndex(r=>r.g===G);if(j>=0)rvDrop(rvK.splice(j,1)[0]);G=null;}else for(let s=0;s<e.b.length;s++)if(e.b[s]==='0')for(let o=s*w;o<s*w+w;o+=3){a[o]=a[s*w];a[o+2]=a[s*w+2];}}
   }finally{RVLND.fix=f0;RVLND.sh=s0;CX=c0;OWRUI.on=0;}
-  if(G){(OWRUI.L[q]=OWRUI.L[q]||[]).push({k:e.k,q,g:G,m,d:e.d,b:e.b,dy:e.dy,t:T});OWRUI.mk++;}},
+  if(G){const o={k:e.k,q,g:G,m,d:e.d,dy:e.dy,t:T,rd:1},l=OWRUI.lp;if(e.k===0||e.k===3||e.k===6){o.n=e.k===6?d[d.length-3]:e.b.length;o.b0=e.b;if(l&&l.q.o===m){o.la=l.q;o.id=e.id;OWRUI.A.push(o);}}(OWRUI.L[q]=OWRUI.L[q]||[]).push(o);OWRUI.mk++;}},
+ // a ruin made again, once it is still: the trunks that are gone go, and the slabs know the name of their blow, as if I had seen it
+ tie(){OWRUI.A=OWRUI.A.filter(e=>{if(!e.g.parent||T-e.t>40||T<e.t)return false;if(!e.la.ok)return true;const w=e.k===0?96:e.k===3?45:624,b=e.b0||'';if(e.k===6){const p=e.m.geometry.attributes.position,a=p.array;for(let s=0;s<b.length;s++)if(b[s]==='0')for(let j=(s*624+72)*3,z=j,E=(s*624+624)*3;j<E;j++)a[j]=a[z+j%3];p.needsUpdate=true;}
+  if(!e.id)return false;const L=e.la.L.filter(x=>b[Math.floor(x.i0/w)]!=='0');if(!L.length)return false;LAR.set(e.id,(LAR.get(e.id)||[]).concat(L));for(const[n,d]of MT.names)if(d.mt&&n.startsWith(e.id+'.')){laAccordo(d);break;}return false;});},
+ // the tears of 135 hang from the ground as it was before the fault: here the fault is already open, so they go up again (276 points each, then the panes, 9 each: rv135Void)
+ lift(m,l,C,kq){if(!m||!l.length)return;const g=m.geometry.attributes,a=g.position.array,b=g.aB.array,n=a.length/3,w=(x,z)=>Math.max(0,rvBs(x,z)-rv135H(x,z)),u=[.27,.44,.66],h=[w(C.x,C.z)];let k=0;while(k<n&&b[k*3+2]>.5)k++;for(const[v,o]of[[.17,.1],[.56,.25],[.78,.4],[.9,.55]])if(sm(o,1,kq)>.15)u.push(v);
+  for(const v of u){const e=l[Math.min(l.length-1,Math.round(v*(l.length-1)))];if(rvM(e[0],e[1])<LIM-4)h.push(w(e[0],e[1]));}if(n!==k+h.length*276+Math.round(cqUp(kq,20,44))*9)return;for(let i=k;i<n;i++)a[i*3+1]+=h[(i-k)/276|0]??h[0];g.position.needsUpdate=true;},
  // the colours that 132 and 135 give to their slabs after having made them
  paint(m,y){const C=m.geometry.attributes.color,B=C.array,D=M.dirt||DIRT0;if(y===1)for(let i=0;i<B.length;i+=3)if(B[i+1]>B[i]*1.04&&B[i+1]>B[i+2]){const u=.3+.4*(Math.abs(Math.sin(i*.37)*437.5)%1);for(let q=0;q<3;q++)B[i+q]=lerp(B[i+q],D[q],u)*.82;}
   if(y===2)for(let i=0;i<B.length;i+=3){B[i]=lerp(B[i],.2,.5);B[i+1]=lerp(B[i+1],.14,.6);B[i+2]=lerp(B[i+2],.25,.5);}C.needsUpdate=true;},
- tick(){if(!OWRUI.Q.length||going||BF.on||inDomain||lvOf(P.y)||act||cast||--OWRUI.t>0)return;OWRUI.t=5;const e=OWRUI.Q[0];if(e.sg!==OWT.sg(e.q)||!OWT.R(e.q)){OWRUI.Q.shift();if(OWT.got[e.q])delete OWT.got[e.q].r;return;}if(!OWT.calm(e.q))return;OWRUI.Q.shift();try{OWRUI.make(e);}catch(x){console.warn('coop mondo rovina',x);}},
+ tick(){if(OWRUI.A.length&&!going)OWRUI.tie();if(!OWRUI.Q.length||going||BF.on||inDomain||lvOf(P.y)||act||cast||--OWRUI.t>0)return;OWRUI.t=5;const e=OWRUI.Q[0];if(e.sg!==OWT.sg(e.q)||!OWT.R(e.q)){OWRUI.Q.shift();if(OWT.got[e.q])delete OWT.got[e.q].r;return;}if(!OWT.calm(e.q))return;if(e.t0===undefined||T<e.t0)e.t0=T;/* what lies over the border rests on the ground of the land beside: first that one has to be true */if(T-e.t0<12&&OWZ.some((o,p)=>p!==e.q&&!o.solo&&Math.abs(o.cx-OWZ[e.q].cx)<2&&Math.abs(o.cz-OWZ[e.q].cz)<2&&OWT.due(p)))return;OWRUI.Q.shift();try{OWRUI.make(e);}catch(x){console.warn('coop mondo rovina',x);}},
  stop(){OWRUI.Q=[];}
 };
 OWC.on('tick',OWRUI.tick);OWC.on('stop',OWRUI.stop);OWC.ro=OWRUI;
-{const S_=rvSlabs,C_=rvScar,K_=rv132Cracks,Y_=rv135Cry,V_=rv135Void,L_=rv135Lines,pt=RVLND.part,be=MND.begin;
+{const S_=rvSlabs,C_=rvScar,K_=rv132Cracks,Y_=rv135Cry,V_=rv135Void,L_=rv135Lines,F_=rv133Fell,la=laParte,pt=RVLND.part,be=MND.begin;
+ laParte=function(o,root){const k=MT.now(),q=la(o,root);OWRUI.lp={q,id:k?k.id:null};return q;};
+ // the same choice of what is drawn as in the game: the first trees and houses of the lists, thinned by its own rule
+ rv133Fell=function(l,o,f,r,t0,n_,k_){const m=F_(l,o,f,r,t0,n_,k_);if(m)OWRUI.rec(6,m,m,(n,i,p,x,z)=>{const mt=Math.ceil((isTouch?18:40)*cqUp(k_,1,1.7)/n_),mh=Math.ceil((isTouch?6:14)*cqUp(k_,1,1.7)/n_),cut=(q,n)=>q.filter((_,i)=>q.length<=n||Math.floor(i*n/q.length)!==Math.floor((i-1)*n/q.length)),c_=new THREE.Color(),X=d=>{const a=d.x-x,b=d.z-z,u=Math.round(a*100),v=Math.round(b*100);i(u);i(v);i((a-u/100)*1e6);i((b-v/100)*1e6);},co=c=>i(Math.round(c[0]*31)*1024+Math.round(c[1]*31)*32+Math.round(c[2]*31)),P_=d=>d.pal.map(p=>{c_.set(p[0]);return[c_.r,c_.g,c_.b];});
+  const A=cut(l.filter(q=>q[0].kind==='tree'),mt),B=cut(l.filter(q=>q[0].b),mh);n(k_);for(const[d]of A){X(d);n(clamp(d.h||7,3,15));n(clamp(typeof d.cap==='number'?d.cap:d.r*.28,.22,.9));co(P_(d).sort((a,b)=>(b[1]-Math.max(b[0],b[2]))-(a[1]-Math.max(a[0],a[2])))[0]||[.2,.4,.15]);}
+  for(const[d]of B){X(d);n(Math.max(2,d.r));const c=P_(d).slice(0,14);i(c.length);c.forEach(co);}i(A.length);n(f.x*1e3);n(f.z*1e3);});return m;};
  rvSlabs=function(l,o){const m=S_(l,o);if(m)OWRUI.rec(0,m,m,(n,i,p,x,z)=>{n(o&&o.up!==undefined?o.up:1);for(const q of l.filter(q=>rvOn(q[0],q[1])&&!wetAt(q[0],q[1])).map(laTondo)){n(q[0]-x);n(q[1]-z);n(q[2]);n(q[3]);n(q[4]);}});if(m&&!OWRUI.on){const l=OWRUI.L[RVLND.own()],e=l&&l[l.length-1];if(e&&e.m===m)e.c0=m.geometry.attributes.color.array[0];}return m;};
  rvScar=function(ps,w,o){const m=C_(ps,w,o);if(m)OWRUI.rec(1,m,m,(n,i,p)=>{n(w);i(ps.length);ps.forEach(p);});return m;};
  rv132Cracks=function(l,c,o){const r=rvK[rvK.length-1];K_(l,c,o);const e=rvK[rvK.length-1];if(e&&e!==r&&e.g.userData.rv132)OWRUI.rec(2,e.g,e.g,(n,i,p,x,z)=>{n(c.x-x);n(c.z-z);n(o.k);n(o.lim);n(o.Z);i(l.length);for(const[ps,w]of l){n(w);i(ps.length);ps.forEach(p);}});};
  rv135Cry=function(G,l,D){const c=G.children.length;Y_(G,l,D);const m=G.children[c];if(m)OWRUI.rec(3,G,m,(n,i,p,x,z)=>{for(const q of l.filter(q=>!wetAt(q[0],q[1])).map(laTondo)){n(q[0]-x);n(q[1]-z);n(q[2]);n(q[3]);n(q[4]);}});};
  rv135Void=function(G,mn,C,yaw,D,bo,kq){const c=G.children.length;V_(G,mn,C,yaw,D,bo,kq);const m=G.children[c];if(m)OWRUI.rec(4,G,m,(n,i,p,x,z)=>{i(bo?1:0);n(kq);n(yaw);n(C.x-x);n(C.z-z);p(mn);});};
  rv135Lines=function(G,l,o){const c=G.children.length;L_(G,l,o);const m=G.children[c];if(m)OWRUI.rec(5,G,m,(n,i,p)=>{i(l.length);for(const[ps,w,,br,off]of l){n(w);i(br?1:0);let y=0,s=0;if(off){const a=off(.3)/rv135W(.3),b=off(.9)/rv135W(.9);y=Math.abs(a-b)<.01?1:2;s=y===1?a:off(.3)/rv135w(.3);}i(y);n(s);p(ps);}});};
- // before a ruin is cut along the borders: which slabs are loose
- RVLND.part=function(e){if(!e.d)for(const q in OWRUI.L)for(const r of OWRUI.L[q])if(r.g===e.g&&r.b===undefined)try{r.b=OWRUI.bits(r);if(r.k===0)OWRUI.dye(r);}catch(x){}return pt.call(RVLND,e);};
- MND.begin=function(){OWRUI.L={};OWRUI.C={};OWRUI.Q=[];return be.call(MND);};}
+ // before a ruin is cut along the borders: its colour
+ RVLND.part=function(e){if(!e.d)for(const q in OWRUI.L)for(const r of OWRUI.L[q])if(r.g===e.g&&!r.rd)try{r.rd=1;if(r.k===0)OWRUI.dye(r);}catch(x){}return pt.call(RVLND,e);};
+ MND.begin=function(){OWRUI.L={};OWRUI.C={};OWRUI.Q=[];OWRUI.A=[];OWRUI.bt={};OWRUI.sn={};return be.call(MND);};}
 /*@fine co-rovina.js*/
 /*@co-voce.js*/
 /* ---------- the open world in co-op: what is read and pressed ----------
@@ -23227,7 +23262,7 @@ function releaseCast_(s){
  if(!cast||cast.s!==s)return;CO.rel(s,cast);const c=cast;cast=null;RG.rel(s,c.t);if(chargeHum){chargeHum.stop();chargeHum=null;}
  if(s===1){fireBeam(Math.max(.25,Math.min(1,c.t/.7)));cd[1]=CDMAX[1];}
  if(s===3)launchOrb();
- if(s===4)Q.go=true;
+ if(s===4){Q.go=true;Q.kr=OWC.is()?Math.min(1,Math.max(r2(c.t),.92)/2.6):0;}
  if(NS[s])NS[s].end(c);
 }
 function updateCasting(dt){
@@ -26007,7 +26042,7 @@ pack(){if(!RG.on)return 0;return[CO.w.ep,LVG.sent(),RG.wave,RG.waves,RGPH.indexO
  quit(msg,reload){$('rgE').hidden=true;if(!RG.on){RG.stop();return;}RG.stop(reload);if(msg)say(msg,4);},
  over(why){const n=RG.items.length,w=RG.W,k=RG.k;RG.stop();
   $('rgE').hidden=false;$('rgEA').hidden=CO.on&&!CO.host;$('rgET').textContent=why||'Partita finita';$('rgES').textContent=`Ondate superate ${w} · Boss sconfitti ${k} · Oggetti e reliquie ${n}`;if(document.exitPointerLock&&locked)document.exitPointerLock();},
- dead(){if(!RG.on)return false;if(RGO.runs().some(r=>r.N&&!(r.N.f&(32|64|128))))return false;RG.over('Sei caduto');return true;},
+ dead(){if(!RG.on)return false;if(RGO.runs().some(r=>r.N&&!(r.N.f&128)))return false;RG.over('Sei caduto');return true;},
  key(k){if(!RG.on)return false;if(k==='KeyY'){if(!BF.on&&!going&&!EXP.dead)LVG.open();return true;}if(k==='KeyI'){RG.shop($('rgI').hidden);return true;}if(k==='KeyU'){RG.reroll();return true;}if(k==='KeyT'||k==='KeyR')return true;if(k==='KeyB'&&!BF.on){RG.shop($('rgI').hidden);return true;}return false;},
  // ---- on screen ----
  hudTick(f){const m=MND.nm(M).replace(/^./,c=>c.toUpperCase()),l=RGO.l(M.id),n=RG.waves?'/'+RG.waves:'',w=RG.ph==='wave'?RGO.line(n):RG.ph==='loot'?'Scegli una ricompensa':RGO.can(M.id)?`Ondata ${l.w+1}${n} tra ${Math.max(0,Math.ceil(RG.t))} s`:RGO.goal(),s=`${m} · ${w} · Monete ${RG.coins}${DGN.n()&&!(RG.dm&16)?' · Scaglie '+DGN.n()+'/4':''}${RG.fu?' · Furia '+RG.fu:''}${RG.ki?' · Ki '+RG.ki:''}${RG.shd>=1?' · Scudo '+Math.round(RG.shd):''}${RG.ad?' · Adattamento '+RG.ad:''}${RG.sc(RGZ+4)>=3?' · Schiocco '+(RG.zk||0)+'/20':''}${T<RG.ruA?' · Assalto '+Math.ceil(RG.ruA-T):''}${T<RG.ruC?' · Tempo '+Math.ceil(RG.ruC-T):''} · ${kn('KeyI')} inventario`;if(s!==RG.hud||f){RG.hud=s;$('rgH').textContent=s;}}};
@@ -27371,7 +27406,7 @@ RG.xpBoss=kind=>LVG.boss(kind);
 {const L=$('lvL');L.addEventListener('click',e=>{const b=e.target.closest('.lvc');if(!b)return;const s=+b.dataset.s;if(LVG.sel===s&&!isTouch){LVG.up(s);}else{LVG.sel=s;sfx('tick');LVG.draw();}const q=L.querySelector(`[data-s="${s}"]`);if(q)q.focus({preventScroll:true});});
  L.addEventListener('pointerover',e=>{const b=e.target.closest('.lvc');if(b&&e.pointerType==='mouse')$('lvD').innerHTML=LVG.info(+b.dataset.s);});L.addEventListener('pointerleave',()=>{$('lvD').innerHTML=LVG.info(LVG.sel);});
  $('lvU').addEventListener('click',()=>LVG.up(LVG.sel));$('lvG').addEventListener('click',()=>LVG.close());$('lvH').addEventListener('click',()=>{if(RG.on&&!BF.on&&!going&&!EXP.dead)LVG.open();});}
-const VER=29969371,EVN=14;$('verT').textContent='Versione '+VER;
+const VER=29969372,EVN=14;$('verT').textContent='Versione '+VER;
 CO.emit=(k,s,v,a)=>{if(!CO.on||CX)return;const q=inDomain&&dom.save||ME,e=[++CO.seq,k,s||0,r2(v||0),r2(ME.yaw),r2(ME.pitch),r2(q.x+OWC.ox()),r2(q.y),r2(q.z+OWC.oz())];if(a){const w=k==='r'&&s===8&&!a.s?0:1;e.push(r2(a.x+OWC.ox()*w),r2(a.y),r2(a.z+OWC.oz()*w),a.b?1:0);if(a.s)e.push(a.s);}if(k==='b')SM.began('io',s||0,e);CO.ev.push(e);if(CO.ev.length>EVN)CO.ev.shift();CO.evD=true;};
 CO.began=s=>{if(!CX)BRK.began(s);if(!CX)MT.began(s,CO.on?CO.seq+1:undefined);if(!CO.on||CX)return;if(!ride||![131,132,134,135,14,15,18,26,30,33,35,39,42,43,44,45,46,50,52,53,54,55,59,60,122,123,129,133].includes(s)){if(s===98){const q=cvAim();CO.emit('b',98,0,{x:q.p.x,y:q.p.y,z:q.p.z,b:!!q.boss,s:q.m});}else CO.emit('b',s);}};
 CO.rel=(s,c)=>{if(!CO.on||CX)return;if(s>129&&s<136&&OWC.is()){P.yaw=r2(P.yaw);P.pitch=r2(P.pitch);c.t=r2(c.t);}let a=null;if(s===1||s===3||s===9){const t=aim();a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss,s:s===3?SM.orbOut():0};}else if(s===8){const q=cutStr();a=q?{x:q[0].x,y:q[0].y,z:q[0].z,s:q[1]}:{x:cut.y||ME.y+1.6,y:0,z:0};}else if(ERG[s]){const t=eAim(ERG[s]);a={x:t.p.x,y:t.p.y,z:t.p.z,b:!!t.boss};if(s===133&&OWC.is())RVLND.aim(a,t.foe||t.boss);}CO.emit('r',s,c.t,a);};
@@ -27635,15 +27670,15 @@ function laPk(f,p){const W=LAP[f];if(W&&(p.length-W[0])%W[1].length===0){let s='
 function laUn(f,s){const W=LAP[f];if(s[0]!=='Z'||!W)return JSON.parse('['+s+']');const p=[];for(let i=1;i<s.length;){const k=laCif(W,p.length);let v=0;for(let j=0;j<k;j++)v=v*64+B64.indexOf(s[i++]);p.push(k>1?(v-32*64**(k-1))/100:v);}return p;}
 // i numeri di una lastra viaggiano con due decimali: arrotondati prima di farla, così è uguale per chi arriva dopo
 const laTondo=q=>q.map((v,i)=>i<5?laQ(v):v);
-function laParte(o,root){const tk=MT.now(),q={o,ok:0,L:[],r:root||o,z:MND.on?MND.zi:-1};if(!tk)return q;let C=LAK.find(c=>c.tk===tk);if(!C){C={tk,P:[],t:0,m:mapI,n:rvN,b:bGroup,G:null,O:{x:P.x,z:P.z}};LAK.push(C);const f=dt=>{const e=laGiro(C,dt);if(!e)LAK.splice(LAK.indexOf(C),1);return e;};f.rv=2;/* chi passa il confine porta a termine la rovina, e con lei le lastre solide */fxl.push(f);}C.P.push(q);return q;}
+function laParte(o,root){const tk=MT.now(),q={o,ok:0,L:[],r:root||o,z:MND.on?MND.zi:-1,sh:MND.on&&typeof RVLND!=='undefined'?RVLND.sh:null};if(!tk)return q;let C=LAK.find(c=>c.tk===tk);if(!C){C={tk,P:[],t:0,m:mapI,n:rvN,b:bGroup,G:null,O:{x:P.x,z:P.z}};LAK.push(C);const f=dt=>{const e=laGiro(C,dt);if(!e)LAK.splice(LAK.indexOf(C),1);return e;};f.rv=2;/* chi passa il confine porta a termine la rovina, e con lei le lastre solide */fxl.push(f);}C.P.push(q);return q;}
 // Esplorazione: dopo dieci secondi la rovina si divide lungo i confini e i numeri dei suoi vertici non valgono più
 const laViva=e=>!!e.q.r.parent&&e.q.o.geometry===e.q.G,laNata=g=>LAK.some(C=>C.P.some(q=>q.r===g));
 // ferma: f forma, mat, L: [vertice da, a, x, z, grandezza, numeri…]
 // d: quanto manca ai numeri di qui per essere quelli della terra del lancio, da cui contano i conti a caso della rovina (rvx, rvz)
 function laFerma(q,f,mat,L,d){q.ok=1;q.d=d||[0,0];q.G=q.o.geometry;q.L=L.map(e=>({q,f,mat,i0:e[0],i1:e[1],x:e[2],z:e[3],s:e[4],p:e[5],y:e[6],fo:e[7],te:MND.on?Math.round(e[2]/OWCL)+'_'+Math.round(e[3]/OWCL):0}));}
-const laDa=()=>[Math.round(rvx(0)),Math.round(rvz(0))];
-const laSlabs=(q,l,lo,A,Y0,D=laDa())=>laFerma(q,'lastre','roccia',lo.map((e,n)=>{const h=A[e[0]*3+1]-Y0[e[0]*3+1],r=l[n];return[e[0],e[1],e[2],e[3],e[4],[r[0]+D[0],r[1]+D[1],h,r[2],r[3],r[4],n%50],h];}).filter(e=>e[4]>=1.6),D);
-const laCris=(q,l,lo,A,Y,D=laDa())=>laFerma(q,'lacri','cristallo',lo.map((e,n)=>{const h=A[e[0]*3+1]-Y[e[0]*3+1],r=l[n];return[e[0],e[1],e[2],e[3],e[4],[r[0]+D[0],r[1]+D[1],h,r[2],r[3],r[4]],h];}).filter(e=>e[4]>=3.4),D);
+const laDa=q=>{const h=q.sh||[0,0];return[laQ(Math.round(rvx(0))+h[0]),laQ(Math.round(rvz(0))+h[1])];};
+const laSlabs=(q,l,lo,A,Y0,D=laDa(q))=>laFerma(q,'lastre','roccia',lo.map((e,n)=>{const h=A[e[0]*3+1]-Y0[e[0]*3+1],r=l[n];return[e[0],e[1],e[2],e[3],e[4],[r[0]+D[0],r[1]+D[1],h,r[2],r[3],r[4],n%50],h];}).filter(e=>e[4]>=1.6),D);
+const laCris=(q,l,lo,A,Y,D=laDa(q))=>laFerma(q,'lacri','cristallo',lo.map((e,n)=>{const h=A[e[0]*3+1]-Y[e[0]*3+1],r=l[n];return[e[0],e[1],e[2],e[3],e[4],[r[0]+D[0],r[1]+D[1],h,r[2],r[3],r[4]],h];}).filter(e=>e[4]>=3.4),D);
 function laTronchi(q,pc,A){const L=[];for(const c of pc){if(c.k!==1||!c.la||c.la[1]<.28)continue;const[h,r]=c.la,a=[0,0,0,0],b=[0,0,0,0];for(let i=0;i<216;i+=3){const e=c.v[i+1]<h*.45?a:b;for(let k=0;k<3;k++)e[k]+=A[c.i+i+k];e[3]++;}for(const e of[a,b])for(let k=0;k<3;k++)e[k]/=e[3]||1;const i0=c.i/3;L.push([i0,i0+72,(a[0]+b[0])/2,(a[2]+b[2])/2,h*Math.sqrt(r)*.3,[a[0],a[1],a[2],b[0],b[1],b[2],r],(a[1]+b[1])/2,[i0+72,i0+c.v.length/3]]);}laFerma(q,'latronchi','legno',L);}
 /* gruppi di vicini, dal più grande in giù. Se sono troppi si allargano, fino a r1; se ancora non bastano restano prima quelli pesanti e vicini al mago (O: dove ha lanciato), contro cui si va a sbattere,
    e le lastre rimaste fuori entrano nel gruppo accanto se c'è posto (n al massimo). me: i raggi già contati per lo stesso elenco */
@@ -27661,9 +27696,9 @@ function laPorta(e,H){const a=e.q.o.geometry.attributes.position.array,d=e.q.d,b
  return H.some(h=>{const r=h[2]*.8+m,X=clamp(h[0],b[0],b[3])-h[0],Z=clamp(h[1],b[2],b[5])-h[1];if(X*X+Z*Z>r*r)return false;const y=h[3]??worldH(h[0],h[1]);return b[4]>y+.4&&b[1]<y+1.7;});}
 function laGiro(C,dt){C.t+=dt;if(C.m!==mapI||C.n!==rvN)return false;if(bGroup!==C.b)return C.t<90;C.P=C.P.filter(q=>q.r.parent);if(!C.P.length)return false;
  if(!C.G){if(C.P.some(q=>!q.ok))return C.t<30;if(C.t<(LAW[C.tk.s]||2)||inDomain&&!CX)return true;
-  const F_=Math.min(1,MT.MX/56/(1+(CO.on?CO.rs.length:0))),T_=isTouch?.5:1,nm=(a,b)=>Math.ceil(Math.max(a*T_,b*F_)),A=f=>C.P.flatMap(q=>q.L).filter(e=>e.f===f),S=A('lastre'),W=A('latronchi'),K=A('lacri'),H_=MT.santi(),no=new Set(S.concat(K).filter(e=>laPorta(e,H_))),pu=L=>L.filter(e=>!no.has(e)),S1=pu(S),K1=pu(K),mx=W.length||K.length?nm(8,18):nm(12,22);
+  const po=MT.posti(C.tk.cx?C.tk.cx.col:CO.on?CO.col:-1)[0],F_=Math.min(1,(isTouch?26:56)/56/(1+(CO.on?CO.rs.length:0))),T_=isTouch?.5:1,nm=(a,b)=>Math.ceil(Math.max(a*T_,b*F_)),A=f=>C.P.flatMap(q=>q.L).filter(e=>e.f===f),S=A('lastre'),W=A('latronchi'),K=A('lacri'),H_=MT.santi(),no=new Set(S.concat(K).filter(e=>laPorta(e,H_))),pu=L=>L.filter(e=>!no.has(e)),S1=pu(S),K1=pu(K),mx=W.length||K.length?nm(8,18):nm(12,22);
   // se restano fuori lastre grandi e c'è ancora posto nel limite dei pezzi, qualche gruppo in più (38 al massimo: oltre, il numero di un gruppo si confonde col nome di una metà)
-  const a0=Math.min(mx,Math.max(2,Math.ceil(S.length/5))),b0=K.length?nm(4,17):0,tot=Math.min(38,Math.floor(MT.MX/(1+(CO.on?CO.rs.length:0))*.85)),GW=laGruppi(W,nm(4,6),6,12,5,C.O),GN=[S,K].flatMap(L=>laGruppi(L.filter(e=>no.has(e)),isTouch?1:3,5,8,5,C.O));const MS=new Map(),MK=new Map();let GS=[],GK=[];const qm=Math.max(1,(tot-GW.length-GN.length)/(a0+b0||1));for(let q=1;;q=Math.min(qm,q*1.15)){const a=Math.floor(a0*q+.01),b=Math.floor(b0*q+.01);GS=laGruppi(S1,a,6,18,40,C.O,MS);GK=b?laGruppi(K1,b,7,18,40,C.O,MK):[];const u=new Set(GS.concat(GK).flat());if(q>=qm||!S1.concat(K1).some(e=>e.s>=2.6&&!u.has(e)))break;}
+  const a0=Math.min(mx,Math.max(2,Math.ceil(S.length/5))),b0=K.length?nm(4,17):0,tot=Math.min(38,Math.floor(Math.max((isTouch?40:56)/(1+(CO.on?CO.rs.length:0))*.85,Math.floor(po/8)*8*.7))),GW=laGruppi(W,nm(4,6),6,12,5,C.O),GN=[S,K].flatMap(L=>laGruppi(L.filter(e=>no.has(e)),isTouch?1:3,5,8,5,C.O));const MS=new Map(),MK=new Map();let GS=[],GK=[];const qm=Math.max(1,(tot-GW.length-GN.length)/(a0+b0||1));for(let q=1;;q=Math.min(qm,q*1.15)){const a=Math.floor(a0*q+.01),b=Math.floor(b0*q+.01);GS=laGruppi(S1,a,6,18,40,C.O,MS);GK=b?laGruppi(K1,b,7,18,40,C.O,MK):[];const u=new Set(GS.concat(GK).flat());if(q>=qm||!S1.concat(K1).some(e=>e.s>=2.6&&!u.has(e)))break;}
   C.G=[...GN,...GS,...GW,...GK];const id=C.tk.id;C.tk.laK=C.tk.laK??0;for(const g of C.G)g.k=C.tk.laK++;C.x=0;if(C.G.length)LAR.set(id,(LAR.get(id)||[]).concat(S,W,K));for(const[n,d]of MT.names)if(d.mt&&n.startsWith(id+'.'))laAccordo(d);return C.G.length>0;}
  if((C.w=(C.w||0)+1)%4!==1)return true;// uno ogni quattro fotogrammi: nessuna immagine ne ha due da fare
  const g=C.G.pop(),k=g.k;/* dal più piccolo: il primo è il più lento */if(g.every(e=>e.q.r.parent)&&!laNasce(C,g,k)&&g.length>1&&C.x<8){/* vicino a una porta o a uno scrigno: ci provano le due metà */const X=v=>Math.max(...g.map(e=>e[v]))-Math.min(...g.map(e=>e[v])),v=X('x')>X('z')?'x':'z',o=g.slice().sort((a,b)=>a[v]-b[v]),m=o.length>>1;const h=[o.slice(m),o.slice(0,m)];for(const e of h)e.k=C.tk.laK++;C.x+=2;C.G.push(...h);}return C.G.length>0;}
@@ -27683,7 +27718,7 @@ function laResta(d){const q=d.mt.z,b=q===MND.zi?bGroup:OWZ[q].r&&OWZ[q].r.bGroup
 /* ---- le forme: dai vertici della rovina se è qui, altrimenti rifatte dagli stessi numeri ---- */
 function laMesh(P_,C_){const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(P_,3));g.setAttribute('color',new THREE.Float32BufferAttribute(C_,3));return new THREE.Mesh(g,rvSt());}
 /* Esplorazione: un gruppo nato oltre il confine appartiene all'altra terra. MT sposta solo il centro (p[0], p[2]): le lastre restano dette nella terra di chi ha lanciato, e qui si spostano di quanto il centro si è allontanato dalla loro media */
-const laSc=(p,i,n,ix)=>{let a=0,b=0,k=0;for(let e=i;e+n<=p.length;e+=n)for(const u of ix){a+=p[e+u[0]];b+=p[e+u[1]];k++;}return k?[Math.round(p[0]-a/k),Math.round(p[2]-b/k)]:[0,0];},laTr=[[0,2],[3,5]],
+const laSc=(p,i,n,ix)=>{let a=0,b=0,k=0;for(let e=i;e+n<=p.length;e+=n)for(const u of ix){a+=p[e+u[0]];b+=p[e+u[1]];k++;}/* al centesimo, ma un numero intero di metri resta intero */const u=v=>Math.abs(v-Math.round(v))<.011?Math.round(v):laQ(v);return k?[u(p[0]-a/k),u(p[2]-b/k)]:[0,0];},laTr=[[0,2],[3,5]],
  // quanto va sommato ai numeri della terra z per averli uguali in tutte le terre
  laZ=z=>z>=0&&MND.on&&OWZ[z]?[OWZ[z].cx*OWCL,OWZ[z].cz*OWCL]:[0,0];
 const laForma=(p,f,i,n,ix)=>{const[dx,dz]=laSc(p,i,n,ix),c=LAX.get(p.slice(3).join());let P_=[],C_=[];if(c)[P_,C_]=c;else f(P_,C_);if(dx||dz)P_=P_.map((v,i)=>i%3===0?v+dx:i%3===2?v+dz:v);return laMesh(P_,C_);};
